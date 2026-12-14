@@ -13,6 +13,7 @@ program. Scripts in `scripts/` write these files. During reviews, the agent edit
 | `ecocyc_references.tsv` | gene–paper pair | Every PubMed id EcoCyc cites for each gene. Used to skip papers EcoCyc has already curated. Rewritten by `import_ecocyc.py`. |
 | `state.json` | — | EcoCyc version in use, the date each literature scan last ran, and how far the full-text backfill has got. |
 
-Review statuses in `literature.tsv`: `new` (not yet reviewed), `mention` (only
-well-characterized genes matched; counted, not reviewed), `in_ecocyc` (already cited by
-EcoCyc), `relevant`, `not_relevant`, `unclear` (needs a human decision).
+Review statuses in `literature.tsv`: `new` (not yet reviewed), `mention` (counted, not
+reviewed: only well-characterized genes or typing markers such as *yjaA* matched),
+`in_ecocyc` (already cited by EcoCyc for the matched genes), `relevant`,
+`not_relevant`, `unclear` (needs a human decision).

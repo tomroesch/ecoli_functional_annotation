@@ -58,6 +58,10 @@ Get the abstract, and the full text when it is open access, from Europe PMC:
 - Record and abstract: `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:<pmid>%20AND%20SRC:MED&resultType=core&format=json`
   (for a preprint, use the `PPR` id: `query=EXT_ID:<id>%20AND%20SRC:PPR`)
 - Open-access full text: `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`
+- If Europe PMC is slow or failing, use NCBI E-utilities for PubMed records instead:
+  `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=<pmid1>,<pmid2>&rettype=abstract&retmode=xml`
+  (up to 200 ids per call) and `...efetch.fcgi?db=pmc&id=<PMCID>` for open-access full text.
+  Keep Europe PMC for preprints.
 
 For every matched y-ome gene, answer three questions:
 
@@ -115,7 +119,11 @@ Rules:
   - new experimental evidence for function or process upgrades *uncharacterized* to *partial*;
   - new `direct` evidence for a molecular function (aspect `F`) upgrades to *well characterized*.
   So choose the aspect and code carefully. Use `F` + `IDA` only when an activity or
-  binding was demonstrated for this gene's product.
+  binding was demonstrated for this gene's product with the purified protein, a cell
+  extract, or a cellular assay that isolates this gene's product. Whole-cell
+  biotransformations with an overexpressed enzyme, especially of non-natural
+  substrates in metabolic-engineering papers, are `IMP` (overexpression phenotype),
+  not `IDA`.
 - Evidence from preprints is recorded but does not change a class until the
   peer-reviewed version is curated.
 - Skip evidence that EcoCyc already has, i.e. papers with status `in_ecocyc`.
@@ -136,7 +144,8 @@ again until it succeeds.
 
 ## Part C: Weekly report (weekly run only)
 
-Create `reports/<today>.md` (e.g. `reports/2026-12-21.md`). The report covers the
+Create `reports/<today>.md` (e.g. `reports/2026-12-21.md`); if that file already
+exists, add this week's report as a new section at its end instead of creating a second file. The report covers the
 last 7 days, including the daily backlog reviews: use the rows of `data/history.tsv`
 from today and from 7 days ago, the rows of `data/literature.tsv` whose `reviewed`
 date falls in the last 7 days, and the `data/evidence.tsv` rows that cite those papers.

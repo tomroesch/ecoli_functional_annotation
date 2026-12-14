@@ -58604,7 +58604,7 @@ b3095	literature	IPI	interaction_expression	F	GO:0042803	PPR:PPR1325038	2026	ult
 b3095	literature	ISS	computational	F	GO:0005548	PPR:PPR1325038	2026	modelling predicts a lipid-binding site at the YqjA dimer interface (preprint)
 b2669	literature	IGI	genetic	P	GO:0051607	PPR:PPR1322915	2026	extra copies of stpA restrict infection by F-pilus-dependent ssRNA phages (preprint)
 b3931	literature	IGI	genetic	P	GO:0051607	PPR:PPR1322915	2026	extra copies of hslU restrict infection by F-pilus-dependent ssRNA phages (preprint)
-b2453	literature	IDA	direct	F	GO:0016620	PMID:42792597	2026	cells expressing EutG reduce up to 150 mM furfural to furfuryl alcohol
+b2453	literature	IMP	genetic	F	GO:0016620	PMID:42792597	2026	cells expressing EutG reduce up to 150 mM furfural to furfuryl alcohol (engineered whole-cell conversion of a non-natural substrate; recoded IDA->IMP)
 b3472	literature	IMP	genetic	P	GO:0042953	PMID:42752207	2026	dcrB mutants lose viability under lipoprotein maturation stress and have altered Lpp-peptidoglycan links
 b3472	literature	IPI	interaction_expression	F	GO:0005515	PMID:42752207	2026	genetic and biochemical tests indicate DcrB binds Lpp to promote its maturation
 b0950	literature	IDA	direct	F	GO:0005548	PPR:PPR1321719	2026	neutron reflectometry shows PqiABC bridging both membranes and moving phospholipids (preprint)

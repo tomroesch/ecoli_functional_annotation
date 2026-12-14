@@ -44,7 +44,13 @@ API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 
 # Gene symbols that are also ordinary words or common abbreviations in lower case.
 AMBIGUOUS = set("""add ahr apt bax can cdh cho def eco era flu ftp gpt gut lit map mug pal php
-rem rep rho rna sad spy tag tam tap tar tas ves ivy""".split())
+rem rep rho rna sad spy tag tam tap tar tas ves ivy maa""".split())
+# Skipped in the (case-insensitive) full-text search: names shared with other species
+# or common terms (Bacillus YjbH; "YNBG" yeast medium; ...). Abstract matching still applies.
+FULLTEXT_SKIP = {"yjbH", "ynbG", "naRNA1", "orzP"}
+# Typing and detection markers: papers naming only these y-ome genes are counted
+# ('mention') but not queued for review (phylogroup PCR, STEC detection, QRDR typing).
+MARKERS = {"yjaA", "yaiO", "yecE", "phoE", "parE"}
 STANDARD = re.compile(r"[a-z]{3}[A-Z][A-Za-z0-9]*")  # standard gene-name form, e.g. ycfD
 
 
@@ -144,7 +150,8 @@ def merge(existing, new_rows, genes_by_id, cited):
                                 if c in classes), "not_classified")
         if row.get("status") in ("", None, "new", "mention", "in_ecocyc"):
             yome = [g for g in row["matched_genes"].split(";")
-                    if (genes_by_id.get(g, {}).get("class") or genes_by_id.get(g, {}).get("ecocyc_class")) in C.YOME]
+                    if (genes_by_id.get(g, {}).get("class") or genes_by_id.get(g, {}).get("ecocyc_class")) in C.YOME
+                    and genes_by_id.get(g, {}).get("symbol") not in MARKERS]
             if row["pmid"] and yome and all(row["pmid"] in cited.get(g, ()) for g in yome):
                 row["status"] = "in_ecocyc"
             else:
@@ -198,7 +205,8 @@ def main():
     rows, failed = [], []
     # Only uncharacterized genes are searched in full text: names of better-known genes
     # are reused too often (PCR markers, homologs in other species) for hits to be useful.
-    unchar = [g for g in genes if (g["class"] or g["ecocyc_class"]) == "uncharacterized"]
+    unchar = [g for g in genes if (g["class"] or g["ecocyc_class"]) == "uncharacterized"
+              and g["symbol"] not in FULLTEXT_SKIP]
 
     if args.mode == "abstracts":
         last = state.get("last_abstracts_scan")
