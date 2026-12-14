@@ -58555,3 +58555,63 @@ b1242	literature	IGI	genetic	P	L-threonine import	PMID:40248429	2025	multicopy s
 b2845	literature	IGI	genetic	P	L-threonine import	PMID:40248429	2025	multicopy suppressor of threonine-uptake deficiency
 b4156	literature	IGI	genetic	P	L-threonine import	PMID:40248429	2025	multicopy suppressor of threonine-uptake deficiency
 b1051	literature	IPI	interaction_expression	F	protein binding	PPR:PPR982330	2025	binds HU and beta-clamp (preprint)
+b1265	literature	IMP	genetic	P	transcription attenuation	PMID:43166759	2026	deleting the trpL attenuator removes part of the L-threonine induction of the trp promoter
+b3649	literature	IMP	genetic	P	GO:0031564	PMID:43136945	2026	loss of the omega subunit suppresses the termination defect of rho mutants in vivo
+b3649	literature	IDA	direct	P	GO:0031564	PMID:43136945	2026	RNA polymerase lacking omega is more sensitive to Rho-dependent termination in vitro
+b3982	literature	IGI	genetic	P	GO:0031564	PMID:43136945	2026	NusG C-terminal domain substitutions suppress rho mutant termination defects without omega
+b2616	literature	ISS	computational	P	homology search	PPR:PPR1385931	2026	modelling of RecN-driven RecA filament transport extends to cell-spanning E. coli filaments (preprint)
+b1926	literature	IEP	interaction_expression	P	GO:1902021	PMID:43164845	2026	NhaR binds upstream of the fliDST operon and represses it in response to sodium
+b4428	literature	IMP	genetic	P	GO:0051607	PMID:43112746	2026	chromosomal hokB gives the strongest inhibition of BASEL phages 48, 34 and 39
+b3786	literature	IMP	genetic	P	GO:0098671	PMID:43112746	2026	loss of wecB impairs infection by BASEL phage 48, suggesting a surface glycan receptor
+b3094	literature	IMP	genetic	P	host cell invasion	PPR:PPR1378294	2026	deleting exuR changes the transcriptome and lowers epithelial invasion after growth on propionate (preprint)
+b1755	literature	ISS	computational	F	nanoparticle binding	PMID:43052509	2026	docking and molecular dynamics predict persistent YnjC association with ZnO and TiO2
+b3051	literature	IDA	direct	C	GO:0098797	PPR:PPR1370132	2026	cryo-EM shows YqiK assembles a 54-subunit membrane cage 38 nm wide (preprint)
+b3050	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR1370132	2026	YqiJ co-purifies with YqiK through the flotillin cage preparation (preprint)
+b0951	literature	IDA	direct	P	GO:0120010	PMID:42994424	2026	cryo-EM flexibility analysis shows MCE rings shearing to open and close the PqiB channel
+b4663	literature	IPI	interaction_expression	F	GO:0005515	PMID:43167266	2026	proximity labelling and co-immunoprecipitation show AzuC binds PoxB, GatD and TnaA
+b3622	literature	IMP	genetic	P	GO:0009279	PMID:42975408	2026	cells lacking waaL are sensitive to deoxycholate even when O-antigen stays cytoplasmic
+b3622	literature	IGI	genetic	P	GO:0009279	PMID:42975408	2026	removing Lpp or OmpA suppresses the bile sensitivity of waaL mutants
+b4428	literature	IMP	genetic	P	GO:0051607	PPR:PPR1359005	2026	chromosomal hokB gives the strongest inhibition of BASEL phages (preprint)
+b3241	literature	IEP	interaction_expression	P	response to aromatic acid	PMID:43070681	2026	the aaeXAB promoter is induced about 36-fold by p-coumaric acid in a reporter strain
+b4324	literature	IDA	direct	F	GO:0043565	PMID:43144918	2026	purified UxuR binds its own promoter, much more efficiently with the RNA polymerase alpha-subunit
+G0-16693	literature	IMP	genetic	P	GO:0009408	PMID:42975163	2026	gndA mutants grow less well at high temperature, independently of the overlapping 6PGD
+G0-16693	literature	IPI	interaction_expression	F	GO:0005515	PMID:42975163	2026	GndA associates with the pyruvate dehydrogenase complex and the inner membrane
+b4472	literature	IDA	direct	F	GO:0005548	PPR:PPR1354928	2026	native mass spectrometry shows the YhdP groove binds all major phospholipid classes (preprint)
+b2314	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR1354928	2026	DedD co-purifies with YhdP and engages it through its disordered region (preprint)
+b1350	literature	IDA	direct	F	GO:0008409	PPR:PPR1354289	2026	the C-terminal loop of RecE tunes its 5'-3' exonuclease activity for recombineering (preprint)
+b4314	literature	IEP	interaction_expression	P	GO:0010467	PMID:42954737	2026	fimA transcription rises 1.45-fold in a P899 lysogen while fimH stays unchanged
+b2669	literature	IMP	genetic	P	GO:0040007	PMID:42949856	2026	a stpA mutant of W3110 grows more slowly at 37 degrees
+b3251	literature	IMP	genetic	P	GO:0008360	PMID:42950050	2026	the MreB A53R variant reshapes cells and triggers metabolic rewiring through RpoE-Cra-GadE
+b1209	literature	IMP	genetic	P	GO:0044874	PPR:PPR1353470	2026	LolB R49, R34 and K45 are required for activity; charge reversal is lethal (preprint)
+b0891	literature	IGI	genetic	P	GO:0044874	PPR:PPR1353470	2026	LolA substitutions interact genetically with the charge-reversed LolB alleles (preprint)
+G0-16693	literature	IMP	genetic	P	GO:0009408	PPR:PPR1349679	2026	an RNA thermometer controls gndA translation and gndA mutants survive heat shock less well (preprint)
+b2029	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR1349679	2026	GndA recruits the Gnd dehydrogenase to the cell poles after heat shock (preprint)
+b2669	literature	IMP	genetic	P	GO:0006355	PMID:42911811	2026	StpA partly replaces H-NS in keeping proVWX repressed after acid and salt shock
+b1826	literature	IMP	genetic	P	GO:0009408	PMID:42967754	2026	loss-of-function mgrB mutations arise repeatedly in heat-evolved lineages
+b4242	literature	IMP	genetic	P	GO:0009408	PMID:42967754	2026	MgtA over-production downstream of mgrB loss is causal for heat shock resistance
+b2346	literature	IMP	genetic	P	GO:0120010	PMID:42903939	2026	an mlaA deletion resists turnercyclamycin B but not the C14 analogue
+b2948	literature	IEP	interaction_expression	P	GO:0046677	PPR:PPR1334758	2026	clinical isolates with high yqgE expression are more drug resistant and more cytotoxic (preprint)
+b1265	literature	IMP	genetic	P	transcription attenuation	PPR:PPR1332964	2026	deleting the trpL attenuator removes part of the L-threonine induction of the trp promoter (preprint)
+b1065	literature	IMP	genetic	P	GO:0055085	PMID:42905006	2026	over-expressing mdtH raises extracellular cyanidin rutinoside by 16 percent
+b0128	literature	IMP	genetic	P	GO:0055085	PMID:42905006	2026	over-expressing yadH raises extracellular cyanidin glucoside by 31 percent
+b3611	literature	IPI	interaction_expression	F	GO:0005515	PMID:42815374	2026	the crystal structure shows YibN binding YidC transmembrane helix 1 and the core
+b3705	literature	IPI	interaction_expression	F	GO:0005515	PMID:42815374	2026	YidC transmembrane helix 1 forms the main interface with YibN
+b1951	literature	HMP	high_throughput	P	GO:0046677	PMID:42851763	2026	CRISPRi knockdown of rcsA changes the killing kinetics of persisters
+b2193	literature	HMP	high_throughput	P	GO:0046677	PMID:42851763	2026	CRISPRi knockdown of narP changes the killing kinetics of persisters
+b1040	literature	HMP	high_throughput	P	GO:0046677	PMID:42851763	2026	CRISPRi knockdown of csgD changes a distinct phase of antibiotic killing
+b0684	literature	ISS	computational	F	GO:0005515	PPR:PPR1326198	2026	simulations predict FldA docking on open-state IspG with Tyr58 bridging to the cluster (preprint)
+b3095	literature	IPI	interaction_expression	F	GO:0042803	PPR:PPR1325038	2026	ultracentrifugation and cysteine crosslinking show YqjA is a dimer (preprint)
+b3095	literature	ISS	computational	F	GO:0005548	PPR:PPR1325038	2026	modelling predicts a lipid-binding site at the YqjA dimer interface (preprint)
+b2669	literature	IGI	genetic	P	GO:0051607	PPR:PPR1322915	2026	extra copies of stpA restrict infection by F-pilus-dependent ssRNA phages (preprint)
+b3931	literature	IGI	genetic	P	GO:0051607	PPR:PPR1322915	2026	extra copies of hslU restrict infection by F-pilus-dependent ssRNA phages (preprint)
+b2453	literature	IDA	direct	F	GO:0016620	PMID:42792597	2026	cells expressing EutG reduce up to 150 mM furfural to furfuryl alcohol
+b3472	literature	IMP	genetic	P	GO:0042953	PMID:42752207	2026	dcrB mutants lose viability under lipoprotein maturation stress and have altered Lpp-peptidoglycan links
+b3472	literature	IPI	interaction_expression	F	GO:0005515	PMID:42752207	2026	genetic and biochemical tests indicate DcrB binds Lpp to promote its maturation
+b0950	literature	IDA	direct	F	GO:0005548	PPR:PPR1321719	2026	neutron reflectometry shows PqiABC bridging both membranes and moving phospholipids (preprint)
+b0951	literature	IDA	direct	F	GO:0005548	PPR:PPR1321719	2026	neutron reflectometry shows PqiABC bridging both membranes and moving phospholipids (preprint)
+b0952	literature	IDA	direct	F	GO:0005548	PPR:PPR1321719	2026	neutron reflectometry shows PqiABC bridging both membranes and moving phospholipids (preprint)
+b1357	literature	IMP	genetic	P	GO:0006950	PPR:PPR1317903	2026	de-repressed ydaS causes membrane hyperpolarisation, leaky membranes and filamentation (preprint)
+b1356	literature	IMP	genetic	P	GO:0006355	PPR:PPR1317903	2026	CRISPRi depletion of racR de-represses the ydaS/ydaT toxin module (preprint)
+b1927	literature	IDA	direct	F	GO:0004556	PMID:43010806	2026	AmyA hydrolyses linear maltodextrins to maltose and maltotriose but not cyclodextrins
+b1927	literature	IMP	genetic	P	GO:0005977	PMID:43010806	2026	deleting amyA delays growth on maltose and raises glycogen accumulation
+b3660	literature	IMP	genetic	P	GO:0055085	PMID:42697267	2026	over-expressing yicL promotes L-tryptophan efflux and raises the titre
