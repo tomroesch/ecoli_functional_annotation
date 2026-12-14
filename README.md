@@ -37,14 +37,16 @@ and evidence from preprints is shown but does not change a class.
 
 ## How it stays up to date (fully automated)
 
-- **Daily** (`.github/workflows/daily.yml`): scans newly indexed papers, continues the
-  one-off full-text backfill, and lets the agent review up to 150 waiting papers
-  whenever more than 20 are waiting. The website updates with every commit.
-- **Weekly** (`.github/workflows/weekly.yml`): searches the full text of papers
-  published in the last 7 days, the agent reviews what is waiting, then writes a report
-  in [`reports/`](reports/).
-- The agent follows [`UPDATE_INSTRUCTIONS.md`](UPDATE_INSTRUCTIONS.md), which a person
-  can also follow by hand.
+- **Daily scan** (GitHub Actions, `.github/workflows/daily.yml`): finds newly indexed
+  papers, continues the one-off full-text backfill, recomputes the data and rebuilds
+  the website.
+- **Weekly scan** (GitHub Actions, `.github/workflows/weekly.yml`): searches the full
+  text of papers published in the last 7 days.
+- **Review and report** (Claude Code on the maintainer's computer,
+  `scripts/local_review.sh`): every day while more than 20 papers wait, and every
+  Monday, Claude reviews the waiting papers following
+  [`UPDATE_INSTRUCTIONS.md`](UPDATE_INSTRUCTIONS.md) and the script pushes the result.
+  On Mondays Claude also writes a report in [`reports/`](reports/).
 - The only manual step is importing a new EcoCyc release (it needs a BioCyc licence).
 
 ## Current numbers
@@ -62,7 +64,7 @@ See the website (`docs/`, served by GitHub Pages), the latest report, or
 | `scripts/` | The four Python scripts that build and update `data/` and the website data |
 | `reports/` | One Markdown report per weekly update |
 | `docs/` | The website (GitHub Pages) |
-| `.github/workflows/` | The daily and weekly automation |
+| `.github/workflows/` | The daily and weekly literature scans (GitHub Actions) |
 
 Each folder has its own README that explains every file in it. A local copy also has a
 `databases/` folder with the licensed EcoCyc flat files; `.gitignore` keeps it out of
@@ -83,8 +85,10 @@ python -m http.server -d docs 8000                            # view the site at
 
 1. Push this folder to a new GitHub repository.
 2. *Settings → Pages*: deploy from branch `main`, folder `/docs`.
-3. *Settings → Secrets and variables → Actions*: add `ANTHROPIC_API_KEY`.
-4. *Settings → Actions → General → Workflow permissions*: allow read and write.
+3. *Settings → Actions → General → Workflow permissions*: allow read and write.
+4. On the computer that runs the reviews: install Claude Code, log in, and run
+   `scripts/local_review.sh install`.
+No secrets or API keys are needed.
 
 ## Licence and attribution
 

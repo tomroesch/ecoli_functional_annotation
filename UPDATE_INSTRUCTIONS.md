@@ -1,8 +1,10 @@
 # Update instructions
 
-This file says how the database is kept up to date. Everything runs automatically
-in GitHub Actions (`.github/workflows/`); an AI agent (Claude) carries out parts B
-and C. A person can follow the same steps by hand.
+This file says how the database is kept up to date. The scans (part A) run in GitHub
+Actions (`.github/workflows/`). The review (part B) and the weekly report (part C)
+are carried out by Claude Code on the maintainer's computer: `scripts/local_review.sh`
+runs daily, pulls the repository, starts Claude on this file and pushes the commit. A person can
+follow the same steps by hand.
 
 The goal: (1) find papers and preprints that bear on the function of E. coli K-12
 genes, prioritising the y-ome (genes EcoCyc classes as *uncharacterized* or
@@ -13,7 +15,7 @@ All scripts use only the Python 3 standard library. Run them from the repository
 
 ---
 
-## Part A: Scans (run by the workflows before the agent starts)
+## Part A: Scans (GitHub Actions; no need to run them during a review)
 
 | When | Command | What it finds |
 |---|---|---|
@@ -24,8 +26,16 @@ All scripts use only the Python 3 standard library. Run them from the repository
 
 Each scan adds papers to `data/literature.tsv` with status `new` when they name a
 y-ome gene. `python scripts/summarize.py --backlog` prints how many wait for review.
-The daily workflow runs part B whenever more than 20 papers wait; the weekly
-workflow always runs parts B and C.
+`scripts/local_review.sh` runs part B whenever more than 20 papers wait, and parts B
+and C every Monday (after the weekly scan). It pulls before and commits and pushes
+after, so the agent only edits files.
+
+**Before starting** a review: `git pull`. **After finishing**: run
+`python scripts/summarize.py`, commit `data/`, `docs/` and `reports/` with the message
+`Daily review <date>: <n> papers` or `Weekly update <date>: <n> papers reviewed,
+<m> genes upgraded`, then `git pull --rebase` and `git push`. If the rebase reports a
+conflict in a generated file (`data/genes.tsv`, `data/history.tsv`, `docs/data.json`),
+keep either side and run `summarize.py` again before continuing the rebase.
 
 ## Part B: Review procedure (daily while the backlog is large, and weekly)
 
