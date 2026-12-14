@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E. coli y-ome tracker</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface: #ffffff; --surface-2: #f6f6f4; --border: #e2e2de;
+  --text: #191919; --text-2: #666666; --link: #1b64be;
+  --c-well: #0e3d7e; --c-partial: #338ced; --c-unc: #84b9f3;
+  --e-direct: #0e3d7e; --e-genetic: #1b64be; --e-interaction_expression: #338ced; --e-high_throughput: #84b9f3;
+  --e-author_statement: #8a8a8a; --e-computational: #b5b5b5; --e-none: #e4e4e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface: #191919; --surface-2: #222222; --border: #383838;
+    --text: #efefef; --text-2: #9c9c9c; --link: #84b9f3;
+    --c-well: #cce3fd; --c-partial: #84b9f3; --c-unc: #1b64be;
+    --e-direct: #cce3fd; --e-genetic: #84b9f3; --e-interaction_expression: #338ced; --e-high_throughput: #1b64be;
+    --e-author_statement: #9c9c9c; --e-computational: #6b6b6b; --e-none: #383838;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 36px 0 6px; }
+.sub, .note { color: var(--text-2); font-size: 13px; }
+a { color: var(--link); }
+nav { display: flex; gap: 4px; margin: 22px 0 8px; border-bottom: 1px solid var(--border); }
+nav button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px;
+  font: inherit; color: var(--text-2); cursor: pointer; }
+nav button.on { color: var(--text); border-bottom-color: var(--text); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+.tile { background: var(--surface-2); border-radius: 10px; padding: 14px 16px; }
+.tile .k { font-size: 13px; color: var(--text-2); }
+.tile .v { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .d { font-size: 12px; color: var(--text-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-2); margin: 8px 0; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+svg text { fill: var(--text-2); font-size: 12px; }
+.tip { position: fixed; pointer-events: none; background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 10px; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 10; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+input, select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--text-2); font-weight: 500; border-bottom: 1px solid var(--border); padding: 6px; cursor: pointer; white-space: nowrap; }
+td { border-bottom: 1px solid var(--border); padding: 5px 6px; vertical-align: top; }
+td.nw { white-space: nowrap; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+tr.g:hover { background: var(--surface-2); cursor: pointer; }
+.pill { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 12px; border: 1px solid var(--border); white-space: nowrap; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+.pager { display: flex; gap: 8px; align-items: center; margin: 10px 0; font-size: 13px; color: var(--text-2); }
+.pager button { font: inherit; padding: 3px 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 6px; cursor: pointer; }
+.detail { background: var(--surface-2); border-radius: 10px; padding: 14px 18px; margin: 10px 0; }
+.report { border-top: 1px solid var(--border); padding-top: 8px; }
+.report summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1><i>E. coli</i> K-12 y-ome tracker</h1>
+  <div class="sub" id="meta">Loading…</div>
+  <nav id="tabs">
+    <button data-t="overview" class="on">Overview</button>
+    <button data-t="genes">Genes</button>
+    <button data-t="papers">New papers</button>
+    <button data-t="reports">Weekly reports</button>
+    <button data-t="about">Method</button>
+  </nav>
+
+  <section id="overview">
+    <div class="tiles" id="tiles"></div>
+    <h2>How strong is the evidence behind each gene?</h2>
+    <div class="note">Genes by class, split by the strongest evidence for a function or biological process (cellular-location-only evidence excluded). Blue = experimental, gray = statements and predictions.</div>
+    <div class="legend" id="evLegend"></div>
+    <svg id="profile" width="100%" height="190" role="img" aria-label="Evidence profile per gene class"></svg>
+    <h2>Over time</h2>
+    <div class="note">Uncharacterized and partially characterized genes after each update.</div>
+    <svg id="trend" width="100%" height="220" role="img" aria-label="Y-ome size over time"></svg>
+    <h2>Published counts</h2>
+    <table id="published"></table>
+  </section>
+
+  <section id="genes" class="hidden">
+    <div class="filters">
+      <input id="q" placeholder="Search name, b-number or product" size="34">
+      <select id="fClass"><option value="">All classes</option></select>
+      <select id="fEv"><option value="">Any best evidence</option></select>
+      <select id="fFlag"><option value="">All genes</option><option value="new">With new papers</option><option value="changed">Class upgraded</option><option value="discordant">Class and evidence disagree</option></select>
+    </div>
+    <div class="pager" id="pager"></div>
+    <div id="detail"></div>
+    <table id="geneTable"></table>
+  </section>
+
+  <section id="papers" class="hidden">
+    <div class="filters">
+      <select id="pStatus"><option value="">All statuses</option><option>new</option><option>relevant</option><option>not_relevant</option><option>in_ecocyc</option><option>unclear</option></select>
+      <select id="pPrio"><option value="">All priorities</option><option>uncharacterized</option><option>partial</option></select>
+      <input id="pq" placeholder="Search title or gene" size="30">
+    </div>
+    <div class="note" id="pNote"></div>
+    <table id="paperTable"></table>
+  </section>
+
+  <section id="reports" class="hidden"><div id="reportList"></div></section>
+
+  <section id="about" class="hidden">
+    <h2>What this is</h2>
+    <p>A self-updating record of how well each gene of <i>E. coli</i> K-12 MG1655 is functionally characterized. It starts from EcoCyc's curated characterization classes and adds literature published after the EcoCyc release, found by an automated daily scan of Europe PMC (PubMed and preprints) and reviewed weekly.</p>
+    <h2>Classes</h2>
+    <p><b>Well characterized</b>, <b>partially characterized</b> and <b>uncharacterized</b> follow EcoCyc (Moore et al. 2024). Partially plus uncharacterized genes form the <b>y-ome</b>. A gene's class is upgraded when newly curated evidence meets these rules: any new experimental evidence for function or process moves an uncharacterized gene to partial; new direct biochemical evidence for a molecular function moves a y-ome gene to well characterized. Genes are never downgraded automatically.</p>
+    <h2>Evidence categories</h2>
+    <p>Every GO and EcoCyc evidence code is mapped to one of six categories so genes can be compared: <b>direct</b> (IDA, EXP: assays of the gene product), <b>genetic</b> (IMP, IGI: mutant phenotypes, complementation), <b>interaction/expression</b> (IPI, IEP), <b>high-throughput</b> (HTP, HDA, HMP, HGI, HEP), <b>author statement</b> (TAS, NAS, IC) and <b>computational</b> (ISS, IBA, IEA and other inferences).</p>
+    <h2>How it is made</h2>
+    <p>This project is generated and maintained entirely by an AI agent (Claude, by Anthropic) without human review. Papers are found by searching titles and abstracts (and, for uncharacterized genes, Europe PMC's full-text index). The agent judges each paper from its abstract and, when the paper is open access, its full text. Mistakes are possible: check the cited paper before relying on a call. Papers the agent could not decide are marked <i>unclear</i>.</p>
+    <p class="note">Source code, data files and the update instructions are in the GitHub repository that hosts this page.</p>
+  </section>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const LABEL = {well_characterized: "Well characterized", partial: "Partially characterized", uncharacterized: "Uncharacterized",
+  not_classified: "Not classified", direct: "Direct", genetic: "Genetic", interaction_expression: "Interaction / expression",
+  high_throughput: "High-throughput", author_statement: "Author statement", computational: "Computational", none: "No evidence"};
+const CLS_VAR = {well_characterized: "--c-well", partial: "--c-partial", uncharacterized: "--c-unc"};
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Number(n).toLocaleString("en-US");
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block";
+  tip.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tip.style.top = (e.clientY + 14) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+let D, GENES, gSort = {k: "symbol", dir: 1}, page = 0;
+
+fetch("data.json").then(r => r.json()).then(d => {
+  D = d;
+  GENES = d.genes.map(row => Object.fromEntries(d.gene_cols.map((c, i) => [c, row[i]])));
+  GENES.forEach(g => { for (const c of d.gene_cols) if (c.startsWith("n_")) g[c] = +g[c]; });
+  const scans = Object.entries(d.last_scans).map(([k, v]) => `${k.replace("last_", "").replace("_scan", "")} scan ${v}`).join(" · ");
+  document.getElementById("meta").textContent = `Updated ${d.generated} · baseline EcoCyc ${d.ecocyc_version} · ${scans}`;
+  overview(); geneFilters(); renderGenes(); renderPapers(); renderReports();
+});
+
+document.getElementById("tabs").onclick = e => {
+  const t = e.target.dataset.t; if (!t) return;
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== t));
+  if (t === "overview") { drawProfile(); drawTrend(); }
+};
+addEventListener("resize", () => { if (!document.getElementById("overview").classList.contains("hidden")) { drawProfile(); drawTrend(); } });
+
+function overview() {
+  const h = D.history[D.history.length - 1], first = D.history[0];
+  const delta = (k) => { const x = h[k] - first[k]; return D.history.length > 1 ? ` (${x >= 0 ? "+" : ""}${x} since ${first.date})` : ""; };
+  document.getElementById("tiles").innerHTML = [
+    ["Uncharacterized genes", fmt(h.uncharacterized), `${h.uncharacterized_pct}% of ${fmt(h.classified_genes)} classified genes${delta("uncharacterized")}`],
+    ["Partially characterized", fmt(h.partial), `${(100 * h.partial / h.classified_genes).toFixed(1)}%${delta("partial")}`],
+    ["y-ome (partial + uncharacterized)", fmt(+h.partial + +h.uncharacterized), `${h.yome_pct}% of classified genes`],
+    ["Papers tracked for y-ome genes", fmt(h.papers_tracked), `${fmt(h.papers_reviewed)} reviewed · ${fmt(h.backlog || 0)} waiting · ${fmt(h.genes_upgraded)} genes upgraded`],
+  ].map(([k, v, d]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></div>`).join("");
+  document.getElementById("evLegend").innerHTML = [...D.categories, "none"].map(c => `<span><i style="background:var(--e-${c})"></i>${LABEL[c]}</span>`).join("");
+  document.getElementById("published").innerHTML = `<tr><th>Source</th><th>Release</th><th>Uncharacterized</th><th>Partial</th><th>Note</th></tr>
+    <tr><td>Ghatak et al. 2019, <a href="https://doi.org/10.1093/nar/gkz030">NAR</a></td><td>EcoCyc, EcoGene, UniProt, RegulonDB (2018)</td><td class="n">111 with no evidence</td><td class="n">—</td><td>y-ome = 1,600 of 4,623 genes (34.6%) lacking experimental evidence of function</td></tr>
+    <tr><td>Moore et al. 2024, <a href="https://doi.org/10.1093/nar/gkae857">NAR</a></td><td>EcoCyc (2024)</td><td class="n">738 (15.5%)</td><td class="n">≈ half of the former y-ome</td><td>Introduced the Partially characterized class</td></tr>
+    <tr><td>EcoCyc release</td><td>${D.ecocyc_version}</td><td class="n">${fmt(D.history[0].uncharacterized)} (${D.history[0].uncharacterized_pct}%)</td><td class="n">${fmt(D.history[0].partial)}</td><td>Baseline of this tracker</td></tr>
+    <tr><td><b>This tracker</b></td><td>${h.date}</td><td class="n"><b>${fmt(h.uncharacterized)} (${h.uncharacterized_pct}%)</b></td><td class="n"><b>${fmt(h.partial)}</b></td><td>EcoCyc plus newly curated literature</td></tr>`;
+  drawProfile(); drawTrend();
+}
+
+function drawProfile() {
+  const svg = document.getElementById("profile"), W = svg.clientWidth || 900, left = 170, right = 70, rowH = 34, top = 10;
+  const cats = [...D.categories, "none"];
+  let s = "";
+  D.classes.forEach((cls, i) => {
+    const p = D.evidence_profile[cls] || {}, total = cats.reduce((a, c) => a + (p[c] || 0), 0);
+    const y = top + i * (rowH + 16); let x = left;
+    s += `<text x="0" y="${y + rowH / 2 + 4}" style="fill:var(--text)">${LABEL[cls]}</text>`;
+    cats.forEach(c => {
+      const n = p[c] || 0; if (!n) return;
+      const w = (W - left - right) * n / total;
+      s += `<rect x="${x + 1}" y="${y}" width="${Math.max(w - 2, 1)}" height="${rowH}" rx="3" fill="var(--e-${c})"
+        data-t="${LABEL[cls]} · ${LABEL[c]}: <b>${fmt(n)}</b> genes (${(100 * n / total).toFixed(1)}%)"></rect>`;
+      x += w;
+    });
+    s += `<text x="${W - right + 8}" y="${y + rowH / 2 + 4}">${fmt(total)}</text>`;
+  });
+  svg.innerHTML = s;
+  svg.querySelectorAll("rect").forEach(r => { r.onmousemove = e => showTip(e, r.dataset.t); r.onmouseleave = hideTip; });
+}
+
+function drawTrend() {
+  const svg = document.getElementById("trend"), W = svg.clientWidth || 900, H = 220, L = 50, R = 140, T = 14, B = 28;
+  const hs = D.history, keys = [["uncharacterized", "--c-unc"], ["partial", "--c-partial"]];
+  const max = Math.max(...hs.flatMap(h => keys.map(([k]) => +h[k]))) * 1.1;
+  const X = i => hs.length === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (hs.length - 1);
+  const Y = v => T + (H - T - B) * (1 - v / max);
+  let s = "";
+  for (let t = 0; t <= 4; t++) { const v = Math.round(max * t / 4);
+    s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  [0, hs.length - 1].filter((v, i, a) => a.indexOf(v) === i).forEach(i => s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${hs[i].date}</text>`);
+  keys.forEach(([k, col]) => {
+    s += `<polyline fill="none" stroke="var(${col})" stroke-width="2" points="${hs.map((h, i) => X(i) + "," + Y(+h[k])).join(" ")}"/>`;
+    hs.forEach((h, i) => s += `<circle cx="${X(i)}" cy="${Y(+h[k])}" r="4" fill="var(${col})" stroke="var(--surface)" stroke-width="2"/>`);
+    const last = hs[hs.length - 1];
+    s += `<text x="${X(hs.length - 1) + 10}" y="${Y(+last[k]) + 4}" style="fill:var(--text)">${LABEL[k]} ${fmt(last[k])}</text>`;
+  });
+  s += `<rect id="hit" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/>`;
+  svg.innerHTML = s;
+  svg.querySelector("#hit").onmousemove = e => {
+    const bx = svg.getBoundingClientRect(), x = e.clientX - bx.left;
+    let i = 0, best = 1e9; hs.forEach((h, j) => { const dd = Math.abs(X(j) - x); if (dd < best) { best = dd; i = j; } });
+    showTip(e, `<b>${hs[i].date}</b> (EcoCyc ${hs[i].ecocyc_version})<br>Uncharacterized ${fmt(hs[i].uncharacterized)}<br>Partial ${fmt(hs[i].partial)}`);
+  };
+  svg.querySelector("#hit").onmouseleave = hideTip;
+}
+
+function geneFilters() {
+  D.classes.concat(["not_classified"]).forEach(c => document.getElementById("fClass").insertAdjacentHTML("beforeend", `<option value="${c}">${LABEL[c]}</option>`));
+  [...D.categories, "none"].forEach(c => document.getElementById("fEv").insertAdjacentHTML("beforeend", `<option value="${c}">${LABEL[c]}</option>`));
+  ["q", "fClass", "fEv", "fFlag"].forEach(id => document.getElementById(id).oninput = () => { page = 0; renderGenes(); });
+}
+
+const EXPER = new Set(["direct", "genetic", "interaction_expression", "high_throughput"]);
+function filteredGenes() {
+  const q = document.getElementById("q").value.toLowerCase(), fc = document.getElementById("fClass").value,
+        fe = document.getElementById("fEv").value, ff = document.getElementById("fFlag").value;
+  return GENES.filter(g => (!q || (g.symbol + " " + g.gene_id + " " + g.product).toLowerCase().includes(q))
+    && (!fc || g.class === fc) && (!fe || g.best_function_evidence === fe)
+    && (ff !== "new" || g.n_new_papers > 0) && (ff !== "changed" || g.class_changed)
+    && (ff !== "discordant" || (g.class === "uncharacterized" && EXPER.has(g.best_function_evidence))
+        || (g.class === "well_characterized" && !EXPER.has(g.best_function_evidence))));
+}
+
+function renderGenes() {
+  const cols = [["symbol", "Gene"], ["gene_id", "b-number"], ["product", "Product"], ["class", "Class"],
+    ["best_function_evidence", "Best evidence"], ["n_direct", "Direct"], ["n_genetic", "Genetic"],
+    ["n_interaction_expression", "Int./expr."], ["n_high_throughput", "HTP"], ["n_computational", "Comp."],
+    ["n_ecocyc_pubs", "EcoCyc refs"], ["n_new_papers", "New papers"]];
+  const rows = filteredGenes().sort((a, b) => (a[gSort.k] > b[gSort.k] ? 1 : a[gSort.k] < b[gSort.k] ? -1 : 0) * gSort.dir);
+  const per = 100, pages = Math.max(1, Math.ceil(rows.length / per)); page = Math.min(page, pages - 1);
+  document.getElementById("pager").innerHTML = `${fmt(rows.length)} genes · page ${page + 1} of ${pages}
+    <button id="prev">‹</button><button id="next">›</button> <span>Click a column to sort, a row for details.</span>`;
+  document.getElementById("prev").onclick = () => { page = Math.max(0, page - 1); renderGenes(); };
+  document.getElementById("next").onclick = () => { page = Math.min(pages - 1, page + 1); renderGenes(); };
+  const t = document.getElementById("geneTable");
+  t.innerHTML = `<tr>${cols.map(([k, l]) => `<th data-k="${k}">${l}${gSort.k === k ? (gSort.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>` +
+    rows.slice(page * per, page * per + per).map(g => `<tr class="g" data-id="${esc(g.gene_id)}">
+      <td><i>${esc(g.symbol)}</i></td><td>${esc(g.gene_id)}</td><td>${esc(g.product)}</td>
+      <td class="nw">${CLS_VAR[g.class] ? `<span class="dot" style="background:var(${CLS_VAR[g.class]})"></span>` : ""}${LABEL[g.class] || g.class}${g.class_changed ? " ↑" : ""}</td>
+      <td class="nw"><span class="dot" style="background:var(--e-${g.best_function_evidence})"></span>${LABEL[g.best_function_evidence]}</td>
+      ${cols.slice(5).map(([k]) => `<td class="n">${g[k] || ""}</td>`).join("")}</tr>`).join("");
+  t.querySelectorAll("th").forEach(th => th.onclick = () => { const k = th.dataset.k; gSort = {k, dir: gSort.k === k ? -gSort.dir : (k.startsWith("n_") ? -1 : 1)}; renderGenes(); });
+  t.querySelectorAll("tr.g").forEach(tr => tr.onclick = () => geneDetail(tr.dataset.id));
+}
+
+function geneDetail(id) {
+  const g = GENES.find(x => x.gene_id === id), el = document.getElementById("detail");
+  const papers = D.papers.filter(p => p.matched_genes.split(";").includes(id));
+  const ev = D.new_evidence.filter(e => e.gene_id === id);
+  el.innerHTML = `<div class="detail"><b><i>${esc(g.symbol)}</i></b> · ${esc(g.gene_id)} · ${esc(g.product)}
+    · <a href="https://ecocyc.org/gene?orgid=ECOLI&id=${encodeURIComponent(g.ecocyc_id)}" target="_blank">EcoCyc</a>
+    <div class="note">EcoCyc ${D.ecocyc_version}: ${LABEL[g.ecocyc_class] || g.ecocyc_class} · now: ${LABEL[g.class] || g.class}${g.class_changed ? " (upgraded " + g.class_changed + ")" : ""}
+    · evidence rows: ${D.categories.map(c => `${LABEL[c]} ${g["n_" + c]}`).join(", ")}</div>
+    ${ev.length ? `<p><b>Newly curated evidence</b></p><ul>${ev.map(e => `<li>${LABEL[e.category]} (${esc(e.evidence_code)}, aspect ${esc(e.aspect)}) ${esc(e.term)} · ${esc(e.reference)} — ${esc(e.note)}</li>`).join("")}</ul>` : ""}
+    ${papers.length ? `<p><b>Papers since the EcoCyc release</b></p><ul>${papers.map(p => `<li>${paperLink(p)} <span class="pill">${p.status}</span> ${esc(p.summary)}</li>`).join("")}</ul>` : `<p class="note">No new papers tracked for this gene.</p>`}</div>`;
+  el.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+
+function paperLink(p) {
+  const url = p.doi ? "https://doi.org/" + p.doi : p.pmid ? "https://pubmed.ncbi.nlm.nih.gov/" + p.pmid : "https://europepmc.org/search?query=" + encodeURIComponent(p.paper_id);
+  return `<a href="${url}" target="_blank">${esc(p.title)}</a> <span class="note">${esc(p.journal)} ${esc((p.pub_date || "").slice(0, 7))}</span>`;
+}
+
+// One name per gene: the gene symbol, not also its protein spelling (YciX / yciX).
+const syms = p => [...new Map(p.matched_symbols.split(";").filter(Boolean).map(x => [x.toLowerCase(), x[0].toLowerCase() + x.slice(1)])).values()];
+
+function renderPapers() {
+  const go = () => {
+    const st = document.getElementById("pStatus").value, pr = document.getElementById("pPrio").value, q = document.getElementById("pq").value.toLowerCase();
+    const rows = D.papers.filter(p => (!st || p.status === st) && (!pr || p.priority === pr)
+      && (!q || (p.title + " " + p.matched_symbols + " " + p.matched_genes).toLowerCase().includes(q)));
+    document.getElementById("pNote").textContent = `${fmt(rows.length)} papers mentioning y-ome genes (showing up to 300, newest first). Papers that only mention well-characterized genes are counted but not listed.`;
+    document.getElementById("paperTable").innerHTML = `<tr><th>Paper</th><th>Genes</th><th>Priority</th><th>Status</th><th>Review summary</th></tr>` +
+      rows.slice(0, 300).map(p => `<tr><td>${paperLink(p)}</td><td><i>${esc(syms(p).slice(0, 8).join(", "))}${syms(p).length > 8 ? " …" : ""}</i></td>
+        <td>${LABEL[p.priority] || p.priority}</td><td><span class="pill">${p.status}</span></td><td>${esc(p.summary)}</td></tr>`).join("");
+  };
+  ["pStatus", "pPrio", "pq"].forEach(id => document.getElementById(id).oninput = go); go();
+}
+
+// Minimal Markdown for the reports: headings, lists, tables, links, bold, italics, code.
+function md(src) {
+  const inline = t => esc(t).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\*([^*]+)\*/g, "<i>$1</i>").replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s)<]+)/g, '$1<a href="$2" target="_blank">$2</a>');
+  const out = [], lines = src.split("\n"); let i = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^#{1,4} /.test(l)) { const n = l.match(/^#+/)[0].length; out.push(`<h${n + 2}>${inline(l.slice(n + 1))}</h${n + 2}>`); i++; }
+    else if (/^\s*\|/.test(l)) { const rows = []; while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
+      out.push("<table><tr>" + cells(rows[0]).map(c => `<th>${c}</th>`).join("") + "</tr>" +
+        rows.slice(2).map(r => "<tr>" + cells(r).map(c => `<td>${c}</td>`).join("") + "</tr>").join("") + "</table>"); }
+    else if (/^\s*[-*] /.test(l)) { const items = []; while (i < lines.length && /^\s*[-*] /.test(lines[i])) items.push(lines[i++].replace(/^\s*[-*] /, ""));
+      out.push("<ul>" + items.map(t => `<li>${inline(t)}</li>`).join("") + "</ul>"); }
+    else if (l.trim()) { const para = []; while (i < lines.length && lines[i].trim() && !/^(#|\s*\||\s*[-*] )/.test(lines[i])) para.push(lines[i++]);
+      out.push(`<p>${inline(para.join(" "))}</p>`); }
+    else i++;
+  }
+  return out.join("\n");
+}
+
+function renderReports() {
+  document.getElementById("reportList").innerHTML = D.reports.length ? D.reports.map((r, i) =>
+    `<details class="report" ${i === 0 ? "open" : ""}><summary>${esc(r.name.replace(".md", ""))}</summary>${md(r.markdown)}</details>`).join("")
+    : `<p class="note">No reports yet.</p>`;
+}
+</script>
+</body>
+</html>

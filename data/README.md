@@ -1,0 +1,18 @@
+# data/
+
+The database, as plain tab-separated tables that can be opened in any spreadsheet
+program. Scripts in `scripts/` write these files. During reviews, the agent edits only
+`evidence.tsv` and `literature.tsv` (see `UPDATE_INSTRUCTIONS.md`).
+
+| File | One row per | Contents |
+|---|---|---|
+| `genes.tsv` | gene (4,688) | Identifiers, product, EcoCyc class at the baseline release (`ecocyc_class`), current class (`class`), strongest evidence for function (`best_function_evidence`), number of evidence records per category, number of EcoCyc references and of new papers. Summary columns are recomputed by `summarize.py`. |
+| `evidence.tsv` | evidence record | Gene, source (`ecocyc_go` = EcoCyc GO annotation, `ecocyc` = EcoCyc citation with evidence code, `literature` = curated by this project), evidence code, category, GO aspect (F function, P process, C component), GO term, reference, year, note. |
+| `literature.tsv` | paper or preprint | Papers found by the literature scan since the baseline: identifiers, title, journal, date, matched genes, priority (class of the least characterized matched gene), review status, review date and a one-sentence summary. |
+| `history.tsv` | update (date) | Gene counts per class, papers tracked and reviewed, and the review backlog after each run; the y-ome over time. |
+| `ecocyc_references.tsv` | gene–paper pair | Every PubMed id EcoCyc cites for each gene. Used to skip papers EcoCyc has already curated. Rewritten by `import_ecocyc.py`. |
+| `state.json` | — | EcoCyc version in use, the date each literature scan last ran, and how far the full-text backfill has got. |
+
+Review statuses in `literature.tsv`: `new` (not yet reviewed), `mention` (only
+well-characterized genes matched; counted, not reviewed), `in_ecocyc` (already cited by
+EcoCyc), `relevant`, `not_relevant`, `unclear` (needs a human decision).

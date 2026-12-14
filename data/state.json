@@ -1,0 +1,9 @@
+{
+  "ecocyc_version": "30.0",
+  "fulltext_backfill": {
+    "next": 0,
+    "since": "2025-01-01",
+    "until": "2026-12-07"
+  },
+  "last_abstracts_scan": "2026-12-14"
+}

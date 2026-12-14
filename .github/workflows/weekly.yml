@@ -1,0 +1,43 @@
+# Every Monday: search the full text of papers published in the last 7 days for
+# uncharacterized genes, let Claude review all waiting papers (up to 150) and
+# write the weekly report in reports/, then commit.
+name: Weekly scan, review and report
+on:
+  schedule:
+    - cron: "43 5 * * 1"   # Mondays 05:43 UTC, after the daily run
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+concurrency: data-update
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan new papers (titles and abstracts)
+        run: python scripts/scan_literature.py abstracts
+      - name: Full-text search, papers published in the last 7 days
+        run: python scripts/scan_literature.py fulltext
+      - run: python scripts/summarize.py
+      - name: Review and write the weekly report with Claude
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Carry out the weekly update of this repository exactly as described in
+            UPDATE_INSTRUCTIONS.md: part B (review procedure, up to 150 papers), then
+            part C (weekly report). Do not commit; the workflow commits.
+          claude_args: "--max-turns 500 --allowedTools Bash,Read,Write,Edit,Glob,Grep,WebFetch"
+      - name: Commit changes
+        run: |
+          python scripts/summarize.py
+          git config user.name "y-ome tracker bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data docs reports
+          git diff --cached --quiet || git commit -m "Weekly update $(date -u +%F)"
+          git push

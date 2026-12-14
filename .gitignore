@@ -1,0 +1,5 @@
+# Local copies of EcoCyc releases: licensed and large. They live in databases/ on
+# the local machine only and are never committed.
+databases/
+__pycache__/
+.DS_Store

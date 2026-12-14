@@ -1,0 +1,177 @@
+# Update instructions
+
+This file says how the database is kept up to date. Everything runs automatically
+in GitHub Actions (`.github/workflows/`); an AI agent (Claude) carries out parts B
+and C. A person can follow the same steps by hand.
+
+The goal: (1) find papers and preprints that bear on the function of E. coli K-12
+genes, prioritising the y-ome (genes EcoCyc classes as *uncharacterized* or
+*partially characterized*), (2) record the evidence they contain in a form that is
+comparable between genes, and (3) report what changed each week.
+
+All scripts use only the Python 3 standard library. Run them from the repository root.
+
+---
+
+## Part A: Scans (run by the workflows before the agent starts)
+
+| When | Command | What it finds |
+|---|---|---|
+| Daily | `python scripts/scan_literature.py abstracts` | Papers newly indexed by Europe PMC that name a K-12 gene in title or abstract (index date, so late-indexed papers are not missed). |
+| Daily, until finished | `python scripts/scan_literature.py backfill --max-minutes 40` | Full-text search for uncharacterized genes over January 2025 to the start of the project, in chunks. |
+| Weekly | `python scripts/scan_literature.py fulltext` | Full-text search for uncharacterized genes in papers **published in the last 7 days**. |
+| After each | `python scripts/summarize.py` | Recomputes classes, history and website data. |
+
+Each scan adds papers to `data/literature.tsv` with status `new` when they name a
+y-ome gene. `python scripts/summarize.py --backlog` prints how many wait for review.
+The daily workflow runs part B whenever more than 20 papers wait; the weekly
+workflow always runs parts B and C.
+
+## Part B: Review procedure (daily while the backlog is large, and weekly)
+
+### B1. Pick the papers to review
+
+Review rows of `data/literature.tsv` whose `status` is `new`, in this order:
+
+1. `priority` = `uncharacterized`, then `partial`.
+2. Within each priority, papers that match **few** genes (1 to 3) come first. They are
+   usually about those genes. Papers matching many genes are usually screens: review
+   them once and treat them as possible high-throughput evidence.
+3. Newest `pub_date` first.
+
+Review at most **150 papers** per run. Leave the rest as `new`; the next run continues.
+
+### B2. Review each paper
+
+Get the abstract, and the full text when it is open access, from Europe PMC:
+
+- Record and abstract: `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:<pmid>%20AND%20SRC:MED&resultType=core&format=json`
+  (for a preprint, use the `PPR` id: `query=EXT_ID:<id>%20AND%20SRC:PPR`)
+- Open-access full text: `https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML`
+
+For every matched y-ome gene, answer three questions:
+
+1. **Is it really this gene?** It must be the E. coli gene (K-12 or a close strain
+   with the same gene). It must not be a protein with the same name in another
+   organism (e.g. *Pseudomonas* YfiR, *Bacillus* y-genes), a plasmid tool, or a
+   strain name.
+2. **Is the gene studied, or only listed?** A gene that appears only in a table of
+   differentially expressed genes is high-throughput evidence at most.
+3. **What kind of evidence is new?** Use the GO evidence codes below. Each maps to
+   one category (defined in `scripts/common.py`):
+
+| Code | Category | Use when the paper… |
+|---|---|---|
+| IDA | direct | assays the purified or expressed product (activity, binding, structure with ligand, localisation by direct assay) |
+| EXP | direct | reports direct experimental evidence that fits no more specific code |
+| IMP | genetic | shows a phenotype of a mutant, deletion or point mutation of this gene |
+| IGI | genetic | shows a genetic interaction or complementation |
+| IPI | interaction_expression | shows a physical interaction with another specific molecule |
+| IEP | interaction_expression | shows specific regulation of the gene's expression by a condition |
+| HTP, HDA, HMP, HGI, HEP | high_throughput | reports genome-scale screens, proteomics or transcriptomics that include the gene |
+| ISS, ISO, IBA | computational | reports only predictions (structure models, homology, machine learning) |
+| TAS | author_statement | states a function without showing the data |
+
+Then update the files.
+
+**`data/literature.tsv`**: set for the paper:
+- `status`: `relevant` (you added evidence), `not_relevant` (no new functional
+  evidence for any matched y-ome gene) or `unclear` (a person should decide; say why in
+  the summary).
+- `reviewed`: today's date (YYYY-MM-DD).
+- `summary`: one sentence in your own words, at most 30 words, that names the gene and
+  the evidence, e.g. "YciX: purified protein binds Zn2+ (IDA); deletion mutant
+  sensitive to EDTA (IMP)." Never copy sentences from the paper.
+
+**`data/evidence.tsv`**: for each `relevant` paper, add one row per gene and finding:
+
+| Column | Value |
+|---|---|
+| gene_id | the b-number from `matched_genes` |
+| source | `literature` (always) |
+| evidence_code | a code from the table above |
+| category | leave empty: `summarize.py` fills it in |
+| aspect | `F` molecular function, `P` biological process, `C` cellular component |
+| term | a GO term id (`GO:0008270`) if one fits clearly, otherwise a few words |
+| reference | `PMID:<pmid>`; for preprints `PPR:<id>` |
+| date | publication year |
+| note | what was shown, in your own words, at most 25 words |
+
+Rules:
+- Do not edit or delete rows whose `source` is `ecocyc` or `ecocyc_go`. They are the
+  EcoCyc baseline.
+- Never change a gene's class by hand. `summarize.py` derives the class from the
+  evidence using the rules in `scripts/common.py`:
+  - new experimental evidence for function or process upgrades *uncharacterized* to *partial*;
+  - new `direct` evidence for a molecular function (aspect `F`) upgrades to *well characterized*.
+  So choose the aspect and code carefully. Use `F` + `IDA` only when an activity or
+  binding was demonstrated for this gene's product.
+- Evidence from preprints is recorded but does not change a class until the
+  peer-reviewed version is curated.
+- Skip evidence that EcoCyc already has, i.e. papers with status `in_ecocyc`.
+- If a paper is about a well-characterized gene but shows a clearly new function,
+  record it too. It does not change the class, but it shows up on the website.
+- Base every decision on what you have read (abstract, and full text when open
+  access). If neither shows enough to decide, use `unclear`. Never guess.
+
+### B3. Recompute and check
+
+```
+python scripts/summarize.py
+```
+
+This validates every curated row (known gene, code matches category, aspect, required
+fields) and stops with a list of problems if anything is wrong. Fix the rows and run it
+again until it succeeds.
+
+## Part C: Weekly report (weekly run only)
+
+Create `reports/<today>.md` (e.g. `reports/2026-12-21.md`). The report covers the
+last 7 days, including the daily backlog reviews: use the rows of `data/history.tsv`
+from today and from 7 days ago, the rows of `data/literature.tsv` whose `reviewed`
+date falls in the last 7 days, and the `data/evidence.tsv` rows that cite those papers.
+
+```
+# Weekly update <date>
+
+## Summary
+<2–4 sentences: papers found and reviewed this week, genes upgraded, current y-ome size, backlog.>
+
+| | Last week | Now | Change |
+|---|---|---|---|
+| Uncharacterized | | | |
+| Partially characterized | | | |
+| Well characterized | | | |
+| Papers reviewed (total) | | | |
+
+## Genes upgraded
+<one line per gene: gene, b-number, old → new class, evidence code, paper link. "None" if none.>
+
+## New evidence for y-ome genes that did not change a class
+<one line per gene and finding, with the paper link.>
+
+## Papers needing a human decision
+<papers marked unclear, with the reason.>
+
+## Backlog
+<number of papers still marked new, by priority.>
+
+## Notes
+<problems with the scans (see the workflow log), ambiguous gene names to add to AMBIGUOUS in scan_literature.py, suggestions.>
+```
+
+Link papers as `https://doi.org/<doi>` or `https://pubmed.ncbi.nlm.nih.gov/<pmid>`.
+Then run `python scripts/summarize.py` once more, so the website includes the report.
+
+---
+
+## When EcoCyc publishes a new release (manual, a few times a year)
+
+EcoCyc flat files need a BioCyc licence and login, so this is the one step that is
+not automated. It is done on a local copy of the repository.
+1. Download the release into `databases/ecocyc/<version>/`. The `databases/` folder
+   exists only locally; `.gitignore` keeps it out of the repository.
+2. `python scripts/import_ecocyc.py databases/ecocyc/<version>/data`.
+   This replaces the EcoCyc baseline and keeps all `literature` evidence rows.
+3. `python scripts/summarize.py`, and write a report that compares the new baseline
+   with the previous one.
