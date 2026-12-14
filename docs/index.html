@@ -305,7 +305,8 @@ function md(src) {
   const out = [], lines = src.split("\n"); let i = 0;
   while (i < lines.length) {
     const l = lines[i];
-    if (/^#{1,4} /.test(l)) { const n = l.match(/^#+/)[0].length; out.push(`<h${n + 2}>${inline(l.slice(n + 1))}</h${n + 2}>`); i++; }
+    if (/^-{3,}\s*$/.test(l)) { out.push("<hr>"); i++; }
+    else if (/^#{1,4} /.test(l)) { const n = l.match(/^#+/)[0].length; out.push(`<h${n + 2}>${inline(l.slice(n + 1))}</h${n + 2}>`); i++; }
     else if (/^\s*\|/.test(l)) { const rows = []; while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
       const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => inline(c.trim()));
       out.push("<table><tr>" + cells(rows[0]).map(c => `<th>${c}</th>`).join("") + "</tr>" +
