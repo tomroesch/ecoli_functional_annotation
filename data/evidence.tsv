@@ -58724,3 +58724,79 @@ b0378	literature	HMP	high_throughput	P	GO:0030261	PMID:42328795	2026	machine-lea
 b3710	literature	IMP	genetic	P	GO:0055085	PMID:42343809	2026	introducing MdtL as an NR transporter markedly raises nicotinamide riboside accumulation and export
 b2616	literature	IGI	genetic	P	GO:0006302	PMID:42207797	2026	co-expressing cognate P. aeruginosa RecA and RecN fully restores mitomycin C resistance in delta-recA delta-recN E. coli, unlike mixed pairs
 b0684	literature	IEP	interaction_expression	P	GO:0006979	PMID:42314259	2026	fldA, marA and rseC expression is reduced in a luxS mutant with impaired oxidative stress tolerance
+b1858	literature	IDA	direct	F	GO:0008270	PMID:42167240	2026	Structure shows Zn2+ binding to the ZnuC C-terminal zinc-sensing domain closes the zinc importer
+b4410	literature	IDA	direct	F	GO:0043565	PMID:42160786	2026	EcnA binds the promoter regions of the neu operon and kpsM
+b4410	literature	IMP	genetic	P	GO:0009103	PMID:42160786	2026	ecnAB deletion lowers capsular polysaccharide and sialic acid and abolishes serum resistance
+b1217	literature	IMP	genetic	P	GO:0006814	PPR:PPR1233817	2026	chaB deletion increases salt tolerance and lowers intracellular sodium; chaB overexpression does not affect glutathione
+b3506	literature	IMP	genetic	P	GO:0043709	PMID:42149937	2026	slp deletion reduces adherence of O157:H7 to columnar cells in rectoanal junction organ culture
+b3251	literature	IPI	interaction_expression	F	GO:0005515	PMID:42394843	2026	MreB interacts directly with the RodA C-terminal tail and the cytoplasmic region of PBP2
+b2516	literature	IGI	genetic	P	GO:0009252	PMID:42394843	2026	Activated RodA-PBP2 variants bypass the requirement for RodZ in lateral peptidoglycan synthesis
+b3472	literature	IMP	genetic	P	GO:0006810	PMID:42071292	2026	dcrB is required for bymBDZ-driven envelope transport remodelling and early persister regrowth
+b3472	literature	IEP	interaction_expression	P	GO:0010468	PMID:42071292	2026	dcrB expression is induced by the small molecule bymBDZ
+b3710	literature	IMP	genetic	P	GO:0006810	PMID:42071292	2026	mdtL is required for bymBDZ activity on persister regrowth and antibiotic killing
+b1639	literature	IMP	genetic	P	GO:0055085	PMID:42050378	2026	mliC overexpression enhances 3-hydroxypropionate import; deletion raises extracellular titre
+b3251	literature	IMP	genetic	P	GO:0009252	PPR:PPR1212817	2026	Relocalised MreB redirects Rod machinery and peptidoglycan elongation to the cell poles
+b4440	literature	IMP	genetic	P	GO:0009605	PMID:42053318	2026	ryfA deletion reduces fimbriation, osmotic and oxidative stress resistance, macrophage survival and chicken virulence
+b2346	literature	IMP	genetic	P	response to antimicrobial peptide	PMID:42188290	2026	Deletion in mlaA is associated with reduced susceptibility to the LPS-binding peptide Ap9
+b2562	literature	IMP	genetic	F	GO:0009055	PMID:42046444	2026	In vivo N2 fixation by L-cluster proteins requires YfhL as physiological electron donor
+b4812	literature	IPI	interaction_expression	F	GO:0005515	PMID:42035742	2026	TimP interacts with LamB via an N21-TimP/R134-LamB interface, conserved in Salmonella
+b4812	literature	IMP	genetic	P	response to antibiotic	PMID:42035742	2026	TimP overexpression remodels the envelope and sensitises cells to polymyxins
+b0884	literature	IPI	interaction_expression	F	GO:0005515	PMID:42012457	2026	Activity-based probe labels InfA; compound binding inhibits translation initiation in assays
+b4408	literature	IEP	interaction_expression	P	GO:0010468	PMID:41998209	2026	RNA-seq and qPCR show csrB transcription rises with acetate and in the tumour microenvironment
+b1042	literature	IEP	interaction_expression	P	GO:0010468	PMID:41995967	2026	csgA transcription falls strongly in clinical isolates treated with carvacrol plus lactobionic acid
+b2608	literature	IMP	genetic	P	GO:0042274	PMID:41965359	2026	rimM deletion delays recruitment of head-domain ribosomal proteins and slows recovery from growth arrest
+b1191	literature	IMP	genetic	P	GO:0051595	PMID:41960855	2026	YcgO activity lowers intracellular potassium and pH and is required for PtsN-dependent methylglyoxal resistance
+b3473	literature	IMP	genetic	P	GO:0055085	PMID:41943622	2026	YhhS expression enhances secretion of lacto-N-fucopentaose I from engineered cells
+b1187	literature	IMP	genetic	P	GO:0046688	PMID:41910364	2026	fadR deletion lowers cell-associated copper, raises copper detoxification gene expression and attenuates UTI fitness
+b1042	literature	IEP	interaction_expression	P	GO:0010468	PMID:42215184	2026	csgA transcription decreases in E. coli biofilms treated with coenzyme Q0
+b3622	literature	IMP	genetic	F	GO:0008754	PMID:41880207	2026	Deleting waaL leaves the recombinant CPSA polymer unligated and water-soluble, showing WaaL ligates it to LPS
+b1182	literature	IMP	genetic	P	GO:0051715	PMID:41881168	2026	Vesicles from the hlyE-V deletion lose cytotoxicity and apoptosis induction; complementation restores both
+b1112	literature	IEP	interaction_expression	P	GO:0010468	PMID:41881333	2026	bhsA expression falls on exposure to tire wear particles, alongside reduced plasmid transformation
+b0442	literature	IEP	interaction_expression	P	GO:0010468	PMID:41881333	2026	ybaV expression falls on exposure to tire wear particles, alongside reduced plasmid transformation
+b3172	literature	IMP	genetic	P	GO:0006526	PMID:41851305	2026	ArgG/ArgH co-expression with argR deletion sustains arginine regeneration for continuous nitric oxide synthesis
+b1202	literature	IDA	direct	C	GO:0009279	PMID:41832591	2026	YcgV functions as a surface-display anchor, presenting fused reporters at the outer membrane
+b1664	literature	IDA	direct	C	GO:0009279	PMID:41832591	2026	YdhQ functions as a surface-display anchor, presenting fused reporters at the outer membrane
+b2616	literature	IDA	direct	F	GO:0003697	PMID:41830064	2026	Single-molecule force measurements show preferential RecN binding to ssDNA and weak dsDNA binding
+b2506	literature	IPI	interaction_expression	F	GO:0005515	PMID:41805976	2026	Purified YfgI-annotated protein binds the sperm surface and impairs motility and viability
+b0851	literature	IDA	direct	F	GO:0016657	PMID:41779958	2026	NfsA with FMN variants reduces nitroaromatics only to hydroxylamines; low-potential flavin cuts kcat up to 240-fold
+b1587	literature	IMP	genetic	F	GO:0033797	PMID:41524183	2026	Disruption of ynfE abolishes most selenate reduction; product analysis shows two-electron reduction to selenite
+b1588	literature	IMP	genetic	F	selenate/tellurate reductase	PMID:41524183	2026	ynfF disruption lowers tellurate reduction, indicating YnfF acts mainly on tellurate
+b0093	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR1221851	2026	Crystal structure of FtsQ with a designed peptide defines the β-augmentation interface normally used by FtsB
+b2696	literature	IPI	interaction_expression	F	GO:0005515	PMID:41746158	2026	Pull-downs show phosphomimetic CesT variants bind CsrA poorly, relieving CsrA repression of nleA
+b4314	literature	IDA	direct	F	GO:0005198	PMID:41733276	2026	High-resolution structure of the FimA filament defines intersubunit contacts and ordered water bridges
+b1042	literature	IDA	direct	F	GO:0005198	PPR:PPR1222543	2026	Engineered β-strand length variants of CsgA are secreted and assemble into cross-β nanofibers of altered mechanics
+b2664	literature	IMP	genetic	P	GO:0010468	PMID:41729156	2026	Overexpression of a screened CsiR variant increases N-acetylneuraminate production and rewires carbon-starvation gene expression
+b2840	literature	IMP	genetic	F	GO:0018114	PMID:41708010	2026	ygeA deletion prevents loss of L-serine to D-serine, consistent with serine racemase activity in vivo
+b3933	literature	IMP	genetic	P	GO:0009252	PPR:PPR1223768	2026	Crosslinking and cell-based assays show FtsN activation stabilises acceptor lipid II binding in the FtsWIQLB complex
+b2669	literature	IGI	genetic	P	GO:0010468	PPR:PPR1224383	2026	StpA compensates for H-NS loss in repression of proVWX during acid and osmotic shock
+b4472	literature	IPI	interaction_expression	F	GO:0005515	PMID:41660860	2026	DedD is identified as an interacting partner of the putative phospholipid transporter YhdP
+b4472	literature	IDA	direct	C	GO:0044853	PMID:41660860	2026	Imaging shows YhdP is strongly enriched at the cell poles
+b1182	literature	IDA	direct	F	GO:0090729	PMID:41675308	2026	Purified ClyA shows dose-dependent cytotoxicity and apoptosis induction with an IC50 of 3.3 µg/ml on MCF-7 cells
+b1049	literature	IMP	genetic	P	GO:0009250	PMID:41628878	2026	Knocking down opgH/mdoH increases 3-fucosyllactose production, indicating competition for glucose precursors
+b1890	literature	IMP	genetic	P	GO:0071973	PMID:41628878	2026	Knocking down motA increases 3-fucosyllactose production, consistent with motility being a drain on resources
+b3233	literature	IPI	interaction_expression	F	GO:0005515	PMID:41586617	2026	YhcB interacts with AccA specifically in the exponential-to-stationary transition
+b3233	literature	IMP	genetic	P	GO:0006633	PMID:41586617	2026	YhcB-AccA interaction correlates with reduced fatty acid synthesis; YhcB modulates AccA proteolysis
+b1833	literature	IDA	direct	F	GO:0005319	PMID:41565823	2026	Structure plus deep mutational scanning show LetA forms a tetraspanin-like fold that loads phospholipids into LetB
+b1834	literature	IDA	direct	F	GO:0005319	PMID:41565823	2026	LetB forms a 225 Å tunnel continuous with LetA for phospholipid transport across the envelope
+b2346	literature	IMP	genetic	P	GO:0015914	PMID:41565654	2026	Native outer membranes from an mlaA strain show changed phospholipid composition and impaired BAM-catalysed OMP folding
+b0851	literature	IEP	interaction_expression	P	GO:0010468	PPR:PPR1225664	2026	nfsA transcription rises in lon deletion strains and after salicylate treatment, sensitising cells to nitrofurantoin
+b4314	literature	IEP	interaction_expression	P	GO:0010468	PMID:41594692	2026	EMSA and transcriptomics show fimA transcription is directly activated by the regulator EruA
+b4189	literature	IEP	interaction_expression	P	GO:0010468	PMID:41602772	2026	bsmA transcription falls in E. coli exposed to the C82 bacteriocin in a gut dysbiosis model
+b1595	literature	IDA	direct	F	GO:0043565	PMID:41597652	2026	Genomic SELEX with purified YnfL identifies nine specific binding sites upstream of DNA repair and nucleotide supply genes
+b1595	literature	IMP	genetic	P	GO:0006974	PMID:41597652	2026	ynfL deletion causes filamentation and anucleate cells with hydroxyurea and poor survival of nitrogen starvation
+b2111	literature	IDA	direct	F	GO:0030246	PMID:41499512	2026	The YehD receptor-binding domain binds pectin; flap mutations that block the closed state raise affinity
+b2111	literature	IMP	genetic	P	GO:0043709	PMID:41499512	2026	The Yeh pilus supports gastrointestinal colonisation when type 1 pili are absent
+b1042	literature	IEP	interaction_expression	P	GO:0010468	PMID:41486159	2026	csgA transcription falls in E. coli treated with the algal-produced 3xHNP2 defensin
+b3982	literature	IDA	direct	F	GO:0140223	PMID:41533562	2026	Fluorescence correlation and single-molecule TIRF show purified NusG drives sigma-70 dissociation from elongation complexes
+b1350	literature	IDA	direct	P	GO:0000724	PMID:41569163	2026	Targeted RecE expression increases homology-directed repair three- to six-fold at several mammalian loci
+b1187	literature	IMP	genetic	P	GO:0006633	PMID:41478335	2025	fadR knockdown reduces malonyl-CoA consumption and increases polyketide production
+b1608	literature	IDA	direct	F	GO:0043565	PMID:41455103	2025	RstA binds directly to the OI-28 regulatory region and activates it, with extracellular calcium enhancing expression
+b2512	literature	IDA	direct	F	GO:0043165	PMID:41439703	2025	Reconstituted BamAB folds the bOmpA-A488 reporter with activity similar to holoBAM, unlike BamA alone
+b0495	literature	IEP	interaction_expression	P	GO:0010468	PMID:41442951	2025	ybbA transcript and protein levels change with antidiabetic drug exposure, correlating with conjugative transfer
+b2346	literature	IEP	interaction_expression	P	GO:0010468	PMID:41442951	2025	mlaA transcript and protein levels change with antidiabetic drug exposure, correlating with conjugative transfer
+b0435	literature	IMP	genetic	P	GO:0008360	PPR:PPR1229759	2025	bolA overexpression converts rod-shaped cells into spheres
+b0958	literature	IMP	genetic	P	GO:0008360	PPR:PPR1229759	2025	sulA overexpression produces filamentous cells that guide light like a fibre
+b4314	literature	IMP	genetic	P	GO:0043709	PMID:41646637	2025	A fimA deletion gains early fitness but prevents range expansion and diversification in structured environments
+b1961	literature	IMP	genetic	P	GO:0006306	PMID:41381922	2025	dcm deletion raises stationary-phase reversion frequency twofold but leaves the mutational spectrum unchanged
+b1727	literature	IMP	genetic	F	GO:0016791	PMID:41366679	2025	Heterologous yniC expression converts the hexose phosphate pool to free mannose in engineered yeast
+b4829	literature	IMP	genetic	P	GO:0010468	PMID:41343676	2025	UhpU represses hexose phosphotransferase genes and, in Escherichia, mprA, via a site in its extended 5' UTR
