@@ -58800,3 +58800,95 @@ b4314	literature	IMP	genetic	P	GO:0043709	PMID:41646637	2025	A fimA deletion gai
 b1961	literature	IMP	genetic	P	GO:0006306	PMID:41381922	2025	dcm deletion raises stationary-phase reversion frequency twofold but leaves the mutational spectrum unchanged
 b1727	literature	IMP	genetic	F	GO:0016791	PMID:41366679	2025	Heterologous yniC expression converts the hexose phosphate pool to free mannose in engineered yeast
 b4829	literature	IMP	genetic	P	GO:0010468	PMID:41343676	2025	UhpU represses hexose phosphotransferase genes and, in Escherichia, mprA, via a site in its extended 5' UTR
+b3211	literature	IDA	direct	F	tRNA cmnm5s2U demodifying activity	PPR:PPR1235644	2026	Purified [4Fe-4S]-reconstituted YhcC binds tRNA and makes nm5s2U-tRNA from cmnm5s2U-tRNA in vitro
+b3211	literature	IMP	genetic	P	GO:0006400	PPR:PPR1235644	2026	yhcC is required for cmnm5s2U demodification in vivo during anaerobic growth, replacing MnmC
+b2565	literature	IMP	genetic	P	GO:0006281	PMID:42133618	2026	Cells lacking RecO accumulate large SSB-bound ssDNA gaps for hours after UV in slow growth
+b3700	literature	IMP	genetic	P	GO:0006281	PMID:42133618	2026	recF mutants accumulate unresolved post-replication gaps, but RecF is not needed for gap formation
+b2565	literature	IMP	genetic	P	GO:0006281	PMID:42133577	2026	recO mutants show long-lived high-intensity UV gap foci that depend entirely on RecJ nuclease
+b3700	literature	IMP	genetic	P	GO:0006281	PMID:42133577	2026	recF mutants cannot repair UV gaps during rapid growth and accumulate SSB-coated intermediates
+b1826	literature	IPI	interaction_expression	F	protein kinase inhibitor binding to PhoQ	PPR:PPR1211711	2026	MgrB and SafA bind sensor kinase PhoQ competitively, with magnesium setting their abundance and affinity
+b1826	literature	IMP	genetic	P	evasion of macrophage phagocytosis	PPR:PPR1211711	2026	Loss of MgrB changes the ability of enteropathogenic E. coli to evade macrophage phagocytosis
+b2672	literature	IMP	genetic	P	octanoic acid tolerance	PMID:42084552	2026	CRISPRi repression of ygaM raises octanoic acid tolerance and titre, with better membrane properties
+b2464	literature	IMP	genetic	P	octanoic acid tolerance	PMID:42084552	2026	CRISPRi repression of talA raises octanoic acid tolerance and product titre over the parent strain
+b4299	literature	IMP	genetic	F	GO:0003700	PMID:42065742	2026	Biosensor plus catabolic mutants show YjhI activates yjhIHG in response to 2-keto-3-deoxy-D-xylonate
+b1889	literature	IEP	interaction_expression	P	GO:0010468	PMID:42022811	2026	motB transcription rises in E. coli treated with ethyl ferulate while curli genes fall
+b4601	literature	IPI	interaction_expression	F	sensor kinase RstB binding	PPR:PPR1218737	2026	The 27-residue YdgU protein interacts directly with sensor kinase RstB
+b4601	literature	IMP	genetic	P	GO:0000160	PPR:PPR1218737	2026	YdgU exerts negative feedback on RstB-RstA signalling, measured through OmrB sRNA activation
+b2898	literature	IMP	genetic	P	GO:0006270	PMID:41924482	2026	YgfZ represses datA-IHF binding and lowers basal genome-wide IHF binding, sustaining replication initiation
+b1694	literature	IDA	direct	F	GO:0008410	PMID:41850399	2026	Purified YdiF converts d-lactate and acetoacetyl-CoA into d-lactyl-CoA in vitro, shown by LC-MS/MS
+b3835	literature	IMP	genetic	F	ATP-dependent decarboxylase activity	PPR:PPR1221052	2026	Ubiquinone synthesis without UbiX/UbiD needs UbiB ATPase activity and residues dispensable for intermediate delivery
+b0435	literature	HDA	high_throughput	P	GO:0030163	PMID:41774798	2026	Time-resolved chemoproteomics shows BolA made in stationary phase is rapidly degraded
+b0836	literature	HDA	high_throughput	P	GO:0030163	PMID:41774798	2026	Time-resolved chemoproteomics shows the biofilm regulator BssR is unstable in stationary phase
+b4269	literature	IDA	direct	F	GO:0008106	PMID:41742232	2026	Purified YjgB reduces 5-hydroxypentanal with NADPH at 1.37 U/mg, the best of ten E. coli ADHs
+b0325	literature	IDA	direct	F	GO:0008106	PMID:41742232	2026	Purified YahK shows NADPH-dependent 5-hydroxypentanal reductase activity, below that of YjgB
+b4251	literature	IEP	interaction_expression	P	GO:0010468	PMID:41750524	2026	bdcR transcription rises in biofilms of three chicken ExPEC strains compared with planktonic cells
+b3233	literature	IGI	genetic	P	GO:0008654	PMID:41683866	2026	Cardiolipin synthesis is essential without LapD; cdsA or pgsA loss-of-function restores growth
+b0958	literature	IMP	genetic	P	filamentation and antimicrobial peptide resistance	PPR:PPR1227206	2026	Overexpressing sulA causes filamentation and reduces killing of uropathogenic E. coli by LL-37
+b2777	literature	IMP	genetic	P	filamentation and antimicrobial peptide resistance	PPR:PPR1227206	2026	Overexpressing queE causes filamentation and reduces killing of uropathogenic E. coli by LL-37
+b3149	literature	IGI	genetic	P	GO:0006270	PMID:41609683	2026	Mutations in diaA suppress the lethal replication over-initiation caused by phage Mu C overexpression
+b1970	literature	IDA	direct	F	chaperone-like inhibition of amyloid assembly	PMID:41581877	2026	Purified YedX keeps CsgA soluble and non-toxic, blocking amyloid assembly in vitro like CsgC
+b1042	literature	IPI	interaction_expression	F	GO:0005515	PMID:41581877	2026	Biophysical assays show cytoplasmic YedX acts on CsgA to prevent its fibril formation
+b1042	literature	IEP	interaction_expression	P	GO:0010468	PMID:41647435	2026	csgA transcription falls in E. coli biofilms treated with linalool, with less adhesion to endometrial cells
+b1890	literature	IEP	interaction_expression	P	GO:0010468	PMID:41647435	2026	motA transcription falls in linalool-treated E. coli, alongside impaired swarming and swimming
+b1939	literature	IEP	interaction_expression	P	GO:0010468	PMID:41647435	2026	fliG transcription rises in linalool-treated E. coli while fliA and motA fall
+b1954	literature	IMP	genetic	P	GO:0010468	PMID:41559857	2026	Nitric oxide resistance conferred by plasmid Rop is lost in dsrA mutants, acting on the rpoS 5' UTR
+b2516	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR1229218	2026	The periplasmic region of RodZ interacts with MreC; disrupting it compromises elongasome function
+b3250	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR1229218	2026	MreC mutations that activate the elongasome change how MreC interacts with PBP2
+b3250	literature	IMP	genetic	P	GO:0008360	PPR:PPR1229218	2026	MreC alternates between active and inactive states, with mutants acting synergistically with RodZ for rod shape
+b3028	literature	IMP	genetic	P	GO:0046677	PMID:41217903	2026	An mdaB deletion mutant shifts from ampicillin susceptible to resistant in disc diffusion testing
+b1536	literature	HEP	high_throughput	P	GO:0006950	PMID:41405415	2026	Proteomics shows YdeI rises in E. coli that enter the deep viable-but-non-culturable state after monochloramine
+b1925	literature	IMP	genetic	P	GO:0044409	PMID:41652689	2025	An fliS mutant internalises less into cut vegetable tissue, with altered motility
+b1924	literature	IMP	genetic	P	GO:0044409	PMID:41652689	2025	An fliD mutant internalises less into cut vegetable tissue, with altered motility
+b1890	literature	IMP	genetic	P	GO:0044409	PMID:41652689	2025	A motA mutant internalises less into cut vegetable tissue, with altered motility
+b0108	literature	IMP	genetic	P	GO:0044409	PMID:41652689	2025	A ppdD mutant internalises less into cut vegetable tissue; the curli gene csgB has no effect
+b0294	literature	HEP	high_throughput	P	GO:0043709	PPR:PPR1231487	2025	Replicate-resolved expression clustering ranks matA (ecpR) as the module best tracking biofilm abundance
+b0851	literature	IMP	genetic	P	GO:0018933	PMID:41364024	2025	Strains lacking nfsA make less 4-amino-2-nitrophenol from 2,4-dinitrophenol; nfsA induction needs MarA
+b0578	literature	IMP	genetic	P	GO:0018933	PMID:41364024	2025	Strains lacking nfsB make less of the reddish-brown 2,4-dinitrophenol reduction product
+b1042	literature	IEP	interaction_expression	P	GO:0010468	PMID:41364105	2025	csgA transcription falls in diarrhoeagenic E. coli treated with haskap berry ethanol extract
+b1890	literature	IDA	direct	F	GO:0003774	PMID:41337489	2025	Polarised photobleaching of labelled MotA shows the pentamer rotates 6.2 times faster than the flagellar motor
+b1889	literature	IDA	direct	F	GO:0003774	PMID:41337489	2025	Labelled MotB dimer rotates at the speed of the cell body, consistent with its anchoring to the cell wall
+b0738	literature	IMP	genetic	P	outer membrane vesicle production	PMID:41362070	2025	Deleting tolR with mlaE in E. coli Nissle raises outer membrane vesicle yield 180-fold
+b4472	literature	IGI	genetic	P	GO:0045017	PMID:41309230	2025	Deleting clsA suppresses the envelope stress sensitivity caused by loss of the phospholipid transporter YhdP
+b4408	literature	IEP	interaction_expression	P	GO:0010468	PPR:PPR1127609	2025	csrB transcription rises with acetate and in tumour-colonising E. coli, driving an acetate-responsive reporter
+b1890	literature	IPI	interaction_expression	F	GO:0005515	PMID:41294336	2025	Evidence that YcgR binds a MotA subunit when the rotor adopts the counterclockwise conformation
+b4419	literature	IGI	genetic	P	GO:0009636	PMID:41284648	2025	Overexpressed YajC relieves LdrA pore-forming toxicity without changing LdrA localisation or stability
+b4453	literature	IGI	genetic	P	GO:0009636	PMID:41284648	2025	YajC suppression extends to LdrD, and needs the toxin transmembrane and cytoplasmic domains
+b1832	literature	IDA	direct	F	GO:0046872	PPR:PPR1117759	2025	ICP-MS on purified MsrC confirms metal binding after limited proteolysis MS flagged it as a candidate
+b0738	literature	IDA	direct	F	GO:0015078	PMID:41184225	2025	Cryo-EM of TolQRA plus mutagenesis define a proton path through TolR Asp23 and the periplasmic domains
+b3250	literature	IMP	genetic	P	GO:0008360	PMID:41183199	2025	Disrupting the MreC regions contacted by MreD abolishes Rod complex activity in E. coli
+b3249	literature	IMP	genetic	P	GO:0008360	PMID:41183199	2025	MreD holds MreC in a state primed for Rod complex activation; breaking the contacts stops elongation
+b0899	literature	IMP	genetic	P	GO:0046677	PMID:41165745	2025	Loss of the putative glutamate:GABA antiporter YcaM changes colistin susceptibility, with gain-of-function support
+b2416	literature	IMP	genetic	P	GO:0046677	PMID:41165745	2025	Loss of PTS enzyme I changes colistin susceptibility in growth, cytotoxicity and insect infection assays
+b3700	literature	IMP	genetic	P	GO:0031297	PMID:41168947	2025	Two-dimensional gels and replication profiling place RecF action at arrested forks, not at fork convergence
+b3150	literature	IDA	direct	C	GO:0032153	PPR:PPR1110692	2025	Single-particle tracking shows an immobile DolP pool enriched at the septum, arriving with FtsN
+b3150	literature	IMP	genetic	P	GO:0051301	PPR:PPR1110692	2025	Mutating the cardiolipin-binding surface of DolP removes its mid-cell enrichment and immobile fraction
+b4295	literature	IMP	genetic	F	GO:0003700	PMID:41099553	2025	YjhU (MtnR) represses the DHAP shunt operon mtnK-mtnA-ald2 when 5'-deoxynucleoside substrates are absent
+b0493	literature	IMP	genetic	F	retinal reductase activity	PMID:41093029	2025	Knocking out the aldehyde reductase ybbO stops retinal being consumed in engineered E. coli
+b3251	literature	IMP	genetic	P	GO:0071555	PPR:PPR1095380	2025	MreB couples the cell wall to the cytoplasmic membrane through peptidoglycan synthesis, raising bending resistance
+b3506	literature	IMP	genetic	P	GO:0043709	PPR:PPR1094880	2025	An slp deletion adheres less to columnar cells of bovine rectoanal junction tissue; complementation restores it
+b1545	literature	IMP	genetic	F	GO:0000150	PMID:41099707	2025	PinQ inverts a 1797 bp segment of cryptic prophage e14, fusing two genes into the chimera stfE2
+b1545	literature	IMP	genetic	P	GO:0051607	PMID:41099707	2025	PinQ-driven inversion blocks phage T2 adsorption by making StfE2, which hides the FadL and OmpF receptors
+b1889	literature	IMP	genetic	P	GO:0071973	PPR:PPR1094424	2025	Mutating MotB residues coupled to its peptidoglycan-binding loops changes swimming speed, torque and stator dynamics
+b1552	literature	IGI	genetic	P	GO:0006364	PMID:41154615	2025	Only cspI deletions combined with cspA and cspE impair 16S rRNA synthesis and growth in the cold
+b3686	literature	IDA	direct	F	GO:0051082	PMID:41002944	2025	Single-particle spectroscopy shows IbpAB limits aggregate size and reshapes aggregates for faster KJEB disassembly
+b0958	literature	IEP	interaction_expression	P	GO:0010468	PMID:40980877	2025	sulA expression becomes heterogeneous in populations delivering a CdiA DNase toxin, following DNA damage and redox state
+b0196	literature	IMP	genetic	P	GO:0023014	PMID:40980883	2025	An inner-membrane-mislocalised RcsF variant constitutively activates Rcs, slowing growth and raising FtsZ levels
+b3017	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR1086826	2025	Cryo-EM shows folded SufI docking on one TatBC unit while its signal peptide binds the neighbouring unit
+b1256	literature	IEP	interaction_expression	P	GO:0010468	PMID:40951875	2025	ompW transcription rises in a citAB deletion, showing CitA/CitB represses it in avian pathogenic E. coli
+b1042	literature	IDA	direct	P	GO:0006457	PPR:PPR1081099	2025	Optical tweezers show single CsgA monomers in folded, partly folded and molten globule states
+b2451	literature	IDA	direct	F	GO:0016887	PMID:40915973	2025	Purified EutA, with ATP and Mg, reactivates suicidally inactivated ethanolamine ammonia-lyase by exchanging cofactor
+b0196	literature	IMP	genetic	P	GO:0023014	PMID:40903550	2025	RcsF is needed to respond to cell width; extending its linker by 3 nm raises Rcs activity
+b3251	literature	IMP	genetic	P	GO:0008360	PMID:40903550	2025	A wide MreB mutant has a periplasm about 3 nm thinner than wild type, activating the Rcs system
+b1042	literature	IDA	direct	P	GO:0030163	PMID:40907937	2025	The periplasmic protease Prc degrades CsgA by internal cleavage, unlike canonical tail-specific proteases
+b1043	literature	IGI	genetic	P	GO:0030163	PMID:40907937	2025	CsgC acts with Prc to stop amyloid-like CsgA aggregates building up in the periplasm
+b4188	literature	IDA	direct	F	GO:0016504	PMID:40907937	2025	YjfN activates DegP and DegQ for limited CsgA degradation in vitro
+b3336	literature	IMP	genetic	P	GO:0006879	PMID:40891860	2025	bfr mutants keep higher viability than dps mutants through long-term stationary phase under iron stress
+b1042	literature	IEP	interaction_expression	P	GO:0010468	AGR:IND609294000	2025	csgA transcription falls in E. coli biofilms treated with naringenin on food-processing surfaces
+b1890	literature	IEP	interaction_expression	P	GO:0010468	PMID:41008560	2025	motA transcription falls in E. coli treated with ferulic acid, with weaker motility and biofilm
+b2395	literature	IEP	interaction_expression	P	GO:0010468	PMID:41008560	2025	pdeA transcription rises in ferulic-acid-treated E. coli alongside pdeR and dosP
+b3622	literature	IMP	genetic	P	GO:0009103	PMID:40874615	2025	Without WaaL, unligated UndPP-O-antigen accumulates in the periplasm and sensitises E. coli to bile salts
+b2252	literature	IEP	interaction_expression	P	GO:0010468	PMID:40886441	2025	BasR binds the ais promoter directly, linking the regulator to biofilm formation and H2O2 sensitivity
+b3710	literature	IMP	genetic	F	GO:0015095	PMID:40893978	2025	Tellurite-induced magnesium loss proceeds partly through MdtL-mediated efflux, with FocB and MdtG
+b4242	literature	IMP	genetic	F	GO:0015095	PMID:40893978	2025	Reduced MgtA and CorA influx contributes to the drop in cytoplasmic magnesium after tellurite treatment
+b1596	literature	IEP	interaction_expression	P	GO:0010468	PMID:40833985	2025	ynfM transcription rises in E. coli with high c-di-GMP, alongside other polysaccharide genes
+b3511	literature	IEP	interaction_expression	P	GO:0010468	PMID:40833985	2025	hdeD transcription rises in E. coli with high c-di-GMP, with other stress resistance genes
