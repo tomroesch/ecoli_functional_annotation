@@ -58892,3 +58892,93 @@ b3710	literature	IMP	genetic	F	GO:0015095	PMID:40893978	2025	Tellurite-induced m
 b4242	literature	IMP	genetic	F	GO:0015095	PMID:40893978	2025	Reduced MgtA and CorA influx contributes to the drop in cytoplasmic magnesium after tellurite treatment
 b1596	literature	IEP	interaction_expression	P	GO:0010468	PMID:40833985	2025	ynfM transcription rises in E. coli with high c-di-GMP, alongside other polysaccharide genes
 b3511	literature	IEP	interaction_expression	P	GO:0010468	PMID:40833985	2025	hdeD transcription rises in E. coli with high c-di-GMP, with other stress resistance genes
+b2664	literature	IDA	direct	F	glutarate binding	PMID:40832802	2025	A CsiR/GlaR-cpYFP fusion responds to glutarate in vitro, showing the regulator binds glutarate directly
+b2587	literature	IMP	genetic	F	GO:0022857	PMID:40832802	2025	Biosensor-based transport assays assign glutarate uptake to KgtP in E. coli
+b1596	literature	IMP	genetic	F	GO:0022857	PMID:40832802	2025	Biosensor-based transport assays assign glutarate efflux to YnfM in E. coli
+b1727	literature	IMP	genetic	F	sugar-phosphate phosphatase activity	PMID:40818900	2025	Promiscuous HxpB activity in engineered cells dephosphorylates mannose-6-phosphate and sedoheptulose-7-phosphate
+b0958	literature	IGI	genetic	P	GO:0051782	PPR:PPR1064340	2025	sulA deletion suppresses filamentation of a fis null mutant at 12 C, linking FIS loss to SulA-mediated division arrest
+b1182	literature	IDA	direct	P	GO:0044003	PMID:40825567	2025	ClyA released in outer membrane vesicles is internalised by host cells and lowers H3K27me3, CXCR4, STAT3 and MDM2
+b2881	literature	IDA	direct	F	urate reductase activity	PMID:41070194	2025	Purified XdhD reduces uric acid to 2,8-dioxopurine, the first step of the reductive urate pathway
+b2881	literature	IDA	direct	P	GO:0019628	PMID:41070194	2025	XdhD opens a reductive urate degradation route in E. coli, distinct from the oxidative pathway
+b2878	literature	IDA	direct	F	flavin-dependent purine reductase activity	PMID:41070194	2025	YgfK dearomatises the purine core of 2,8-dioxopurine in the reductive urate pathway
+b2871	literature	IDA	direct	F	2,3-diaminopropionate ammonia-lyase activity	PMID:41070194	2025	YgeX cleaves 2,3-diaminopropionate to pyruvate and ammonia, the last step of the pathway
+b1961	literature	HMP	high_throughput	P	GO:0010468	PMID:40657916	2025	RNA-seq of a dcm deletion shows altered expression of SOS, flagellar and translation genes, apparently indirectly
+b0378	literature	HMP	high_throughput	P	GO:0006281	PPR:PPR1047137	2025	Keio-wide imaging screen: yaiW deletion reduces RecN colocalisation with the nucleoid during DNA supercompaction
+b0958	literature	IEP	interaction_expression	P	GO:0010468	PMID:40650911	2025	sulA is overexpressed in Lon-deficient tigecycline-resistant E. coli, alongside raised lipopolysaccharide and membrane disruption
+b2176	literature	IMP	genetic	P	GO:0042710	PMID:40631600	2025	pdeN deletion in APEC strain DE17 increases biofilm, curli and cellulose, and lowers motility and adhesion
+b2176	literature	IPI	interaction_expression	F	GO:0005515	PMID:40631600	2025	PdeN interacts with the lactose permease LacY and the mannose permease subunit ManZ
+b0899	literature	IMP	genetic	P	GO:0046677	PPR:PPR1047814	2025	Membrane protein knockout screen and gain-of-function strains show YcaM mediates colistin killing
+b2416	literature	IMP	genetic	P	GO:0046677	PPR:PPR1047814	2025	Membrane protein knockout screen and gain-of-function strains show PtsI mediates colistin killing
+b1858	literature	IDA	direct	F	GO:0008270	PPR:PPR1047063	2025	Cryo-EM shows a C-terminal zinc-sensing domain of ZnuC that locks the transporter closed when Zn2+ is bound
+b1042	literature	IMP	genetic	P	GO:0098542	PMID:40604283	2025	Curli fibres shield E. coli from Bdellovibrio bacteriovorus, Myxococcus and some phages, independently of biofilm genes
+b0737	literature	IDA	direct	F	GO:0015078	PMID:40589080	2025	Cryo-EM structures show TolQ pentamers in an asymmetric TolQ5R2 stator whose rotation engages the TolA transmembrane helix
+b2416	literature	IMP	genetic	P	GO:0046677	PMID:40586599	2025	A ptsI mutant shows tolerance to diverse antibiotics and disinfectants, yet dies under aminoglycoside-polymyxin treatment
+b3785	literature	IMP	genetic	P	GO:0009246	PPR:PPR1041760	2025	wzzE variants F104Y and F104H give equal linear chain-length control but very different cyclic ECA output
+b2696	literature	IMP	genetic	P	GO:0010608	PMID:40649849	2025	csrA deletion lowers miaA translational fusion activity and miaA mRNA, consistent with CsrA binding the miaA 5 UTR
+b4408	literature	IMP	genetic	P	GO:0010608	PMID:40649849	2025	An sRNA library screen identified CsrB as a regulator of a miaA translational fusion, through CsrA sequestration
+b4430	literature	IEP	interaction_expression	P	GO:0010468	PMID:40551445	2025	rydB transcription falls in E. coli exposed to acyl homoserine lactones or sub-inhibitory imipenem
+b4242	literature	IDA	direct	F	GO:0015095	PMID:40550995	2025	Cryo-EM structures of MgtA show a bound Mg2+ in the transmembrane segment, two cytoplasmic ion sites and a functional dimer
+b1954	literature	IMP	genetic	P	GO:0010468	PMID:40583962	2025	DsrA represses transcription of the LEE1-encoded regulator Ler in EPEC, in an RpoS-dependent way
+b1491	literature	IMP	genetic	P	GO:0000920	PMID:40492729	2025	DigH is critical for cell separation in cells lacking six lytic transglycosylases, and its loss raises denuded glycan levels
+b3003	literature	ISS	computational	F	GO:0070404	PPR:PPR1032492	2025	Docking and pulling simulations predict YghA binds NADH in preference to NADPH; cofactor binding was not measured
+b4428	literature	IDA	direct	F	GO:0045454	PMID:40598894	2025	Edited HokB protein carries a Tyr-to-Cys substitution and forms an in vivo disulfide bond, shown at the protein level
+b4428	literature	IMP	genetic	P	GO:0012501	PMID:40598894	2025	Edited hokB is more toxic, causing death or early entry into stationary phase depending on expression level
+b3088	literature	IEP	interaction_expression	P	GO:0010468	PMID:40498076	2025	The alx 5 leader samples Mn2+ before folding is complete and switches expression in a pH-dependent way
+b1451	literature	IDA	direct	F	GO:0015288	PMID:40446051	2025	High-resolution PqqU-PQQ structure and binding data show PqqU is the high-affinity PQQ importer and closes around the cofactor
+b3933	literature	IDA	direct	F	denuded glycan binding	PMID:40425829	2025	Single-molecule tracking shows cooperative binding of the FtsN SPOR domain to denuded glycan, sequestering FtsWIQLB
+b3933	literature	IPI	interaction_expression	F	GO:0005515	PMID:40425829	2025	FtsN self-interacts through its SPOR domain and promotes multimerisation of the FtsWIQLB synthase complex
+b1035	literature	IDA	direct	P	GO:0006457	PMID:40384351	2025	E. coli YcdY failed to stimulate YcdX phosphatase with or without Zn2+, so its chaperone client is probably another protein
+b2616	literature	IDA	direct	F	GO:0003697	PPR:PPR1021594	2025	Single-molecule optical tweezers show preferential RecN binding to ssDNA and weak dsDNA binding that resembles loop formation
+b1879	literature	IDA	direct	P	GO:0044781	PMID:40486491	2025	Fluorescence and single-molecule imaging show FlhA clusters at pre-existing basal bodies and actively remodels them
+b1043	literature	IDA	direct	F	GO:0005515	PMID:40348191	2025	Purified CsgC binds monomeric pre-nuclear CsgA and CsgA fibres, prolonging the lag phase and slowing elongation
+b1042	literature	IPI	interaction_expression	F	GO:0005515	PMID:40348191	2025	Ion mobility mass spectrometry detects a transient CsgC-CsgA heterodimer with monomeric CsgA
+b4408	literature	IMP	genetic	P	GO:0042710	PMID:40325232	2025	Antisense oligonucleotide silencing of csrB lowers biofilm formation and bacterial adhesion in E. coli O42
+b2696	literature	IEP	interaction_expression	P	GO:0010468	PMID:40325232	2025	csrA expression falls significantly when csrB is silenced by antisense oligonucleotides
+b2777	literature	IEP	interaction_expression	P	GO:0010468	PPR:PPR1014618	2025	Sublethal LL-37 and its derivatives raise queE expression through PhoQ, and QueE interferes with cell division
+b1826	literature	IMP	genetic	P	GO:0007165	PPR:PPR1014618	2025	mgrB deletion strains elongate more strongly on peptide treatment, so PhoQ activation does not require MgrB release
+b2616	literature	IMP	genetic	P	GO:0006281	PMID:40433982	2025	Live-cell imaging shows RecN is required for DNA supercompaction after ciprofloxacin, with dynamics that depend on RecA
+b2578	literature	IMP	genetic	F	GO:0033229	PMID:40296075	2025	Swapping YdeD for YfiK in a producer strain raised the final L-cysteine titre by 37% and cut carbon loss as O-acetylserine
+b2157	literature	IDA	direct	F	sulfite binding motif	PPR:PPR1196415	2025	Crystal structure of the YeiE effector-binding domain shows the conserved sulfite-recognition motif of this regulator class
+b2696	literature	IDA	direct	C	GO:0032991	PMID:40268935	2025	CsrA accumulates in a dynamic membraneless compartment containing degradosome components, regulatory sRNAs and selected mRNAs
+b2696	literature	IMP	genetic	P	GO:0010468	PMID:40268935	2025	Formation of the CsrA compartment accompanies a switch between promoting and repressing virulence gene expression
+b1677	literature	IMP	genetic	P	GO:0010468	PMID:40263412	2025	lpp deletion in EAEC downregulates over 100 genes and abolishes AggR activation; Lpp must be cross-linked to peptidoglycan
+b0851	literature	IMP	genetic	P	GO:0022904	PMID:40215961	2025	Redox cycling of HNQ by the cytoplasmic nitroreductase NfsA supports E. coli respiration on an extracellular electrode
+b0578	literature	IMP	genetic	P	GO:0022904	PMID:40215961	2025	Redox cycling of HNQ by the cytoplasmic nitroreductase NfsB supports E. coli respiration on an extracellular electrode
+b2215	literature	IMP	genetic	P	GO:0022904	PMID:40215961	2025	Rapid genetic adaptation in the porin OmpC raises HNQ-mediated extracellular electron transfer coupled to growth
+b2696	literature	IPI	interaction_expression	F	GO:0003729	PMID:40202123	2025	CsrA binds the uxuB 5 UTR and first 100 coding nucleotides hierarchically, activating at low and repressing at high concentration
+b3848	literature	IMP	genetic	P	GO:0044011	PMID:40187346	2025	In vivo validation shows YigZ is required for intestinal colonisation, and its overexpression raises colonisation over 100-fold
+b2081	literature	IMP	genetic	P	GO:0044011	PMID:40187346	2025	In vivo validation shows the tRNA hydroxylation protein TrhP is required for E. coli intestinal colonisation
+b2416	literature	IDA	direct	C	GO:0005886	PMID:40158151	2025	PtsI acts as a polar localisation signal: fusion to PtsI raised accumulation of cargo proteins in minicells 2.6-fold
+b1374	literature	IMP	genetic	P	GO:0051607	PPR:PPR996025	2025	The rac recombinase PinR inverts a 1797 bp e14 segment, creating StfE2 and blocking T2 adsorption
+b0378	literature	IMP	genetic	P	GO:0046677	PMID:40154612	2025	Screen of 3884 knockouts identifies the outer membrane lipoprotein YaiW as the entry route of the lacritin fragment N-104
+b1833	literature	IDA	direct	F	GO:0005319	PPR:PPR992762	2025	Structure of LetAB shows LetA as a distinct tetraspanin-related pump driving lipid transport through the LetB tunnel
+b4221	literature	IDA	direct	F	GO:0005319	PPR:PPR989794	2025	Lipids are seen within the TamB hydrophobic groove bridging the membranes; dissociation is impeded while TamA is bound
+b3611	literature	IPI	interaction_expression	F	GO:0005515	PMID:40081575	2025	Proximity labelling, affinity purification mass spectrometry and on-gel assays with purified proteins show YibN binds YidC
+b3611	literature	IDA	direct	P	GO:0032978	PMID:40081575	2025	YibN raises production and membrane insertion of YidC substrates and its overproduction stimulates membrane lipid synthesis
+b2095	literature	IDA	direct	F	fructose-6-phosphate C4 epimerase activity	PMID:39999377	2025	GatZ converts D-fructose-6-phosphate to D-tagatose-6-phosphate; structures show active site differences from class II aldolases
+b3132	literature	IDA	direct	F	fructose-6-phosphate C4 epimerase activity	PMID:39999377	2025	KbaZ converts D-fructose-6-phosphate to D-tagatose-6-phosphate; structures show active site differences from class II aldolases
+b1042	literature	IEP	interaction_expression	P	GO:0010468	PMID:39941153	2025	Active halogenated pyrimidines downregulate csgA transcription in EHEC, with less curli and weaker biofilm
+b1041	literature	IEP	interaction_expression	P	GO:0010468	PMID:39941153	2025	Active halogenated pyrimidines downregulate csgB transcription in EHEC, with less curli and weaker biofilm
+b4314	literature	IDA	direct	P	GO:0006486	PMID:39973929	2025	A chemically resistant FimA oligomer is recognised by concanavalin A, and the glycan resists PNGase F and mannosidase
+b2667	literature	HMP	high_throughput	P	GO:0006355	PMID:40005711	2025	RNA-seq of wild type and ygaV deletion under three oxygen and sulfide conditions shows YgaV both represses and activates genes
+b1358	literature	IDA	direct	F	GO:0003700	PMID:40037713	2025	Binding sites for YdaT were mapped at two positions in the Rac locus and one upstream of the host rcsA gene
+b1358	literature	IMP	genetic	P	GO:0012501	PMID:40037713	2025	YdaT expression, normally silenced by Rac regulators and OxyR, causes drastic cell filamentation and cell death
+b1951	literature	IEP	interaction_expression	P	GO:0010468	PMID:40037713	2025	rcsA transcription rises when YdaT is expressed, which in turn drives the RcsA/B regulon
+b4432	literature	IEP	interaction_expression	P	GO:0010468	PMID:39895937	2025	Transcription of ryeA rises under starvation in a way that depends on (p)ppGpp accumulation in relA and spoT mutants
+b1042	literature	IDA	direct	P	GO:0044003	PPR:PPR968115	2025	E. coli CsgA amyloid hyperactivates microglia against amyloid-beta and the two converge in phagocytic compartments
+b0891	literature	IDA	direct	F	GO:0042803	PPR:PPR966491	2025	A proline to threonine substitution at the conserved hinge converts E. coli LolA from a monomer into a homodimer
+b1352	literature	IMP	genetic	P	GO:0051302	PPR:PPR963892	2025	Low KilR expression filaments cells and disrupts Z-rings; high expression causes rod-shape defects and mislocalises MreB
+b1352	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR963892	2025	KilR colocalises with overexpressed MreBCD as membrane-associated filaments, indicating a physical association
+b2462	literature	IMP	genetic	P	GO:0097690	PMID:39772458	2025	EutS fused to an outer membrane signal peptide induces dramatic membrane curvature and strongly raises vesicle release
+b1042	literature	IEP	interaction_expression	P	GO:0010468	PMID:39858863	2025	Real-time PCR shows higher csgA expression in blood than in LB for septicaemic E. coli isolates
+b1961	literature	IMP	genetic	P	GO:0010468	PMID:39762254	2025	Methionine potentiation of tigecycline is lost in a dcm deletion and restored by complementation, via 5mC in the tet(X4) promoter
+b3149	literature	IGI	genetic	P	GO:0006270	PPR:PPR962838	2025	Suppressors of MuC lethality map to diaA along with dnaA and dnaX, linking DiaA to replication over-initiation
+b4558	literature	IPI	interaction_expression	F	GO:0005515	PPR:PPR962460	2025	LptM interacts with the folded LptD intermediate late in maturation, through the conserved N-terminal CGLKGPLYF region
+b4558	literature	IDA	direct	F	GO:0043165	PPR:PPR962460	2025	Cryo-EM of the E. coli LptD/E/M complex shows LptM acting as a barrel rivet that stabilises LptD during assembly
+b1951	literature	IMP	genetic	P	GO:0010468	PMID:41143735	2025	RcsA hyperexpression inhibits curli production and reduces autoaggregation; an RcsB S206F change relieves this inhibition
+b0232	literature	IDA	direct	F	GO:0003700	PMID:39754924	2025	Electrophoretic mobility shift and lacZ fusion assays show YafN binds and negatively autoregulates its own operon
+b0232	literature	IPI	interaction_expression	F	GO:0005515	PMID:39754924	2025	Bacterial two-hybrid and pull-down assays confirm the interaction between the antitoxin YafN and the toxin YafO
+b0232	literature	IMP	genetic	P	GO:0009617	PMID:39754924	2025	yafNO deletion lowers persister formation, survival in chicken macrophages and virulence in chicken infection
+b1191	literature	IPI	interaction_expression	F	GO:0005515	PMID:39742999	2024	Copurification shows unphosphorylated PtsN binds YcgO specifically; phosphorylation of PtsN strongly weakens the interaction
+b1191	literature	IMP	genetic	P	GO:0006813	PMID:39742999	2024	Mutations in the YcgO C-terminal region constitutively activate it, mapping the PtsN inhibition site to the putative CorC domain
+b0958	literature	IEP	interaction_expression	P	GO:0010468	PPR:PPR961695	2024	sulA expression becomes heterogeneous on CdiA DNase delivery and responds to both DNA damage and redox status
