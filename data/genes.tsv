@@ -282,7 +282,7 @@ b1136	icd	icdE;icdA	EG10489	Genes	isocitrate dehydrogenase	well_characterized	we
 b0491	fetB	ybbM	G6267	Genes	putative iron ABC exporter membrane subunit FetB	partial	partial	direct	3	3	0	0	0	2	3	0	0	
 b2446	yffO		G7276	Genes	CPZ-55 prophage; uncharacterized protein YffO	uncharacterized	uncharacterized	none	0	0	0	0	0	0	2	1	0	
 b2161	nupX	yeiJ	EG12029	Genes	putative nucleoside transporter	partial	partial	computational	1	0	0	0	0	11	3	0	0	
-b0860	artJ		EG11628	Genes	L-arginine ABC transporter periplasmic binding protein	well_characterized	well_characterized	direct	4	2	0	0	3	8	1	1	0	
+b0860	artJ		EG11628	Genes	L-arginine ABC transporter periplasmic binding protein	well_characterized	well_characterized	direct	4	2	0	0	3	8	1	2	0	
 b3276	alaU	talD	EG30009	Genes	tRNA-Ala(UGC)	well_characterized	well_characterized	author_statement	0	0	0	0	1	0	6	0	0	
 b3326	gspE	yheG	G7704	Genes	type II secretion system ATPase GspE	well_characterized	well_characterized	interaction_expression	0	0	2	0	0	15	8	0	0	
 b2963	mltC	yggZ	G7533	Genes	membrane-bound lytic murein transglycosylase C	well_characterized	well_characterized	direct	6	0	1	0	1	11	11	1	0	
@@ -338,7 +338,7 @@ b1172	ymgG		G6612	Conserved-Hypothetical-ORFs	PF13436 family protein YmgG	unchar
 b0826	moeB	chlN	EG10154	Genes	molybdopterin synthase adenylyltransferase	well_characterized	well_characterized	direct	3	2	4	0	0	12	8	0	0	
 b0357	frmR	yaiN	G6209	Genes	DNA-binding transcriptional repressor FrmR	well_characterized	well_characterized	genetic	0	1	0	0	0	9	1	1	0	
 b2006	yeeW		G7086	Genes	CP4-44 prophage; putative uncharacterized protein YeeW	uncharacterized	uncharacterized	interaction_expression	0	0	1	0	0	0	1	1	0	
-b4318	fimF		EG10313	Genes	type 1 fimbriae minor subunit FimF	partial	partial	direct	2	2	1	0	0	7	8	1	0	
+b4318	fimF		EG10313	Genes	type 1 fimbriae minor subunit FimF	partial	partial	direct	2	2	1	0	0	7	8	2	0	
 b3570	bax		EG11360	Unclassified-Genes	putative glycoside hydrolase Bax	partial	partial	computational	0	0	0	0	0	1	1	0	0	
 b2939	yqgB		G7521	Genes	acid stress response protein YqgB	partial	partial	genetic	0	2	0	0	0	1	2	1	0	
 b1323	tyrR		EG11042	Genes	DNA-binding transcriptional dual regulator TyrR	well_characterized	well_characterized	direct	6	2	1	0	0	8	27	1	0	
@@ -1305,7 +1305,7 @@ b4032	malG		EG10556	Genes	maltose ABC transporter membrane subunit MalG	well_cha
 b4470	cyuA	b3109;yhaN;b3108;yhaM	G7622	Genes	L-cysteine desulfidase	well_characterized	well_characterized	direct	2	3	2	0	0	2	5	0	0	
 b4072	nrfC	yjcJ	EG11946	Genes	putative menaquinol-cytochrome c reductase 4Fe-4S subunit	well_characterized	well_characterized	genetic	0	1	0	0	0	4	4	0	0	
 b0649	djlC	hscD;ybeV;hsc56	G6356	Genes	co-chaperone DjlC	well_characterized	well_characterized	direct	4	0	0	0	0	2	8	0	0	
-b3686	ibpB	hslS;htpE	EG11535	Genes	small heat shock protein IbpB	partial	well_characterized	direct	3	2	6	1	0	4	10	4	2	2026-12-15
+b3686	ibpB	hslS;htpE	EG11535	Genes	small heat shock protein IbpB	partial	well_characterized	direct	3	2	6	1	0	4	10	5	2	2026-12-15
 b1189	dadA	dadR	EG11407	Genes	D-amino acid dehydrogenase	well_characterized	well_characterized	direct	5	1	0	0	0	15	5	0	0	
 b1522	dgcF	yneF	G6808	Unclassified-Genes	putative diguanylate cyclase DgcF	partial	partial	genetic	1	2	0	0	0	11	6	0	0	
 b0807	rlmF	ybiN	G6416	Genes	23S rRNA m6A1618 methyltransferase	well_characterized	well_characterized	direct	2	1	0	0	0	15	3	1	0	
@@ -1316,7 +1316,7 @@ b3263	yhdU		G7694	ORFs	DUF2556 domain-containing protein YhdU	uncharacterized	un
 b2995	hybB		EG11800	Genes	hydrogenase 2 membrane subunit	well_characterized	well_characterized	direct	5	2	0	0	1	5	6	0	0	
 b2010	dacD	phsE;yeeC	EG11893	Genes	D-alanyl-D-alanine carboxypeptidase DacD	well_characterized	well_characterized	direct	8	4	0	0	0	11	21	0	0	
 b1642	slyA		G6882	Genes	DNA-binding transcriptional dual regulator SlyA	well_characterized	well_characterized	direct	3	1	0	0	0	10	3	1	0	
-b2741	rpoS	sigS;otsX;abrD;appR;csi2;dpeB;katF;nur	EG10510	Genes	RNA polymerase sigma factor RpoS	well_characterized	well_characterized	direct	6	0	3	0	1	14	120	22	0	
+b2741	rpoS	sigS;otsX;abrD;appR;csi2;dpeB;katF;nur	EG10510	Genes	RNA polymerase sigma factor RpoS	well_characterized	well_characterized	direct	6	0	3	0	1	14	120	23	0	
 b0584	fepA	cbr;cbt;fep;feuB	EG10293	Genes	ferric enterobactin outer membrane transporter	well_characterized	well_characterized	direct	9	10	4	0	3	21	58	2	0	
 b2873	hyuA	ygeZ	G7492	Unclassified-Genes	(2,5-dioxoimidazolidin-4-yl)methylurea hydrolase	well_characterized	well_characterized	direct	3	0	0	0	0	8	3	0	0	
 b3701	dnaN		EG10242	Genes	&beta; sliding clamp	well_characterized	well_characterized	direct	7	1	25	1	5	9	33	2	0	
@@ -1809,7 +1809,7 @@ b2350	yfdG	gtrA	G7219	Genes	CPS-53 (KpLE1) prophage; putative bactoprenol-linked
 b1649	nemR	ydhM	G6889	Genes	DNA-binding transcriptional repressor NemR	well_characterized	well_characterized	direct	3	0	3	0	0	7	12	0	0	
 b1706	selO	ydiU	G6924	Genes	protein adenylyltransferase SelO	well_characterized	well_characterized	direct	2	0	0	0	0	8	5	0	0	
 b0861	artM		EG11627	Genes	L-arginine ABC transporter membrane subunit ArtM	partial	partial	author_statement	1	0	0	0	3	12	4	0	0	
-b4320	fimH	pilE	EG10315	Genes	type 1 fimbriae D-mannose specific adhesin	well_characterized	well_characterized	direct	5	5	10	0	0	7	27	62	0	
+b4320	fimH	pilE	EG10315	Genes	type 1 fimbriae D-mannose specific adhesin	well_characterized	well_characterized	direct	5	5	10	0	0	7	27	63	0	
 b4791	yriA		G0-17037	ORFs	protein YriA	uncharacterized	uncharacterized	none	0	0	0	0	0	0	1	2	0	
 b0509	glxR	glxB1;ybbQ	G6278	Genes	tartronate semialdehyde reductase 2	well_characterized	well_characterized	direct	1	1	2	0	0	11	4	0	0	
 b2210	mqo	yojH	EG12069	Genes		well_characterized	well_characterized	direct	4	0	0	0	0	9	8	1	0	
@@ -1914,7 +1914,7 @@ b1634	dtpA	ydgR;tppB	G6877	Genes	dipeptide/tripeptide:H+ symporter DtpA	well_cha
 b3517	gadA	gadS	EG50009	Genes	glutamate decarboxylase A	well_characterized	well_characterized	direct	1	1	1	2	0	13	15	3	0	
 b1989	asnV		EG30022	Genes	tRNA-Asn(GUU)	well_characterized	well_characterized	author_statement	0	0	0	0	1	0	3	0	0	
 b4736	yliM		G0-16731	ORFs	protein YliM	uncharacterized	uncharacterized	none	0	0	0	0	0	0	1	3	0	
-b2412	zipA		G7258	Genes	cell division protein ZipA	well_characterized	well_characterized	direct	4	2	5	0	6	11	39	0	0	
+b2412	zipA		G7258	Genes	cell division protein ZipA	well_characterized	well_characterized	direct	4	2	5	0	6	11	39	1	0	
 b3839	tatC	mttB;yigU;yigV	EG11479	Genes	twin arginine protein translocation system - TatC protein	well_characterized	well_characterized	direct	11	3	6	0	3	13	33	0	0	
 b1511	lsrK	ydeV	G6798	Genes	autoinducer-2 kinase	well_characterized	well_characterized	direct	1	2	1	0	0	12	25	1	0	
 b2281	nuoI		EG12089	Genes	NADH:quinone oxidoreductase subunit I	well_characterized	well_characterized	direct	9	2	0	0	1	12	21	1	0	
@@ -3234,7 +3234,7 @@ b2750	cysC		EG10185	Genes	adenylyl-sulfate kinase	well_characterized	well_charac
 b0759	galE	galD	EG10362	Genes	UDP-glucose 4-epimerase	well_characterized	well_characterized	direct	8	5	4	1	0	6	47	0	0	
 b1582	ynfA		G6840	Unclassified-Genes	putative transporter YnfA	partial	partial	none	1	0	0	0	0	4	6	0	0	
 b0948	rlmL	ycbY;rlmK;rlmKL	G6488	Genes	fused 23S rRNA m2G2445 methyltransferase and 23S rRNA m7G2069 methyltransferase	well_characterized	well_characterized	direct	3	2	2	0	1	19	14	0	0	
-b0546	ybcM		G6302	Genes	DLP12 prophage; putative DNA-binding transcriptional regulator	partial	partial	genetic	0	2	0	0	0	6	5	0	0	
+b0546	ybcM		G6302	Genes	DLP12 prophage; putative DNA-binding transcriptional regulator	partial	partial	genetic	0	2	0	0	0	6	5	1	0	
 b0018	mokC	gefL	EG10373	Genes	regulatory protein MokC	partial	partial	computational	0	0	0	0	0	5	2	0	0	
 b4418	sraB	psrA4;pke20;psrD	G0-8862	Genes	small RNA SraB	uncharacterized	uncharacterized	direct	1	0	0	0	0	0	6	9	0	
 b1919	dcyD	yedO	G7038	Genes	D-cysteine desulfhydrase	well_characterized	well_characterized	direct	10	1	2	0	0	8	8	0	0	
@@ -3430,7 +3430,7 @@ b1939	fliG	flaAII.2;flaBII	EG11654	Genes	flagellar motor switch protein FliG	par
 b4192	ulaG	yjfR	G7855	Genes	L-ascorbate-6-phosphate lactonase	well_characterized	well_characterized	direct	2	1	0	0	0	10	3	0	0	
 b2921	srsR	ygfI	G7518	Genes	DNA-binding transcriptional activator YgfI	partial	partial	interaction_expression	0	0	1	0	0	10	9	0	0	
 b1807	tsaB	yeaZ	G6991	Genes	N6-L-threonylcarbamoyladenine synthase, TsaB subunit	well_characterized	well_characterized	direct	7	0	4	0	1	4	17	0	0	
-b0694	kdpE		EG10517	Genes	KdpE-Phosphorylated	well_characterized	well_characterized	direct	4	1	4	0	0	16	11	1	0	
+b0694	kdpE		EG10517	Genes	KdpE-Phosphorylated	well_characterized	well_characterized	direct	4	1	4	0	0	16	11	2	0	
 b2387	fryB	ypdH	G7250	Genes	putative PTS enzyme IIB component FryB	partial	partial	computational	0	0	0	0	0	8	2	0	0	
 b4132	cadB		EG10132	Genes	lysine:cadaverine antiporter	well_characterized	well_characterized	direct	4	1	1	0	0	10	14	0	0	
 b1360	ydaV		G6684	Genes	Rac prophage; putative ATP-binding protein YdaV	partial	partial	computational	0	0	0	0	0	3	2	0	0	
@@ -4227,7 +4227,7 @@ b0749	lysQ		G6392	Genes	tRNA-Lys(UUU)	well_characterized	well_characterized	auth
 b2794	queF	yqcD	G7452	Genes	7-cyano-7-deazaguanine reductase	well_characterized	well_characterized	direct	2	1	0	0	0	14	2	0	0	
 b2378	lpxP	ddg	G7241	Genes		well_characterized	well_characterized	direct	1	1	1	0	0	19	10	0	0	
 b1414	ydcF		EG12110	Unclassified-Genes	DUF218 domain-containing protein YdcF	uncharacterized	uncharacterized	none	0	0	0	0	0	2	2	4	0	
-b0064	araC		EG10054	Genes	DNA-binding transcriptional dual regulator AraC	well_characterized	well_characterized	genetic	1	4	3	0	0	8	5	1	0	
+b0064	araC		EG10054	Genes	DNA-binding transcriptional dual regulator AraC	well_characterized	well_characterized	genetic	1	4	3	0	0	8	5	2	0	
 b0462	acrB	acrE	EG11704	Genes	multidrug efflux pump RND permease AcrB	well_characterized	well_characterized	direct	10	10	18	1	1	13	161	21	0	
 b0865	ybjP		G6450	ORFs	DUF3828 domain-containing lipoprotein YbjP	uncharacterized	partial	interaction_expression	1	0	2	0	0	1	3	2	3	2026-12-14
 b2049	cpsB	rfbM;manC;mni	EG10161	Genes		well_characterized	well_characterized	direct	2	1	1	0	0	11	11	0	0	
