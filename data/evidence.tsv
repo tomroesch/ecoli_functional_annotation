@@ -58994,3 +58994,65 @@ b3618	literature	IMP	genetic	P	lipopolysaccharide biosynthetic process	PMID:4219
 b2832	literature	HMP	high_throughput	P	calcium carbonate precipitation	PMID:41401186	2025	deletion mutant grows normally but fails to precipitate CaCO3 in a Keio screen
 b4536	literature	IMP	genetic	P	GO:0046677	PMID:42521667	2026	deletion alters the evolutionary trajectory to resistance and the susceptibility of evolved clones
 b1167	literature	IEP	interaction_expression	P	response to bile acid	PMID:41345396	2025	expression in E. coli Nissle rises with lithocholic acid, confirmed by RT-qPCR
+b1928	literature	IPI	interaction_expression	F	GO:0005515	PMID:41285762	2025	cryo-EM of the purified LptDEMY complex shows LptY bound to the periplasmic beta-taco domain of LptD
+b1928	literature	IDA	direct	C	outer membrane LPS translocon complex	PMID:41285762	2025	the lipoprotein co-purifies with LptD, LptE and LptM as a subunit of the outer membrane translocon
+b1928	literature	IDA	direct	P	GO:0015920	PMID:41285762	2025	structural and functional assays show it stabilises the LptD LPS-receptor domain, supporting LPS delivery to the outer leaflet
+b2555	literature	IPI	interaction_expression	F	GO:0005515	PMID:41247015	2025	cryo-EM structure, truncation assays and photo-crosslinking show direct binding of the lipoprotein to histidine kinase QseE
+b2555	literature	IDA	direct	P	activation of two-component signal transduction	PMID:41247015	2025	outer membrane anchored protein is sufficient to activate QseE autokinase activity and downstream signalling
+b1051	literature	HEP	high_throughput	P	response to carboxylic acid	PMID:41204093	2025	RNA-seq shows downregulation at mid-exponential phase by both perfluorinated and non-fluorinated carboxylic acids
+b1153	literature	HEP	high_throughput	P	response to perfluoroalkyl substance	PMID:41204093	2025	RNA-seq shows differential expression at mid-exponential phase on exposure to both PFOA and PFDoA
+b4686	literature	HEP	high_throughput	P	response to gut inflammation	PMID:41198744	2025	transcript recording in colitis mouse models shows altered expression relative to healthy controls at several time points
+b0877	literature	IEP	interaction_expression	P	response to PhoPQ regulation	PMID:41144768	2025	promoter region was mapped and its expression shown to depend on the PhoPQ two-component system
+b0877	literature	IDA	direct	C	GO:0005737	PMID:41144768	2025	localisation experiments place the protein in the cytoplasm
+b0877	literature	IGI	genetic	P	outer membrane integrity and antimicrobial peptide resistance	PMID:41144768	2025	deletion alone gave no phenotype, but combined deletion with virK worsened membrane permeability, peptide sensitivity and host cytokine release
+b4484	literature	IEP	interaction_expression	P	response to envelope stress from runaway conjugation	PMID:40966505	2025	PcpxP-mNeonGreen fusion induced in single cells experiencing exclusion-free repeated plasmid transfer
+b4484	literature	IEP	interaction_expression	P	response to antimicrobial peptide / envelope stress	PMID:40879398	2025	gene-specific RT-qPCR shows cpxP induction after treatment with BTP-001 and its low-affinity variant
+b2809	literature	HEP	high_throughput	P	response to 3-hydroxypropionate	PMID:40791178	2025	RNA-seq of evolved tolerant strain lists ygdI among genes upregulated under 3-HP stress
+b3099	literature	HEP	high_throughput	P	response to 3-hydroxypropionate	PMID:40791178	2025	RNA-seq of evolved tolerant strain lists yqjE among genes upregulated under 3-HP stress
+b0845	literature	HEP	high_throughput	P	response to 3-hydroxypropionate	PMID:40791178	2025	RNA-seq of evolved tolerant strain lists ybjJ among genes downregulated under 3-HP stress
+b1728	literature	IEP	interaction_expression	P	response to gamma radiation	PMID:40806408	2025	gene-specific qRT-PCR confirms ydjM induction after gamma irradiation, highest in the evolved radioresistant strain
+b1728	literature	HEP	high_throughput	P	response to gamma radiation	PMID:40806408	2025	RNA-seq of wild-type and evolved strains lists ydjM among genes induced by irradiation
+b1088	literature	HEP	high_throughput	P	response to antibacterial plant extract	PMID:40906107	2025	transcriptomics in this study found yceD upregulated during treatment with the antibacterial extract
+b4705	literature	HTP	high_throughput	P	RNA bound by the RhsFI RNA-binding protein	PMID:40794871	2025	genome-wide crosslinking in EHEC lists the MntS-encoding RybA sRNA among top RhsFI binding targets
+b1177	literature	HMP	high_throughput	P	modulation of host behaviour	PMID:40223740	2025	deletion mutant scored as a significant hit for enhanced C. elegans aggregation in a Keio-library screen
+b0848	literature	IEP	interaction_expression	P	response to acetic acid	PMID:40183566	2025	qRT-PCR: ybjM mRNA up about 1.7-2.8 fold in PHB-mobilizing strain M5 vs M1, higher under acetic acid stress
+b3745	literature	IEP	interaction_expression	P	response to acetic acid	PMID:40183566	2025	qRT-PCR: viaA mRNA up about 1.8-2.9 fold in PHB-mobilizing strain M5 vs M1, higher under acetic acid stress
+b4484	literature	HEP	high_throughput	P	response to butyric acid	PMID:40187014	2025	CpxP abundance altered in proteomics of avian pathogenic E. coli exposed to butyric acid
+b3803	literature	IMP	genetic	P	fatty acid production / cell growth	PMID:40157940	2025	reconstructed CRISPRi knockdown of hemX increased free fatty acid titer over 50% and improved growth
+b1928	literature	IPI	interaction_expression	C	LptDE translocon complex	PMID:40127101	2025	cryo-EM structure of YedD-LptDE complex; YedD contacts LptD at beta-barrel/beta-taco interface
+b1928	literature	IMP	genetic	P	GO:0015920	PMID:40127101	2025	yedD deletion lowers viability and causes LPS accumulation in inner membrane when Lpt bridge connectivity is compromised
+b0458	literature	HMP	high_throughput	P	FtsH-dependent protein degradation	PMID:40082723	2025	YlaC levels significantly increased in delta-hflK/C cells in label-free proteomics
+b2611	literature	IMP	genetic	P	response to N-methyl mesoporphyrin IX	PMID:40193707	2025	tolC ypjD::kan mutant resisted NMM but stayed sensitive to Braco-19, suggesting a porphyrin-related role
+b2611	literature	HMP	high_throughput	P	response to G-quadruplex stabilizer	PMID:40193707	2025	ypjD insertions affected fitness in Tn-seq screen under NMM
+b4536	literature	HEP	high_throughput	P	response to antibiotic	PMID:39932309	2025	RNA-seq: yobH among top 10 down-regulated genes under aztreonam-clavulanate combination vs single drugs
+b4705	literature	IEP	interaction_expression	P	cellular response to manganese limitation	PMID:39827241	2025	qPCR of mntS used as calibrated readout; transcripts rise when intracellular Mn(II) availability drops
+b2732	literature	HEP	high_throughput	P	response to gallium ion stress	PMID:39789098	2025	up-regulated differentially expressed gene in RNA-seq of E. coli grown with sublethal gallium nitrate
+b1796	literature	HEP	high_throughput	P	response to gallium ion stress	PMID:39789098	2025	up-regulated differentially expressed gene, noted among NsrR-regulated transcripts, under gallium nitrate
+b3593	literature	HTP	high_throughput	P	RNA oxidation	PMID:42992617	2026	transcript listed among most 8-oxoG-enriched RNAs in untreated cells by 8-oxoG RIP-seq
+b0497	literature	HTP	high_throughput	P	RNA oxidation	PMID:42992617	2026	transcript among top 8-oxoG-enriched RNAs in both untreated and peroxide-treated cells
+b1462	literature	HTP	high_throughput	P	RNA oxidation	PMID:42992617	2026	transcript listed among most 8-oxoG-enriched RNAs in untreated cells by RIP-seq
+b3151	literature	HTP	high_throughput	P	RNA oxidation	PMID:42992617	2026	transcript among top 8-oxoG-enriched RNAs in both untreated and peroxide-treated cells
+b3491	literature	HTP	high_throughput	P	RNA oxidation	PMID:42992617	2026	transcript listed among most 8-oxoG-enriched RNAs in untreated cells by RIP-seq
+b4425	literature	HTP	high_throughput	P	RNA oxidation	PMID:42992617	2026	small RNA showing differential 8-oxoG modification between peroxide-treated and untreated cells
+b1839	literature	HEP	high_throughput	P	regulation by transcription factor YdcI	PMID:42728878	2026	yebY transcript significantly lower in ydcI mutant RNA-seq; YdcI binds the yobA-yebZ-yebY promoter in EMSA
+b1036	literature	HEP	high_throughput	P	expression reduced in yghB mutant	PMID:42655135	2026	down-regulated inner membrane protein gene in transcriptome of the yghB deletion strain
+b1626	literature	HEP	high_throughput	P	expression reduced in yghB mutant	PMID:42655135	2026	down-regulated inner membrane protein gene in transcriptome of the yghB deletion strain
+b3099	literature	HEP	high_throughput	P	expression reduced in yghB mutant	PMID:42655135	2026	down-regulated inner membrane protein gene in transcriptome of the yghB deletion strain
+b3491	literature	HEP	high_throughput	P	expression reduced in yghB mutant	PMID:42655135	2026	down-regulated inner membrane protein gene in transcriptome of the yghB deletion strain
+b4329	literature	HEP	high_throughput	P	expression reduced in yghB mutant	PMID:42655135	2026	down-regulated inner membrane protein gene in transcriptome of the yghB deletion strain
+b4400	literature	HEP	high_throughput	P	response to meropenem	PMID:42446959	2026	protein strongly more abundant at both meropenem doses in quantitative proteomics of a resistant isolate
+b2809	literature	HEP	high_throughput	P	response to meropenem	PMID:42446959	2026	lipoprotein more abundant at both meropenem doses in quantitative proteomics
+b2833	literature	HEP	high_throughput	P	response to meropenem	PMID:42446959	2026	lipoprotein more abundant at both meropenem doses in quantitative proteomics
+b2671	literature	HEP	high_throughput	P	response to meropenem	PMID:42446959	2026	protein more abundant at both meropenem doses in quantitative proteomics
+b2466	literature	HEP	high_throughput	P	response to meropenem	PMID:42446959	2026	periplasmic protein more abundant after meropenem exposure in quantitative proteomics
+b2359	literature	HEP	high_throughput	P	response to meropenem	PMID:42446959	2026	protein more abundant at the higher meropenem dose in quantitative proteomics
+b3207	literature	HEP	high_throughput	P	response to meropenem	PMID:42446959	2026	protein more abundant at the higher meropenem dose in quantitative proteomics
+b3593	literature	HEP	high_throughput	P	antibiotic persistence	PMID:42371925	2026	truncation in high-persistence strain and strongly reduced transcript level in isolated persister cells
+b0497	literature	HEP	high_throughput	P	antibiotic persistence	PMID:42371925	2026	mutated candidate with increased transcript level in isolated persister cells versus growing cells
+b1407	literature	HEP	high_throughput	P	antibiotic persistence	PMID:42371925	2026	mutated candidate with increased transcript level in isolated persister cells versus growing cells
+b1410	literature	HEP	high_throughput	P	antibiotic persistence	PMID:42371925	2026	mutated candidate with increased transcript level in isolated persister cells versus growing cells
+b0699	literature	HEP	high_throughput	P	response to metal ion	PMID:42294716	2026	significantly up-regulated under silver, copper and gold stress in RNA-seq of E. coli K-12
+b4769	literature	HEP	high_throughput	P	response to metal ion	PMID:42294716	2026	significantly up-regulated under silver, copper and gold stress in RNA-seq of E. coli K-12
+b4685	literature	HEP	high_throughput	P	response to metal ion	PMID:42294716	2026	significantly up-regulated under silver, copper and gold stress in RNA-seq of E. coli K-12
+b4484	literature	HEP	high_throughput	P	response to silver ion	PMID:42294716	2026	transcript rose above the significance threshold under silver stress, with a slight rise under copper
+b0390	literature	IEP	interaction_expression	P	positive regulation by sigma factor RpoS	PMID:42294698	2026	gene-specific qPCR confirmed lower aroM expression in an rpoS deletion strain at pH 7.5 and pH 5.5
