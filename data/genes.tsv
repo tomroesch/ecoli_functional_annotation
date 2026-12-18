@@ -10,7 +10,7 @@ G0-16694	naRNA1		G0-16694	Unclassified-Genes	naRNA1	uncharacterized	uncharacteri
 b2800	fucA	fucC;prd	EG10348	Genes	L-fuculose-phosphate aldolase	well_characterized	well_characterized	direct	6	2	0	0	0	17	10	0	0	
 b1612	fumA		EG10356	Genes	fumarase A	well_characterized	well_characterized	direct	7	1	3	1	1	17	24	0	0	
 b2364	dsdC		EG13161	Genes	DNA-binding transcriptional dual regulator DsdC	well_characterized	well_characterized	computational	0	0	0	0	0	8	1	0	0	
-b2325	yfcL		G7200	Conserved-Hypothetical-ORFs	PF08891 family protein YfcL	uncharacterized	uncharacterized	none	1	0	0	0	0	0	1	1	0	
+b2325	yfcL		G7200	Conserved-Hypothetical-ORFs	PF08891 family protein YfcL	uncharacterized	uncharacterized	none	1	0	0	0	0	0	1	0	0	
 b2015	yeeY		G7088	Genes	putative DNA-binding transcriptional regulator YeeY	partial	partial	computational	0	0	0	0	0	8	3	0	0	
 b1132	hflD	hslZ;ycfC	EG11345	Unclassified-Genes	lysogenization regulator	partial	partial	genetic	2	1	3	0	0	4	5	1	0	
 b0490	fetA	ybbL	G6266	Genes	putative iron ABC exporter ATP-binding subunit FetA	partial	partial	direct	2	3	2	0	0	9	7	0	0	
