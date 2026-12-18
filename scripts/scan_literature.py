@@ -3,24 +3,23 @@
 Source: Europe PMC (covers PubMed/MEDLINE, PubMed Central and preprint servers
 such as bioRxiv). No API key is needed.
 
-Three modes:
+Two modes:
   abstracts  Every record with "coli" in its title or abstract that Europe PMC
-             indexed since the last run; gene names are matched in title and
-             abstract. One paged query. Run daily. Using the index date (not the
-             publication date) means papers that are indexed late are still caught.
+             indexed since the last run; gene names are matched case-sensitively in
+             title and abstract. One paged query. Run daily. Using the index date
+             (not the publication date) means papers indexed late are still caught.
   fulltext   For each uncharacterized gene, ask Europe PMC's full-text index for
-             records *published* in the last 7 days that name the gene together
-             with "coli". Finds genes mentioned only in results or tables.
-             About 700 queries. Run weekly.
-  backfill   The same full-text search over an older period, in chunks. Continues
-             the backfill recorded in data/state.json ("fulltext_backfill") for at
-             most --max-minutes, then stops and resumes on the next run. Does
-             nothing when no backfill is pending. Run daily until finished.
+             records *published* in the last 7 days that name the gene and mention
+             "coli" in title or abstract. Europe PMC's search ignores letter case
+             ("yeaR" also finds "year"), so every hit is then checked
+             case-sensitively against the paper's title, abstract and open full
+             text from NCBI PubMed/PMC; only confirmed hits are kept (preprints,
+             which have no PubMed record, are covered by the abstracts mode).
+             Run weekly.
 
 Usage:
   python scripts/scan_literature.py abstracts [--since YYYY-MM-DD] [--until YYYY-MM-DD]
   python scripts/scan_literature.py fulltext  [--since YYYY-MM-DD] [--until YYYY-MM-DD]
-  python scripts/scan_literature.py backfill  [--max-minutes 40]
 
 New hits are added to data/literature.tsv with status 'new' (needs review),
 'mention' (only well-characterized genes matched; kept for counts, not reviewed)
@@ -29,6 +28,7 @@ see data/ecocyc_references.tsv).
 """
 import argparse
 import concurrent.futures
+import threading
 import datetime as dt
 import html
 import json
@@ -47,7 +47,11 @@ AMBIGUOUS = set("""add ahr apt bax can cdh cho def eco era flu ftp gpt gut lit m
 rem rep rho rna sad spy tag tam tap tar tas ves ivy maa""".split())
 # Skipped in the (case-insensitive) full-text search: names shared with other species
 # or common terms (Bacillus YjbH; "YNBG" yeast medium; ...). Abstract matching still applies.
-FULLTEXT_SKIP = {"yjbH", "ynbG", "naRNA1", "orzP"}
+FULLTEXT_SKIP = {"yjbH", "ynbG", "naRNA1", "orzP", "yeaR", "ninE"}  # yeaR = "year", ninE = "nine"
+# A gene whose full-text query returns more hits than this in one window is almost
+# certainly matching an ordinary word; it is skipped and reported (add it above).
+MAX_FULLTEXT_HITS = 300
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 # Typing and detection markers: papers naming only these y-ome genes are counted
 # ('mention') but not queued for review (phylogroup PCR, STEC detection, QRDR typing).
 MARKERS = {"yjaA", "yaiO", "yecE", "phoE", "parE"}
@@ -159,39 +163,135 @@ def merge(existing, new_rows, genes_by_id, cited):
     return list(by_id.values()), added
 
 
-def fulltext_hits(genes, span, first, deadline, rows, failed):
-    """Query the full-text index gene by gene; return the index reached."""
+def fulltext_hits(genes, span, rows, failed):
+    """Query the full-text index gene by gene, adding candidate rows to rows."""
     def query_gene(g):
         names = {g["symbol"]} | ({g["gene_id"]} if re.fullmatch(r"b\d{4}", g["gene_id"]) else set())
         names = [x for x in names if len(x) >= 4 and re.fullmatch(r"[A-Za-z0-9_]+", x)]
         if not names:
             return []
-        q = "(" + " OR ".join(f'"{x}"' for x in names) + f') AND "coli" AND {span}'
+        q = "(" + " OR ".join(f'"{x}"' for x in names) + f') AND (TITLE:"coli" OR ABSTRACT:"coli") AND {span}'
         try:
-            return [record_row(rec, {g["gene_id"]}, {g["symbol"]}, "fulltext")
-                    for rec in europepmc(q, result_type="lite")]
+            hits = []
+            for rec in europepmc(q, result_type="lite"):
+                row = record_row(rec, {g["gene_id"]}, {g["symbol"]}, "fulltext")
+                row["_pmcid"] = rec.get("pmcid", "")
+                hits.append(row)
+                if len(hits) > MAX_FULLTEXT_HITS:
+                    print(f"  {g['symbol']}: over {MAX_FULLTEXT_HITS} hits, probably an ordinary word;"
+                          f" skipped (add it to FULLTEXT_SKIP)")
+                    return []
+            return hits
         except Exception as exc:  # skip this gene, keep going
             failed.append(g["symbol"])
             print(f"  {g['symbol']}: gave up ({exc})", file=sys.stderr)
             return []
 
-    i = first
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
-        while i < len(genes) and time.time() < deadline:
-            for hits in pool.map(query_gene, genes[i:i + 30]):
-                rows.extend(hits)
-            i = min(i + 30, len(genes))
-            print(f"  {i}/{len(genes)} genes queried, {len(rows)} hits", flush=True)
-    return i
+        for i, hits in enumerate(pool.map(query_gene, genes), 1):
+            rows.extend(hits)
+            if i % 100 == 0:
+                print(f"  {i}/{len(genes)} genes queried, {len(rows)} hits", flush=True)
+
+
+_ncbi_lock, _ncbi_last = threading.Lock(), [0.0]
+
+
+def ncbi_fetch(db, ids):
+    """Fetch PubMed or PMC records as XML text from NCBI (max 3 requests/s)."""
+    data = urllib.parse.urlencode({"db": db, "id": ",".join(ids), "retmode": "xml"}).encode()
+    for attempt in range(4):
+        with _ncbi_lock:
+            time.sleep(max(0.0, 0.4 - (time.time() - _ncbi_last[0])))
+            _ncbi_last[0] = time.time()
+        try:
+            with urllib.request.urlopen(EUTILS, data=data, timeout=120) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception as exc:
+            if attempt == 3:
+                print(f"  NCBI {db} fetch failed: {exc}", file=sys.stderr)
+                return ""
+            time.sleep(5 * (attempt + 1))
+
+
+def words(xml):
+    """The set of words in an XML/HTML text, case preserved."""
+    return set(WORD.findall(html.unescape(re.sub(r"<[^>]+>", " ", xml))))
+
+
+def gene_forms(g):
+    """Exact spellings accepted for a gene: symbol, protein form (YciX), b-number."""
+    forms = {g["symbol"], g["gene_id"]}
+    if STANDARD.fullmatch(g["symbol"]):
+        forms.add(g["symbol"][0].upper() + g["symbol"][1:])
+    return forms
+
+
+def verify_rows(rows, genes_by_id):
+    """Keep only the genes of each row that appear, with exact letter case, in the
+    paper's title/abstract (PubMed) or open full text (PMC), in papers whose title or
+    abstract mentions "coli" (so the paper is about E. coli, not only using it).
+    Rows with no confirmed gene are dropped."""
+    texts, pmc_of = {}, {}
+    pmids = sorted({r["pmid"] for r in rows if r["pmid"]})
+    for i in range(0, len(pmids), 200):
+        xml = ncbi_fetch("pubmed", pmids[i:i + 200])
+        for art in xml.split("<PubmedArticle>")[1:]:
+            m = re.search(r"<PMID[^>]*>(\d+)</PMID>", art)
+            if m:
+                texts[m.group(1)] = words(art.split("<ReferenceList>")[0])
+                pmc = re.search(r'<ArticleId IdType="pmc">(PMC\d+)</ArticleId>', art)
+                if pmc:
+                    pmc_of[m.group(1)] = pmc.group(1)
+
+    def key(r):
+        return r["pmid"] or r["paper_id"]
+
+    def wanted(r):
+        return {g for g in r["matched_genes"].split(";") if g in genes_by_id}
+
+    about_coli = {k for k, t in texts.items() if "coli" in t}  # "coli" in PubMed title/abstract
+
+    def found(r, text):
+        if r["pmid"] and r["pmid"] not in about_coli:
+            return set()  # E. coli only in the body (e.g. as cloning host): not about E. coli
+        return {g for g in wanted(r) if gene_forms(genes_by_id[g]) & text}
+
+    # papers still unconfirmed after the abstract: try the PMC full text
+    need = {}
+    for r in rows:
+        k = key(r)
+        if r["pmid"] and r["pmid"] not in about_coli:
+            continue
+        if found(r, texts.get(k, set())) != wanted(r):
+            pmc = r.get("_pmcid") or pmc_of.get(r["pmid"], "") or \
+                (r["paper_id"].split(":", 1)[1] if r["paper_id"].startswith("PMC:") else "")
+            if pmc:
+                need[pmc if pmc.startswith("PMC") else "PMC" + pmc] = k
+    pmcs = sorted(need)
+    for i in range(0, len(pmcs), 10):
+        xml = ncbi_fetch("pmc", pmcs[i:i + 10])
+        for art in re.split(r"<article[ >]", xml)[1:]:
+            m = re.search(r'<article-id pub-id-type="pmc(?:id)?">(?:PMC)?(\d+)<', art)
+            if m and "PMC" + m.group(1) in need:
+                k = need["PMC" + m.group(1)]
+                texts[k] = texts.get(k, set()) | words(art)
+
+    confirmed = []
+    for r in rows:
+        ok = found(r, texts.get(key(r), set()))
+        if ok:
+            r["matched_genes"] = ";".join(sorted(ok))
+            r["matched_symbols"] = ";".join(sorted(genes_by_id[g]["symbol"] for g in ok))
+            confirmed.append(r)
+    return confirmed
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("mode", choices=["abstracts", "fulltext", "backfill"])
+    ap.add_argument("mode", choices=["abstracts", "fulltext"])
     ap.add_argument("--since")
     ap.add_argument("--until")
-    ap.add_argument("--max-minutes", type=float, default=40,
-                    help="backfill only: stop after this long and resume on the next run (default 40)")
     args = ap.parse_args()
 
     genes = C.read_tsv(C.GENES_TSV)
@@ -229,24 +329,12 @@ def main():
     elif args.mode == "fulltext":
         since = args.since or (today - dt.timedelta(days=7)).isoformat()
         span = f"FIRST_PDATE:[{since} TO {until}]"
-        fulltext_hits(unchar, span, 0, float("inf"), rows, failed)
+        fulltext_hits(unchar, span, rows, failed)
+        n_hits = len(rows)
+        rows = verify_rows(rows, genes_by_id)
         state["last_fulltext_scan"] = until
-        print(f"fulltext published {since}..{until}: {len(unchar)} uncharacterized genes, {len(rows)} hits")
-
-    else:  # backfill
-        job = state.get("fulltext_backfill")
-        if not job:
-            print("no full-text backfill pending")
-            return
-        span = f"FIRST_PDATE:[{job['since']} TO {job['until']}]"
-        deadline = time.time() + 60 * args.max_minutes
-        i = fulltext_hits(unchar, span, job["next"], deadline, rows, failed)
-        if i < len(unchar):
-            job["next"] = i
-            print(f"backfill paused at gene {i} of {len(unchar)}; continues next run")
-        else:
-            state.pop("fulltext_backfill")
-            print("backfill finished")
+        print(f"fulltext published {since}..{until}: {len(unchar)} uncharacterized genes, "
+              f"{n_hits} hits, {len(rows)} confirmed case-sensitively")
 
     if failed:
         print(f"  {len(failed)} genes failed: {' '.join(failed)}")

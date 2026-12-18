@@ -11,7 +11,7 @@ program. Scripts in `scripts/` write these files. During reviews, the agent edit
 | `literature.tsv` | paper or preprint | Papers found by the literature scan since the baseline: identifiers, title, journal, date, matched genes, priority (class of the least characterized matched gene), review status, review date and a one-sentence summary. |
 | `history.tsv` | update (date) | Gene counts per class, papers tracked and reviewed, and the review backlog after each run; the y-ome over time. |
 | `ecocyc_references.tsv` | gene–paper pair | Every PubMed id EcoCyc cites for each gene. Used to skip papers EcoCyc has already curated. Rewritten by `import_ecocyc.py`. |
-| `state.json` | — | EcoCyc version in use, the date each literature scan last ran, and how far the full-text backfill has got. |
+| `state.json` | — | EcoCyc version in use and the date each literature scan last ran. |
 
 Review statuses in `literature.tsv`: `new` (not yet reviewed), `mention` (counted, not
 reviewed: only well-characterized genes or typing markers such as *yjaA* matched),

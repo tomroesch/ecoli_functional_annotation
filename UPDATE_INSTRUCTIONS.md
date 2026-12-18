@@ -20,8 +20,7 @@ All scripts use only the Python 3 standard library. Run them from the repository
 | When | Command | What it finds |
 |---|---|---|
 | Daily | `python scripts/scan_literature.py abstracts` | Papers newly indexed by Europe PMC that name a K-12 gene in title or abstract (index date, so late-indexed papers are not missed). |
-| Daily, until finished | `python scripts/scan_literature.py backfill --max-minutes 40` | Full-text search for uncharacterized genes over January 2025 to the start of the project, in chunks. |
-| Weekly | `python scripts/scan_literature.py fulltext` | Full-text search for uncharacterized genes in papers **published in the last 7 days**. |
+| Weekly | `python scripts/scan_literature.py fulltext` | Full-text search for uncharacterized genes in papers **published in the last 7 days** whose title or abstract mentions *coli*. Europe PMC ignores letter case, so each hit is confirmed against the paper's own text with exact case (e.g. *yeaR* but not "year") before it is added. |
 | After each | `python scripts/summarize.py` | Recomputes classes, history and website data. |
 
 Each scan adds papers to `data/literature.tsv` with status `new` when they name a

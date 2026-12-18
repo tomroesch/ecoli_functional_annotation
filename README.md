@@ -19,10 +19,10 @@ up to date.
   partial plus uncharacterized genes ([Ghatak et al. 2019](https://doi.org/10.1093/nar/gkz030)).
 - **New literature: AI-read papers.** Papers published after the EcoCyc release are
   found in [Europe PMC](https://europepmc.org) (PubMed and preprint servers). Gene
-  names are matched in titles and abstracts, and for uncharacterized genes also in
-  Europe PMC's full-text index. The agent then reads each paper's **abstract**, plus
-  the **full text when the paper is open access**, and records what kind of evidence it
-  contains. Most decisions rest on abstracts alone, so evidence that appears only in
+  names are matched with exact letter case in titles and abstracts, and for
+  uncharacterized genes also in the open full text of papers about *E. coli*. The
+  agent then reads each paper's **abstract**, plus the **full text when the paper is
+  open access**, and records what kind of evidence it contains. Most decisions rest on abstracts alone, so evidence that appears only in
   the body of a paywalled paper can be missed.
 
 ## Comparing evidence between genes
@@ -38,8 +38,7 @@ and evidence from preprints is shown but does not change a class.
 ## How it stays up to date (fully automated)
 
 - **Daily scan** (GitHub Actions, `.github/workflows/daily.yml`): finds newly indexed
-  papers, continues the one-off full-text backfill, recomputes the data and rebuilds
-  the website.
+  papers, recomputes the data and rebuilds the website.
 - **Weekly scan** (GitHub Actions, `.github/workflows/weekly.yml`): searches the full
   text of papers published in the last 7 days.
 - **Review and report** (Claude Code on the maintainer's computer,
