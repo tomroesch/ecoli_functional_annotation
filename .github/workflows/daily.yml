@@ -1,5 +1,4 @@
-# Every day: find new papers, continue the full-text backfill if one is pending,
-# recompute the database summary and website data, commit. No API key needed.
+# Every day: find new papers, recompute the database summary and website data, commit. No API key needed.
 # The review of papers by Claude runs on the maintainer's computer
 # (scripts/local_review.sh) and pushes its own commits.
 name: Daily scan
@@ -21,8 +20,6 @@ jobs:
           python-version: "3.12"
       - name: Scan new papers (titles and abstracts)
         run: python scripts/scan_literature.py abstracts
-      - name: Continue full-text backfill (does nothing when finished)
-        run: python scripts/scan_literature.py backfill --max-minutes 40
       - run: python scripts/summarize.py
       - name: Commit changes
         run: |

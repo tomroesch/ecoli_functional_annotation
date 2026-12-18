@@ -6,7 +6,7 @@ Either can also be started by hand from the Actions tab ("Run workflow").
 
 | File | Purpose |
 |---|---|
-| `daily.yml` | Every day at 04:17 UTC: scans titles and abstracts of newly indexed papers, continues the full-text backfill while one is pending, recomputes the data and commits (which also updates the website). |
+| `daily.yml` | Every day at 04:17 UTC: scans titles and abstracts of newly indexed papers, recomputes the data and commits (which also updates the website). |
 | `weekly.yml` | Every Monday at 05:43 UTC: searches the full text of papers published in the last 7 days for uncharacterized genes, and commits. |
 
 The review of papers and the weekly report are done by Claude Code on the maintainer's
