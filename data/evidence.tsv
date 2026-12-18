@@ -58982,3 +58982,15 @@ b0232	literature	IMP	genetic	P	GO:0009617	PMID:39754924	2025	yafNO deletion lowe
 b1191	literature	IPI	interaction_expression	F	GO:0005515	PMID:39742999	2024	Copurification shows unphosphorylated PtsN binds YcgO specifically; phosphorylation of PtsN strongly weakens the interaction
 b1191	literature	IMP	genetic	P	GO:0006813	PMID:39742999	2024	Mutations in the YcgO C-terminal region constitutively activate it, mapping the PtsN inhibition site to the putative CorC domain
 b0958	literature	IEP	interaction_expression	P	GO:0010468	PPR:PPR961695	2024	sulA expression becomes heterogeneous on CdiA DNase delivery and responds to both DNA damage and redox status
+b4542	literature	IDA	direct	C	GO:0005886	PMID:43115717	2026	mNeonGreen fusion localises to the cell periphery in uropathogenic E. coli
+b1067	literature	ISS	computational	P	GO:0045892	PMID:41965370	2026	predicted interactor of transcription repressors in a structure and language-model interactome
+b2357	literature	ISS	computational	P	GO:0045892	PMID:41965370	2026	predicted interactor of transcription repressors in a structure and language-model interactome
+b0558	literature	HEP	high_throughput	P	response to copper ion	PMID:42807946	2026	among the most strongly copper-regulated genes in RNA-seq of copper stress
+b4329	literature	IMP	genetic	P	L-valine production	PMID:42376003	2026	deletion in an evolved producer strain raises L-valine titre without growth defect
+b0377	literature	IMP	genetic	P	peptide import	PMID:42924109	2026	deletion lowers and complementation restores uptake of the lanthipeptide noursin
+b2294	literature	HMP	high_throughput	P	response to 1,6-hexanediol	PMID:42633403	2026	overexpression is among the ten strongest hits for growth under 1,6-hexanediol stress (ASKA screen)
+b3037	literature	IMP	genetic	P	GO:0046677	PMID:42383764	2026	overexpression lowers beta-lactam persister levels about ten-fold
+b3618	literature	IMP	genetic	P	lipopolysaccharide biosynthetic process	PMID:42191973	2026	biocide-selected mutant with an htrL mutation has altered LPS and lower membrane permeability
+b2832	literature	HMP	high_throughput	P	calcium carbonate precipitation	PMID:41401186	2025	deletion mutant grows normally but fails to precipitate CaCO3 in a Keio screen
+b4536	literature	IMP	genetic	P	GO:0046677	PMID:42521667	2026	deletion alters the evolutionary trajectory to resistance and the susceptibility of evolved clones
+b1167	literature	IEP	interaction_expression	P	response to bile acid	PMID:41345396	2025	expression in E. coli Nissle rises with lithocholic acid, confirmed by RT-qPCR
