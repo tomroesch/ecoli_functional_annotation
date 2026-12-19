@@ -1338,7 +1338,7 @@ b3427	yzgL		G7752	ORFs	putative uncharacterized protein YzgL	uncharacterized	unc
 b0925	ldtD	ycbB	EG11253	Genes	L,D-transpeptidase LdtD	well_characterized	well_characterized	direct	8	0	4	0	0	10	20	0	0	
 b0932	pepN		EG10696	Genes	aminopeptidase N	well_characterized	well_characterized	direct	4	1	4	0	0	7	37	0	0	
 b2509	xseA	xse	EG11072	Genes	exodeoxyribonuclease VII subunit XseA	well_characterized	well_characterized	direct	5	0	3	0	0	9	8	0	0	
-b1677	lpp	mlpA	EG10544	Genes	murein lipoprotein	partial	partial	direct	4	3	7	1	3	7	12	3	2	
+b1677	lpp	mlpA	EG10544	Genes	murein lipoprotein	partial	partial	direct	4	3	7	1	3	7	12	4	2	
 b0817	mntR	ybiQ	G6420	Genes	DNA-binding transcriptional dual regulator MntR	well_characterized	well_characterized	direct	2	0	6	0	0	9	6	0	0	
 b2069	yegD		EG12200	Genes	HSP70 family protein YegD	uncharacterized	uncharacterized	computational	0	0	0	0	0	8	1	1	0	
 b3165	rpsO	secC	EG10914	Genes	30S ribosomal subunit protein S15	well_characterized	well_characterized	direct	10	1	1	0	1	8	129	0	0	
