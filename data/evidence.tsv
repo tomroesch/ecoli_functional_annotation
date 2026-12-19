@@ -59056,3 +59056,118 @@ b4769	literature	HEP	high_throughput	P	response to metal ion	PMID:42294716	2026	
 b4685	literature	HEP	high_throughput	P	response to metal ion	PMID:42294716	2026	significantly up-regulated under silver, copper and gold stress in RNA-seq of E. coli K-12
 b4484	literature	HEP	high_throughput	P	response to silver ion	PMID:42294716	2026	transcript rose above the significance threshold under silver stress, with a slight rise under copper
 b0390	literature	IEP	interaction_expression	P	positive regulation by sigma factor RpoS	PMID:42294698	2026	gene-specific qPCR confirmed lower aroM expression in an rpoS deletion strain at pH 7.5 and pH 5.5
+b0279	literature	HMP	high_throughput	P	regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in FRET-based sort for altered c-di-GMP
+b1408	literature	HMP	high_throughput	P	regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in FRET-based sort for altered c-di-GMP
+b2345	literature	HMP	high_throughput	P	regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in FRET-based sort for altered c-di-GMP
+b2475	literature	HMP	high_throughput	P	regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in FRET-based sort for altered c-di-GMP
+b2603	literature	HMP	high_throughput	P	negative regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in sort; authors note YfiR inhibits the cyclase DgcN
+b2940	literature	HMP	high_throughput	P	regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in FRET-based sort for altered c-di-GMP
+b3090	literature	HMP	high_throughput	P	regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in FRET-based sort for altered c-di-GMP
+b4216	literature	HMP	high_throughput	P	regulation of cellular c-di-GMP level	PMID:41888147	2026	insertion mutant enriched in FRET-based sort for altered c-di-GMP
+b4579	literature	IMP	genetic	P	response to antibiotic	PMID:41738302	2026	overexpression raises resistance to several drug classes and silkworm lethality; needs the hexapeptide domain
+b1824	literature	HMP	high_throughput	P	fitness in acidic growth medium	PMID:41628264	2026	insertion mutants enriched in all six TraDIS populations grown at low pH
+b4402	literature	HMP	high_throughput	P	fitness in acidic growth medium	PMID:41628264	2026	insertion mutants enriched in all six TraDIS populations grown at low pH
+b0563	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1196	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1248	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1251	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1295	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1365	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1555	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1567	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1700	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b1810	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b2181	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b2671	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b4107	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b4548	literature	HMP	high_throughput	P	response to antibiotic	PMID:41606461	2026	overexpression raised the MIC of one or more antibiotics in a genome-wide ASKA screen
+b0106	literature	IMP	genetic	P	DNA import into cell involved in transformation	PMID:41597717	2026	CRISPR-made deletion alters membrane permeability and plasmid transformation efficiency
+b0913	literature	IMP	genetic	P	DNA import into cell involved in transformation	PMID:41597717	2026	CRISPR-made deletion alters membrane permeability and plasmid transformation efficiency
+b0468	literature	HMP	high_throughput	P	effect on host lifespan	PMID:41214214	2025	deletion diet significantly changed C. elegans lifespan or fat-7 reporter in a Keio-based screen
+b0702	literature	HMP	high_throughput	P	effect on host lifespan	PMID:41214214	2025	deletion diet significantly changed C. elegans lifespan or fat-7 reporter in a Keio-based screen
+b1874	literature	HMP	high_throughput	P	effect on host lifespan	PMID:41214214	2025	deletion diet significantly changed C. elegans lifespan or fat-7 reporter in a Keio-based screen
+b2181	literature	HMP	high_throughput	P	effect on host lifespan	PMID:41214214	2025	deletion diet significantly changed C. elegans lifespan or fat-7 reporter in a Keio-based screen
+b2229	literature	HMP	high_throughput	P	effect on host lifespan	PMID:41214214	2025	deletion diet significantly changed C. elegans lifespan or fat-7 reporter in a Keio-based screen
+b0658	literature	HMP	high_throughput	P	fitness in gallium nitrate	PMID:40965231	2025	top TnSeq hit: insertions beneficial for growth in gallium
+b0660	literature	HMP	high_throughput	P	fitness in gallium nitrate	PMID:40965231	2025	top TnSeq hit: insertions detrimental for growth in gallium
+b4181	literature	IEP	interaction_expression	P	response to heat	PMID:41041937	2025	operon strongly induced at high temperature through an upstream promoter deletion
+b4182	literature	IEP	interaction_expression	P	response to heat	PMID:41041937	2025	operon strongly induced at high temperature; defines the YjfJ iModulon
+b2642	literature	IEP	interaction_expression	P	negative regulation of transcription	PMID:40804527	2025	horizontally acquired gene colocalising with a chromatin island stays silent in hns mutants
+b1352	literature	IMP	genetic	P	negative regulation of cell division	PMID:40778775	2025	expressing KilR blocks FtsZ-driven division and MreB-driven elongation
+b0772	literature	IMP	genetic	P	response to oxidative stress	PMID:40673006	2025	deletion mutant has a longer lag phase than wild type after H2O2 challenge
+b4408	literature	IEP	interaction_expression	P	positive regulation of transcription	PMID:40671525	2025	ArcA and CytR raise transcription from the csrB promoter in glucose medium
+b4457	literature	IEP	interaction_expression	P	positive regulation of transcription	PMID:40671525	2025	PhoP raises transcription from the csrC promoter in glucose and casamino acid media
+b4178	literature	IPI	interaction_expression	F	protein binding	PMID:40650095	2025	binds the sigma factor RpoE through a non-canonical interface
+b4178	literature	IMP	genetic	P	negative regulation of transcription	PMID:40650095	2025	loss of NsrR derepresses the sigma-E-dependent small RNAs MicA and RybB
+b3802	literature	HMP	high_throughput	P	response to antibiotic	PMID:40521885	2025	knockdown enriched under gentamicin and anaerobic growth in a genome-wide CRISPRi screen
+b3803	literature	HMP	high_throughput	P	response to antibiotic	PMID:40521885	2025	knockdown enriched under gentamicin and anaerobic growth in a genome-wide CRISPRi screen
+b0434	literature	HDA	high_throughput	C	extracellular vesicle	PMID:40488506	2025	protein identified by mass spectrometry in vesicles released from E. coli-infected macrophages
+b0772	literature	HDA	high_throughput	C	extracellular vesicle	PMID:40488506	2025	protein identified by mass spectrometry in vesicles released from E. coli-infected macrophages
+b1641	literature	HDA	high_throughput	C	extracellular vesicle	PMID:40488506	2025	protein identified by mass spectrometry in vesicles released from E. coli-infected macrophages
+b2085	literature	HDA	high_throughput	C	extracellular vesicle	PMID:40488506	2025	protein identified by mass spectrometry in vesicles released from E. coli-infected macrophages
+b2922	literature	HDA	high_throughput	C	extracellular vesicle	PMID:40488506	2025	protein identified by mass spectrometry in vesicles released from E. coli-infected macrophages
+b2144	literature	IMP	genetic	P	regulation of peptidoglycan biosynthetic process	PMID:40402998	2025	absence of SanA changes the rate of peptidoglycan synthesis, independently of ElyC and ECA
+b2144	literature	IGI	genetic	P	cell division	PMID:40402998	2025	deleting sanA suppresses the division defect of an ftsI23 mutant at restrictive temperature
+b4558	literature	IPI	interaction_expression	F	protein binding	PMID:40348743	2025	cryo-EM density assigned to LptM in the LptDE complex, confirmed with LptM-depleted cells
+b0989	literature	IEP	interaction_expression	P	response to heat	PMID:40312551	2025	transcript rises under heat and under cold shock
+b1558	literature	IEP	interaction_expression	P	response to oxidative stress	PMID:40312551	2025	transcript rises after cold shock and 15 min after 10 mM H2O2
+b1552	literature	IEP	interaction_expression	P	response to oxidative stress	PMID:40312551	2025	transcript rises 15 min after exposure to 10 mM H2O2
+b0303	literature	IMP	genetic	P	response to hypothiocyanite stress	PMID:40298396	2025	deletion mutant grows poorly in medium containing HOSCN
+b0301	literature	IMP	genetic	P	response to hypothiocyanite stress	PMID:40298396	2025	deletion mutant grows poorly in medium containing HOSCN
+b0498	literature	HMP	high_throughput	P	response to antibiotic	PMID:40352728	2025	knockdown is deleterious under several antibiotics and DNA-damaging agents
+b1257	literature	HMP	high_throughput	P	response to antibiotic	PMID:40352728	2025	knockdown significantly affects fitness under three DNA-damaging agents
+b1810	literature	HMP	high_throughput	P	response to antibiotic	PMID:40352728	2025	knockdown is beneficial under antibiotic exposure
+b1825	literature	HMP	high_throughput	P	response to antibiotic	PMID:40352728	2025	knockdown is beneficial under antibiotic exposure
+b4329	literature	HMP	high_throughput	P	response to antibiotic	PMID:40352728	2025	knockdown is beneficial under antibiotics; confirmed with a knockout growth curve
+b1060	literature	IEP	interaction_expression	P	biofilm formation	PMID:40087577	2025	transcript strongly reduced in a luxS deletion strain that also forms less biofilm
+b1132	literature	HMP	high_throughput	P	response to antibiotic	PMID:39998293	2025	deletion gives a large competitive advantage and raised MIC under fosfomycin
+b4586	literature	HMP	high_throughput	P	response to antibiotic	PMID:39824824	2025	highest mutation occurrence of any gene across all three antibiotic conditions
+b3896	literature	HMP	high_throughput	P	response to antibiotic	PMID:39824824	2025	resistance mutations recovered in its promoter and start codon
+b3618	literature	HMP	high_throughput	P	response to antibiotic	PMID:39824824	2025	cluster of resistance mutations, including a synonymous one, recovered in the gene
+b1161	literature	HMP	high_throughput	P	response to antibiotic	PMID:39824824	2025	recurrent mutation target under most antibiotic conditions tested
+b3622	literature	IMP	genetic	P	response to bile acid	PPR:PPR1393495	2026	deletion mutant, which accumulates UndPP-linked O-antigen, is growth-inhibited by deoxycholate
+b2777	literature	IEP	interaction_expression	P	response to antimicrobial peptide	PMID:43184306	2026	expression rises when sublethal LL-37 derivatives activate PhoQ
+b2777	literature	IMP	genetic	P	negative regulation of cell division	PMID:43184306	2026	its upregulation is what elongates cells during peptide exposure
+b1826	literature	IMP	genetic	P	response to antimicrobial peptide	PMID:43184306	2026	deletion mutants elongate more, not less, with every peptide tested
+b1926	literature	IGI	genetic	P	swarming motility	PMID:40326769	2025	loss-of-function mutations suppress the swarming defect of a dgcO deletion
+b3251	literature	IDA	direct	F	antibiotic binding	PPR:PPR1204245	2024	binds vancomycin in anisotropy and sedimentation assays; the drug promotes monomer interaction
+b3023	literature	IDA	direct	F	antibiotic binding	PMID:39843645	2024	binds cystobactamids with high affinity, keeping them from topoisomerase IV and gyrase
+b3023	literature	IMP	genetic	P	response to antibiotic	PMID:39843645	2024	promoter mutations that raise YgiV levels give high-level cystobactamid resistance
+b4408	literature	IEP	interaction_expression	P	positive regulation of transcription	AGR:IND608563194	2023	SdiA raises csrB promoter activity in beta-galactosidase assays, enhanced by AHL signals
+b4408	literature	IGI	genetic	P	biofilm formation	AGR:IND608563194	2023	overexpression restores the biofilm defect of an sdiA deletion
+b0546	literature	IMP	genetic	P	regulation of cell division	PMID:43196681	2026	represses zipA, which lowers ZipA, blocks late divisome recruitment and filaments cells
+b0546	literature	IEP	interaction_expression	P	regulation of transcription	PMID:43196681	2026	its own expression depends on the stress sigma factor RpoS
+b0041	literature	HEP	high_throughput	P	response to silver nanoparticle	PMID:40713000	2025	transcript rises with the electron-transport group under biogenic silver nanoparticles
+b0042	literature	HEP	high_throughput	P	response to silver nanoparticle	PMID:40713000	2025	transcript rises with the electron-transport group under biogenic silver nanoparticles
+b1078	literature	HEP	high_throughput	P	response to silver nanoparticle	PMID:40713000	2025	transcript falls with the flagellar group under biogenic silver nanoparticles
+b1041	literature	HEP	high_throughput	P	response to L-arabinose	PMID:40732174	2025	curli gene whose expression L-arabinose modulates in biofilm and planktonic cells
+b1042	literature	HEP	high_throughput	P	response to L-arabinose	PMID:40732174	2025	curli gene whose expression L-arabinose modulates in biofilm and planktonic cells
+b1065	literature	HEP	high_throughput	P	response to L-arabinose	PMID:40732174	2025	efflux gene whose expression L-arabinose modulates alongside reduced levofloxacin efficacy
+b1528	literature	HEP	high_throughput	P	response to L-arabinose	PMID:40732174	2025	efflux gene whose expression L-arabinose modulates alongside reduced levofloxacin efficacy
+b2464	literature	IMP	genetic	P	response to oxidative stress	PMID:40600718	2025	talA talB mutations in a zwf background raise sensitivity to killing without changing MICs
+b0814	literature	IEP	interaction_expression	P	response to antimicrobial peptide	PPR:PPR1037552	2025	expression rises in a tusA deletion through disturbed Fur regulation, with cationic-agent resistance
+b0603	literature	IMP	genetic	P	biofilm formation	PMID:40458866	2025	raises biofilm formation and acid resistance, helping APEC cope with environmental stress
+b3536	literature	IEP	interaction_expression	P	positive regulation of transcription	PMID:40458866	2025	transcript level rises when YbdO is present
+b2939	literature	IEP	interaction_expression	P	response to acidic pH	PMID:40458866	2025	acid-stress gene whose expression YbdO activates
+b1477	literature	HMP	high_throughput	P	response to antibiotic	PMID:40512248	2025	deletion mutant is hypersusceptible to epetraborole in a genome-wide Keio screen, validated by complementation
+b0208	literature	HEP	high_throughput	P	response to xenobiotic stimulus	PMID:40565620	2025	protein level changes significantly after dihydromyricetin and vine tea extract treatment
+b4315	literature	IDA	direct	F	GO:0005198	PMID:40442073	2025	cryo-EM: one FimI subunit terminates the pilus rod, held by interactions with FimC
+b4315	literature	IPI	interaction_expression	F	protein binding	PMID:40442073	2025	makes FimI-specific contacts with the chaperone FimC that stabilise the terminated pilus
+b4318	literature	IDA	direct	C	GO:0009289	PMID:40442073	2025	resolved at the transition between the tip fibrillum and the helical rod
+b3862	literature	IMP	genetic	P	membrane lipid metabolic process	AGR:IND609012057	2025	CRISPR-driven overexpression alters the phospholipid bilayer and membrane integrity
+b4472	literature	IPI	interaction_expression	F	protein binding	PPR:PPR1008488	2025	the cell-wall-binding protein DedD was identified as a new interaction partner
+b4472	literature	IDA	direct	C	cell pole	PPR:PPR1008488	2025	strongly enriched at the cell poles by fluorescence microscopy
+b1381	literature	IDA	direct	C	cell pole	PPR:PPR1008488	2025	strongly enriched at the cell poles by fluorescence microscopy
+b4292	literature	IDA	direct	F	GO:0016540	PMID:40244679	2025	cleaves itself before membrane integration, the first step of its maturation cascade
+b4292	literature	IPI	interaction_expression	F	protein binding	PMID:40244679	2025	its C- and N-terminal fragments interact in the periplasm until TonB motor force releases them
+b1993	literature	HGI	high_throughput	P	symbiotic interaction	PMID:40074247	2025	deletion changes algal chlorophyll-a yield in co-culture; mapped to bacterial cobalamin supply
+b1954	literature	IEP	interaction_expression	P	positive regulation of transcription	PMID:39899725	2025	its promoter is activated by ppGpp together with DksA in the pheS F158C mutant
+b3494	literature	IEP	interaction_expression	P	response to biocide	PMID:39899725	2025	expression rises under RpoS and helps precondition cells against disinfectants
+b4453	literature	IEP	interaction_expression	P	positive regulation of transcription	PMID:39801468	2025	UhpAB binds its promoter in EMSA and raises its transcript level
+b1202	literature	IEP	interaction_expression	P	positive regulation of transcription	PMID:39801468	2025	UhpAB binds its promoter in EMSA and raises its transcript level
+b1536	literature	IEP	interaction_expression	P	positive regulation of transcription	PMID:39801468	2025	UhpAB binds its promoter in EMSA and raises its transcript level
+b3495	literature	IEP	interaction_expression	P	response to stress	PMID:39801468	2025	stress gene whose expression UhpAB activates, raising stress tolerance
+b1112	literature	IEP	interaction_expression	P	response to stress	PMID:39801468	2025	stress gene whose expression UhpAB activates, raising stress tolerance
+b2587	literature	IMP	genetic	P	alpha-ketoglutarate transport	PMID:39772599	2025	CRISPRi knockdown and genetic manipulation reduce alpha-ketoglutarate build-up and raise titre
+b2852	literature	IMP	genetic	P	response to aromatic compound	PMID:39883341	2024	CRISPRa-driven activation raises robustness to phenyllactic acid
+b0139	literature	IMP	genetic	P	response to mutagen	AGR:IND607835560	2022	knockout keeps only about 10% of the abscisic-acid antimutagenicity seen in wild type
