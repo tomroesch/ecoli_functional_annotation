@@ -1,4 +1,5 @@
 paper_id	pmid	doi	title	journal	pub_date	first_seen	matched_genes	matched_symbols	matched_in	priority	status	reviewed	summary
+PPR:PPR1398282		10.64898/2026.12.17.774123	SaltEnPep: Sandwich Strategy-based Expression and Systems Biology-guided Evaluation of Saltiness-Enhancing Peptides	bioRxiv	2026-12-18	2026-12-20	b2231	GyrA	abstract	well_characterized	mention		
 MED:43210096	43210096	10.1107/s2059798326013021	Crystal structure of Clostridioides difficile MetQ in complex with L-methionine.	Acta crystallographica. Section D, Structural biology	2027-01-01	2026-12-19	b0197	MetQ	abstract	well_characterized	mention		
 PPR:PPR1397938		10.64898/2026.12.18.775077	Physiological state-dependent spatial organization of Rho in  Escherichia coli	bioRxiv	2026-12-18	2026-12-19	b3982	NusG	abstract	well_characterized	mention		
 PPR:PPR1398065		10.64898/2026.12.17.774886	DNA Looping Reveals a Sliding Inch-worm Mechanism for Dimeric UvrD-family Helicase Translocation	bioRxiv	2026-12-18	2026-12-19	b3813	UvrD	abstract	well_characterized	mention		
