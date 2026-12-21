@@ -208,7 +208,7 @@ and product. Work through them in the listed order, at most 100 genes per run. E
 own text for a gene is in the local, untracked folder `databases/ecocyc/<version>/data/`
 (`genes.dat`, and `proteins.dat` or `rnas.dat` for the product: its `COMMENT` is the
 curator summary; `|CITS: [12345]|` gives PubMed ids). Fetch abstracts as in part B2
-(NCBI E-utilities is fastest). Every note you write is shown on the gene's web page as
+(NCBI E-utilities is fastest). Every note you write is shown in the gene's panel on the website as
 the AI's reasoning, so make it specific: what was shown, by which method, on which
 gene product.
 
@@ -238,7 +238,7 @@ with `source` = `literature` and a note that **starts with `search:`**:
 
 ### D3. `check`: our class is higher than EcoCyc's, decided by evidence an agent curated
 
-Re-read the paper behind each decisive row (highlighted on the gene page; the rows of
+Re-read the paper behind each decisive row (highlighted in the gene's panel on the website; the rows of
 the gene with `source` `literature` or `ecocyc_typed` that meet the deciding rule). Ask:
 does it really show this, for this gene's product, by this kind of experiment? Is a
 generic term hiding behind a specific-looking note? Is it a metabolic-engineering

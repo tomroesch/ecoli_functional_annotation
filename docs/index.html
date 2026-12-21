@@ -80,6 +80,15 @@ button.b { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid 
 .report { border-top: 1px solid var(--border); padding-top: 8px; }
 .report summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
 .hidden { display: none; }
+tr.g.open td { background: var(--surface-2); border-bottom-color: transparent; }
+tr.gd > td { padding: 0 0 14px; background: var(--surface-2); }
+.gdbox { padding: 4px 16px 10px; border-left: 3px solid var(--c-partial); position: sticky; left: 0; box-sizing: border-box; }
+.gdbox table { display: block; overflow-x: auto; }
+.gdbox h2 { margin-top: 6px; }
+.gdbox .card { background: var(--surface); }
+.gdbox .card.main { background: var(--surface); border-color: var(--border); }
+.gdbox table { background: var(--surface); }
+.gdclose { float: right; }
 .xt td, .xt th { text-align: center; } .xt td:first-child, .xt th:first-child { text-align: left; }
 </style>
 </head>
@@ -98,7 +107,6 @@ button.b { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid 
   <nav id="tabs">
     <button data-t="overview" class="on">Overview</button>
     <button data-t="genes">Genes</button>
-    <button data-t="gene">Gene page</button>
     <button data-t="papers">New papers</button>
     <button data-t="reports">Weekly reports</button>
     <button data-t="about">Method</button>
@@ -134,8 +142,6 @@ button.b { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid 
     <div style="overflow-x:auto"><table id="geneTable"></table></div>
   </section>
 
-  <section id="gene" class="hidden"><div id="geneView"><p class="note">Search for a gene above, or click a gene in the Genes tab.</p></div></section>
-
   <section id="papers" class="hidden">
     <div class="filters">
       <select id="pStatus"><option value="">All statuses</option><option>new</option><option>relevant</option><option>not_relevant</option><option>in_ecocyc</option><option>unclear</option></select>
@@ -150,7 +156,7 @@ button.b { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid 
 
   <section id="about" class="hidden">
     <h2>What this is</h2>
-    <p>A self-updating record of how well each gene of <i>E. coli</i> K-12 MG1655 is functionally characterized and on what evidence. It is generated and maintained entirely by an AI agent (Claude, by Anthropic) without human review. Every classification can be checked on the gene's page: the rule that decided it, the evidence it rests on and the references.</p>
+    <p>A self-updating record of how well each gene of <i>E. coli</i> K-12 MG1655 is functionally characterized and on what evidence. It is generated and maintained entirely by an AI agent (Claude, by Anthropic) without human review. Every classification can be checked: click a gene in the Genes tab (or search for it at the top) to see the rule that decided it, the evidence it rests on, the references and the AI's notes.</p>
     <h2>Evidence categories</h2>
     <p>Every GO and EcoCyc evidence code is mapped to one category:</p>
     <ul>
@@ -171,7 +177,7 @@ button.b { font: inherit; font-size: 13px; padding: 3px 10px; border: 1px solid 
     </ul>
     <p>Partially characterized plus uncharacterized genes form the <b>y-ome</b>. Evidence from preprints is shown but counts only once the peer-reviewed version is curated.</p>
     <h2>Other classifications shown</h2>
-    <p><b>EcoCyc</b> classes genes by its own rules (keywords, evidence codes and GO terms; <a href="https://doi.org/10.1093/nar/gkae857">Moore et al. 2024</a>). <b>Ghatak et al. 2019</b> (<a href="https://doi.org/10.1093/nar/gkz030">NAR</a>; data from their public repository) defined the y-ome as genes lacking experimental evidence of function. They can disagree with this tracker; each gene page shows all three.</p>
+    <p><b>EcoCyc</b> classes genes by its own rules (keywords, evidence codes and GO terms; <a href="https://doi.org/10.1093/nar/gkae857">Moore et al. 2024</a>). <b>Ghatak et al. 2019</b> (<a href="https://doi.org/10.1093/nar/gkz030">NAR</a>; data from their public repository) defined the y-ome as genes lacking experimental evidence of function. They can disagree with this tracker; each gene's panel shows all three.</p>
     <h2>Sources of evidence</h2>
     <ul>
       <li><b>EcoCyc GO annotation</b> and <b>EcoCyc citation</b>: curated by EcoCyc, with evidence codes.</li>
@@ -222,13 +228,28 @@ function show(t) {
   document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== t));
   if (t === "overview") { drawProfile(); drawTrend(); }
 }
-document.getElementById("tabs").onclick = e => { const t = e.target.dataset.t; if (t) { if (t !== "gene") history.replaceState(null, "", "#"); show(t); } };
+document.getElementById("tabs").onclick = e => { const t = e.target.dataset.t; if (t) { history.replaceState(null, "", "#"); show(t); } };
 addEventListener("hashchange", route);
 function route() {
   const m = location.hash.match(/^#gene\/(.+)$/);
-  if (m && BYID[decodeURIComponent(m[1])]) { show("gene"); genePage(decodeURIComponent(m[1])); }
+  if (m && BYID[decodeURIComponent(m[1])] && openId !== decodeURIComponent(m[1])) openGene(decodeURIComponent(m[1]), true);
 }
-const openGene = id => { location.hash = "gene/" + encodeURIComponent(id); };
+// Open a gene's panel in the Genes list. From elsewhere (search, links), the filters
+// are cleared so the gene is in the list; the list jumps to the page that holds it.
+let openId = null;
+function openGene(id, resetFilters = true) {
+  if (resetFilters && !filteredGenes().some(g => g.gene_id === id)) {
+    ["q", "fClass", "fEco", "fGh", "fFlag"].forEach(f => document.getElementById(f).value = "");
+  }
+  const rows = sortedGenes(), i = rows.findIndex(g => g.gene_id === id);
+  page = Math.floor(Math.max(i, 0) / PER);
+  openId = id;
+  history.replaceState(null, "", "#gene/" + encodeURIComponent(id));
+  show("genes"); renderGenes();
+  const tr = document.querySelector(`tr.g[data-id="${CSS.escape(id)}"]`);
+  if (tr) tr.scrollIntoView({behavior: "smooth", block: "start"});
+}
+function closeGene() { openId = null; history.replaceState(null, "", "#"); renderGenes(); }
 addEventListener("resize", () => { if (!document.getElementById("overview").classList.contains("hidden")) { drawProfile(); drawTrend(); } });
 
 // ---------- gene search box ----------
@@ -284,7 +305,7 @@ function overview() {
 function listGenes({cls = "", eco = "", gh = "", flag = ""}) {
   document.getElementById("fClass").value = cls; document.getElementById("fEco").value = eco;
   document.getElementById("fGh").value = gh; document.getElementById("fFlag").value = flag; document.getElementById("q").value = "";
-  page = 0; renderGenes(); history.replaceState(null, "", "#"); show("genes");
+  page = 0; openId = null; renderGenes(); history.replaceState(null, "", "#"); show("genes");
 }
 
 function drawProfile() {
@@ -358,23 +379,30 @@ function renderGenes() {
     ["ecocyc_class", "EcoCyc"], ["ghatak_2019", "Ghatak 2019"], ["best_function_evidence", "Best evidence"],
     ["n_direct", "Direct"], ["n_genetic", "Genetic"], ["n_interaction", "Inter."], ["n_high_throughput", "HTP"],
     ["n_new_papers", "New papers"]];
-  const rows = filteredGenes().sort((a, b) => (a[gSort.k] > b[gSort.k] ? 1 : a[gSort.k] < b[gSort.k] ? -1 : 0) * gSort.dir);
-  const per = 100, pages = Math.max(1, Math.ceil(rows.length / per)); page = Math.min(page, pages - 1);
+  const rows = sortedGenes(), per = PER;
+  const pages = Math.max(1, Math.ceil(rows.length / per)); page = Math.min(page, pages - 1);
   document.getElementById("pager").innerHTML = `${fmt(rows.length)} genes · page ${page + 1} of ${pages}
-    <button class="b" id="prev">‹</button><button class="b" id="next">›</button> <span>Click a column to sort, a gene to open its page.</span>`;
+    <button class="b" id="prev">‹</button><button class="b" id="next">›</button> <span>Click a column to sort, a gene to see its evidence.</span>`;
   document.getElementById("prev").onclick = () => { page = Math.max(0, page - 1); renderGenes(); };
   document.getElementById("next").onclick = () => { page = Math.min(pages - 1, page + 1); renderGenes(); };
   const t = document.getElementById("geneTable");
   t.innerHTML = `<tr>${cols.map(([k, l]) => `<th class="s ${k.startsWith("n_") ? "n" : ""}" data-k="${k}">${l}${gSort.k === k ? (gSort.dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")}</tr>` +
-    rows.slice(page * per, page * per + per).map(g => `<tr class="g" data-id="${esc(g.gene_id)}">
+    rows.slice(page * per, page * per + per).map(g => `<tr class="g${g.gene_id === openId ? " open" : ""}" data-id="${esc(g.gene_id)}">
       <td><i>${esc(g.symbol)}</i></td><td>${esc(g.gene_id)}</td><td>${esc(g.product)}</td>
       <td class="nw">${dot(g.class)}${LABEL[g.class]}${g.todo ? ' <span class="pill" title="awaiting agent review">review</span>' : ""}</td>
       <td class="nw">${dot(g.ecocyc_class)}${LABEL[g.ecocyc_class] || g.ecocyc_class}</td>
       <td class="nw">${esc(g.ghatak_2019)}</td>
       <td class="nw"><span class="dot" style="background:var(--e-${g.best_function_evidence})"></span>${LABEL[g.best_function_evidence]}</td>
-      ${cols.slice(7).map(([k]) => `<td class="n">${g[k] || ""}</td>`).join("")}</tr>`).join("");
+      ${cols.slice(7).map(([k]) => `<td class="n">${g[k] || ""}</td>`).join("")}</tr>` +
+      (g.gene_id === openId ? `<tr class="gd"><td colspan="${cols.length}"><div class="gdbox" id="gdbox"></div></td></tr>` : "")).join("");
   t.querySelectorAll("th").forEach(th => th.onclick = () => { const k = th.dataset.k; gSort = {k, dir: gSort.k === k ? -gSort.dir : (k.startsWith("n_") ? -1 : 1)}; renderGenes(); });
-  t.querySelectorAll("tr.g").forEach(tr => tr.onclick = () => openGene(tr.dataset.id));
+  t.querySelectorAll("tr.g").forEach(tr => tr.onclick = () => tr.dataset.id === openId ? closeGene() : openGene(tr.dataset.id, false));
+  const box = document.getElementById("gdbox");
+  if (box) { box.style.width = t.parentElement.clientWidth + "px"; genePage(openId, box); }
+}
+const PER = 100;
+function sortedGenes() {
+  return filteredGenes().sort((a, b) => (a[gSort.k] > b[gSort.k] ? 1 : a[gSort.k] < b[gSort.k] ? -1 : 0) * gSort.dir);
 }
 
 // ---------- gene page ----------
@@ -400,10 +428,9 @@ function evTable(rows, sources) {
       <td class="nw">${esc(r[1])}</td><td class="nw">${ASPECT[r[2]] || esc(r[2])}</td><td>${termCell(r[3], r[4])}</td>
       <td>${refLinks(r[5])}${r[7] ? ` <span class="note">${esc(r[7])}</span>` : ""}</td><td>${SRC[sources[r[6]]] || ""}</td><td>${esc(r[8])}</td></tr>`).join("") + `</table>`;
 }
-function genePage(id) {
-  const g = BYID[id], view = document.getElementById("geneView");
-  window.scrollTo(0, 0);
-  const head = `<h2 style="margin-top:10px"><i>${esc(g.symbol)}</i> <span class="note" style="font-size:15px">${esc(g.gene_id)}</span></h2>
+function genePage(id, view) {
+  const g = BYID[id];
+  const head = `<button class="b gdclose" onclick="closeGene()">Close ✕</button><h2><i>${esc(g.symbol)}</i> <span class="note" style="font-size:15px">${esc(g.gene_id)}</span></h2>
     <div>${esc(g.product)} <span class="note">· ${esc(g.gene_type)}</span></div>
     <div class="note" style="margin-top:4px"><a href="https://ecocyc.org/gene?orgid=ECOLI&id=${encodeURIComponent(g.ecocyc_id)}" target="_blank">EcoCyc</a> ·
       <a href="https://www.uniprot.org/uniprotkb?query=gene:${encodeURIComponent(g.symbol)}+AND+organism_id:83333" target="_blank">UniProt</a> ·
@@ -442,7 +469,7 @@ function genePage(id) {
       `<h3>All evidence (${fmt(rows.length)} records)</h3><div class="legend">${groups.map(([c, rs]) => `<span><i style="background:var(--e-${c || "none"})"></i>${LABEL[c] || "no category"}: ${rs.length}</span>`).join("")}</div>` +
       groups.map(([c, rs]) => `<details ${["direct", "genetic", "interaction"].includes(c) ? "open" : ""}><summary><b>${LABEL[c] || "No category"}</b> (${rs.length})</summary>${evTable(rs, S)}</details>`).join("");
   };
-  if (EV) done(); else fetch("evidence.json").then(r => r.json()).then(e => { EV = e; if (location.hash === "#gene/" + encodeURIComponent(id)) done(); });
+  if (EV) done(); else fetch("evidence.json").then(r => r.json()).then(e => { EV = e; if (openId === id && document.body.contains(view)) done(); });
 }
 const GENERIC = new Set(["GO:0005515", "GO:0005488", "GO:0042802", "GO:0042803", "GO:0046983", "GO:0003674"]);
 const GENERIC_W = new Set(["protein binding", "binding", "identical protein binding", "protein homodimerization activity", "protein dimerization activity"]);

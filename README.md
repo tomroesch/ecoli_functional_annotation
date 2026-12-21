@@ -45,7 +45,8 @@ This project derives each gene's class from **all** its evidence with one set of
 The *y-ome* is the partial plus uncharacterized genes. These classes can differ from
 **EcoCyc's** own classes ([Moore et al. 2024](https://doi.org/10.1093/nar/gkae857)) and
 from the y-ome of **[Ghatak et al. 2019](https://doi.org/10.1093/nar/gkz030)**; both are
-kept next to ours for every gene, and every gene has a page on the website that shows
+kept next to ours for every gene. On the website, clicking a gene in the gene list (or
+searching for it) opens a panel that shows
 the three classifications, the rule that decided ours, all evidence records with
 references, and the AI's notes, so anyone can check whether the evidence is sufficient.
 Where our class differs from EcoCyc's, the agent rechecks the gene once (part D of
