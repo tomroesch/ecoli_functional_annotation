@@ -149,6 +149,8 @@ exists, add this week's report as a new section at its end instead of creating a
 last 7 days, including the daily backlog reviews: use the rows of `data/history.tsv`
 from today and from 7 days ago, the rows of `data/literature.tsv` whose `reviewed`
 date falls in the last 7 days, and the `data/evidence.tsv` rows that cite those papers.
+`python scripts/summarize.py --week` prints the week's totals (papers reviewed, genes
+that changed class) over all runs; the summary must use these, not only today's run.
 
 ```
 # Weekly update <date>

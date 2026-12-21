@@ -2,6 +2,7 @@
 
 Usage:  python scripts/summarize.py             (recompute everything)
         python scripts/summarize.py --backlog   (only print how many papers wait for review)
+        python scripts/summarize.py --week      (only print what the last 7 days changed)
         python scripts/summarize.py --todo      (only list genes whose evidence needs work;
                                                  --todo-count prints just the number)
 
@@ -13,6 +14,7 @@ by hand). It
   3. writes docs/data.json, which the website (docs/index.html) displays.
 """
 import collections
+import datetime as dt
 import glob
 import json
 import os
@@ -26,9 +28,21 @@ def backlog():
     return sum(p["status"] == "new" for p in C.read_tsv(C.LITERATURE_TSV))
 
 
+def week():
+    """One line on the last 7 days, all runs included (used for the weekly commit)."""
+    start = (dt.date.today() - dt.timedelta(days=7)).isoformat()
+    reviewed = sum(p["reviewed"] > start for p in C.read_tsv(C.LITERATURE_TSV)
+                   if p["status"] in ("relevant", "not_relevant", "unclear"))
+    changed = sum(g["class_changed"] > start for g in C.read_tsv(C.GENES_TSV))
+    return f"{reviewed} papers reviewed, {changed} genes changed class in the last 7 days"
+
+
 def main():
     if "--backlog" in sys.argv:
         print(backlog())
+        return
+    if "--week" in sys.argv:
+        print(week())
         return
     if "--todo" in sys.argv or "--todo-count" in sys.argv:
         todo = C.evidence_todo(C.read_tsv(C.GENES_TSV), C.read_tsv(C.EVIDENCE_TSV))

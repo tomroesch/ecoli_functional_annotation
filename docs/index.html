@@ -83,7 +83,7 @@ tr.g:hover { background: var(--surface-2); cursor: pointer; }
     <div class="legend" id="evLegend"></div>
     <svg id="profile" width="100%" height="190" role="img" aria-label="Evidence profile per gene class"></svg>
     <h2>Over time</h2>
-    <div class="note">Uncharacterized and partially characterized genes after each update.</div>
+    <div class="note">The y-ome (dashed: partially characterized plus uncharacterized genes) and its two parts after each update.</div>
     <svg id="trend" width="100%" height="220" role="img" aria-label="Y-ome size over time"></svg>
     <h2>Published counts</h2>
     <table id="published"></table>
@@ -128,7 +128,7 @@ tr.g:hover { background: var(--surface-2); cursor: pointer; }
 <div class="tip" id="tip"></div>
 
 <script>
-const LABEL = {well_characterized: "Well characterized", partial: "Partially characterized", uncharacterized: "Uncharacterized",
+const LABEL = {yome: "y-ome", well_characterized: "Well characterized", partial: "Partially characterized", uncharacterized: "Uncharacterized",
   not_classified: "Not classified", direct: "Direct", genetic: "Genetic", interaction_expression: "Interaction / expression",
   high_throughput: "High-throughput", author_statement: "Author statement", computational: "Computational", none: "No evidence"};
 const CLS_VAR = {well_characterized: "--c-well", partial: "--c-partial", uncharacterized: "--c-unc"};
@@ -199,17 +199,18 @@ function drawProfile() {
 }
 
 function drawTrend() {
-  const svg = document.getElementById("trend"), W = svg.clientWidth || 900, H = 220, L = 50, R = 140, T = 14, B = 28;
-  const hs = D.history, keys = [["uncharacterized", "--c-unc"], ["partial", "--c-partial"]];
-  const max = Math.max(...hs.flatMap(h => keys.map(([k]) => +h[k]))) * 1.1;
+  const svg = document.getElementById("trend"), W = svg.clientWidth || 900, H = 220, L = 50, R = 220, T = 14, B = 28;
+  const hs = D.history.map(h => ({...h, yome: +h.partial + +h.uncharacterized}));
+  const keys = [["yome", "--text", "5 4"], ["partial", "--c-partial", ""], ["uncharacterized", "--c-unc", ""]];
+  const max = Math.ceil(Math.max(...hs.flatMap(h => keys.map(([k]) => +h[k]))) * 1.1 / 500) * 500;
   const X = i => hs.length === 1 ? L + (W - L - R) / 2 : L + i * (W - L - R) / (hs.length - 1);
   const Y = v => T + (H - T - B) * (1 - v / max);
   let s = "";
   for (let t = 0; t <= 4; t++) { const v = Math.round(max * t / 4);
     s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--border)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
   [0, hs.length - 1].filter((v, i, a) => a.indexOf(v) === i).forEach(i => s += `<text x="${X(i)}" y="${H - 8}" text-anchor="middle">${hs[i].date}</text>`);
-  keys.forEach(([k, col]) => {
-    s += `<polyline fill="none" stroke="var(${col})" stroke-width="2" points="${hs.map((h, i) => X(i) + "," + Y(+h[k])).join(" ")}"/>`;
+  keys.forEach(([k, col, dash]) => {
+    s += `<polyline fill="none" stroke="var(${col})" stroke-width="2" stroke-dasharray="${dash}" points="${hs.map((h, i) => X(i) + "," + Y(+h[k])).join(" ")}"/>`;
     hs.forEach((h, i) => s += `<circle cx="${X(i)}" cy="${Y(+h[k])}" r="4" fill="var(${col})" stroke="var(--surface)" stroke-width="2"/>`);
     const last = hs[hs.length - 1];
     s += `<text x="${X(hs.length - 1) + 10}" y="${Y(+last[k]) + 4}" style="fill:var(--text)">${LABEL[k]} ${fmt(last[k])}</text>`;
@@ -219,7 +220,7 @@ function drawTrend() {
   svg.querySelector("#hit").onmousemove = e => {
     const bx = svg.getBoundingClientRect(), x = e.clientX - bx.left;
     let i = 0, best = 1e9; hs.forEach((h, j) => { const dd = Math.abs(X(j) - x); if (dd < best) { best = dd; i = j; } });
-    showTip(e, `<b>${hs[i].date}</b> (EcoCyc ${hs[i].ecocyc_version})<br>Uncharacterized ${fmt(hs[i].uncharacterized)}<br>Partial ${fmt(hs[i].partial)}`);
+    showTip(e, `<b>${hs[i].date}</b> (EcoCyc ${hs[i].ecocyc_version})<br>y-ome ${fmt(hs[i].yome)} (${hs[i].yome_pct}%)<br>Partial ${fmt(hs[i].partial)}<br>Uncharacterized ${fmt(hs[i].uncharacterized)}`);
   };
   svg.querySelector("#hit").onmouseleave = hideTip;
 }

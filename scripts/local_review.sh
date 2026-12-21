@@ -72,7 +72,11 @@ claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part
 python3 scripts/summarize.py
 git add data docs reports
 if git diff --cached --quiet; then echo "No changes."; exit 0; fi
-git commit --quiet -m "$msg: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes' evidence completed"
+if [ "$(date +%u)" = 1 ]; then
+  git commit --quiet -m "$msg: $(python3 scripts/summarize.py --week)"
+else
+  git commit --quiet -m "$msg: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes' evidence completed"
+fi
 git pull --rebase --quiet
 git push --quiet
 echo "Pushed."
