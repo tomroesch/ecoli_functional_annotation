@@ -2,8 +2,9 @@
 
 Usage:  python scripts/import_ecocyc.py databases/ecocyc/30.0/data
 
-Reads genes.dat, proteins.dat, rnas.dat, pubs.dat, ecocyc.gaf and version.dat and
-writes data/genes.tsv, data/evidence.tsv and data/ecocyc_references.tsv. Evidence rows that were curated from
+Reads genes.dat, proteins.dat, rnas.dat, enzrxns.dat, regulation.dat, classes.dat,
+pubs.dat, ecocyc.gaf and version.dat and writes data/genes.tsv, data/evidence.tsv,
+data/ecocyc_references.tsv and data/go_terms.tsv (names of the GO terms used). Evidence rows that were curated from
 new literature or typed by this project (sources 'literature', 'ecocyc_typed') are kept, so importing a newer EcoCyc
 release never loses our own work. Run scripts/summarize.py afterwards.
 """
@@ -185,6 +186,13 @@ def main(datadir):
             for p in sorted(pmids_per_gene[g["gene_id"]], key=int)]
     C.write_tsv(C.ECOCYC_REFS_TSV, refs, ["gene_id", "pmid"])
     C.write_tsv(C.EVIDENCE_TSV, unique, C.EVIDENCE_COLS)
+    used = {e["term"] for e in unique if e["term"].startswith("GO:")}
+    names = []
+    for f in frames(os.path.join(datadir, "classes.dat")):
+        gid = f["UNIQUE-ID"][0]
+        if gid in used:
+            names.append({"term": gid, "name": strip_html(f.get("COMMON-NAME", [""])[0])})
+    C.write_tsv(C.GO_TERMS_TSV, sorted(names, key=lambda r: r["term"]), ["term", "name"])
     state = C.read_state()
     state["ecocyc_version"] = ver
     C.write_state(state)

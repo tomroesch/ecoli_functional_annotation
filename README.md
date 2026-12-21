@@ -11,32 +11,45 @@ up to date.
 
 ## Where the information comes from
 
-- **Baseline: EcoCyc (expert curated).** Gene classes and about 58,000 evidence
-  records come from EcoCyc release 30.0 (June 2026), which is curated by people.
-  EcoCyc puts every gene into one of three classes: *well characterized*,
-  *partially characterized* or *uncharacterized*
-  ([Moore et al. 2024](https://doi.org/10.1093/nar/gkae857)). The *y-ome* is the
-  partial plus uncharacterized genes ([Ghatak et al. 2019](https://doi.org/10.1093/nar/gkz030)).
+- **Baseline: EcoCyc (expert curated).** About 130,000 evidence records come from
+  EcoCyc release 30.0 (June 2026), which is curated by people: GO annotations,
+  citations with evidence codes (on genes, products, complexes, enzymatic reactions and
+  regulation) and the papers cited in EcoCyc's curator summaries.
 - **New literature: AI-read papers.** Papers published after the EcoCyc release are
   found in [Europe PMC](https://europepmc.org) (PubMed and preprint servers). Gene
   names are matched with exact letter case in titles and abstracts, and for
   uncharacterized genes also in the open full text of papers about *E. coli*. The
-  agent then reads each paper's **abstract**, plus the **full text when the paper is
-  open access**, and records what kind of evidence it contains. Most decisions rest on abstracts alone, so evidence that appears only in
-  the body of a paywalled paper can be missed.
+  agent reads each paper's **abstract**, plus the **full text when the paper is open
+  access**, and records what kind of evidence it contains. Most decisions rest on
+  abstracts alone, so evidence that appears only in the body of a paywalled paper can
+  be missed. The agent also gives evidence codes to the papers EcoCyc cites only in
+  its curator summaries.
 
-## Comparing evidence between genes
+## Evidence categories and classes
 
-Every evidence record, from EcoCyc or from new papers, is mapped to one of six
-categories: *direct* (assay of the gene product), *genetic* (mutant phenotype),
-*interaction/expression*, *high-throughput*, *author statement* and *computational*.
-For each gene the database counts records per category and keeps the strongest
-category that supports a function or process. New evidence can upgrade a gene's class
-by fixed rules (in `scripts/common.py`), and evidence from preprints is shown but does
-not change a class. Every gene above *uncharacterized* must have evidence on record:
-papers that EcoCyc cites only in its curator summaries are read by the agent and given
-an evidence code, and a gene for which no evidence can be found anywhere (GO code ND)
-counts as uncharacterized, with EcoCyc's class shown next to it.
+Every evidence record is mapped to one category: *direct* (assay of the gene
+product), *genetic* (mutant phenotype), *interaction* (specific physical partner),
+*high-throughput* (screens, proteomics), *author statement*, *computational*, or
+*expression*. Expression patterns, cellular location and preprints are recorded but
+**never count as evidence of function**.
+
+This project derives each gene's class from **all** its evidence with one set of rules
+(`classify` in `scripts/common.py`):
+
+| Class | Rule |
+|---|---|
+| Well characterized | direct evidence for a specific molecular function (generic terms such as "protein binding" do not count) |
+| Partially characterized | any low-throughput experimental evidence for function or process (direct, genetic or interaction), or high-throughput evidence from at least 2 independent studies |
+| Uncharacterized | everything else: a single screen, expression patterns, predictions, statements without data, or nothing |
+
+The *y-ome* is the partial plus uncharacterized genes. These classes can differ from
+**EcoCyc's** own classes ([Moore et al. 2024](https://doi.org/10.1093/nar/gkae857)) and
+from the y-ome of **[Ghatak et al. 2019](https://doi.org/10.1093/nar/gkz030)**; both are
+kept next to ours for every gene, and every gene has a page on the website that shows
+the three classifications, the rule that decided ours, all evidence records with
+references, and the AI's notes, so anyone can check whether the evidence is sufficient.
+Where our class differs from EcoCyc's, the agent rechecks the gene once (part D of
+`UPDATE_INSTRUCTIONS.md`).
 
 ## How it stays up to date (fully automated)
 
@@ -54,8 +67,9 @@ counts as uncharacterized, with EcoCyc's class shown next to it.
 ## Current numbers
 
 See the website (`docs/`, served by GitHub Pages), the latest report, or
-`data/history.tsv`. At the EcoCyc 30.0 baseline, 4,542 genes are classified:
-2,568 well characterized, 1,258 partially characterized and 716 uncharacterized (15.8%).
+`data/history.tsv`. For comparison: EcoCyc 30.0 classes 4,542 genes as 2,568 well
+characterized, 1,258 partially characterized and 716 uncharacterized (15.8%), and
+Ghatak et al. 2019 counted 1,600 of 4,623 genes (34.6%) in the y-ome.
 
 ## Repository layout
 
@@ -96,5 +110,6 @@ No secrets or API keys are needed.
 
 The baseline classes and evidence come from EcoCyc (SRI International); check the
 BioCyc licence terms before publishing EcoCyc-derived tables. Literature metadata comes
-from Europe PMC. Review summaries are written by the agent in its own words; no
-abstracts are stored.
+from Europe PMC. The Ghatak et al. 2019 y-ome list (`data/ghatak2019_yome.tsv`) is
+from github.com/zakandrewking/y-ome (MIT licence). Review summaries are written by the
+agent in its own words; no abstracts are stored.

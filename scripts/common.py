@@ -20,6 +20,8 @@ LITERATURE_TSV = os.path.join(DATA, "literature.tsv")
 HISTORY_TSV = os.path.join(DATA, "history.tsv")
 STATE_JSON = os.path.join(DATA, "state.json")
 ECOCYC_REFS_TSV = os.path.join(DATA, "ecocyc_references.tsv")
+GO_TERMS_TSV = os.path.join(DATA, "go_terms.tsv")
+GHATAK_TSV = os.path.join(DATA, "ghatak2019_yome.tsv")
 
 TODAY = dt.date.today().isoformat()
 
@@ -28,9 +30,9 @@ TODAY = dt.date.today().isoformat()
 # ---------------------------------------------------------------------------
 GENE_COLS = [
     "gene_id", "symbol", "synonyms", "ecocyc_id", "gene_type", "product",
-    "ecocyc_class", "class", "best_function_evidence",
-    "n_direct", "n_genetic", "n_interaction_expression", "n_high_throughput",
-    "n_author_statement", "n_computational", "n_ecocyc_pubs",
+    "class", "ecocyc_class", "ghatak_2019", "class_reason", "best_function_evidence",
+    "n_direct", "n_genetic", "n_interaction", "n_high_throughput",
+    "n_author_statement", "n_computational", "n_expression", "n_ecocyc_pubs",
     "n_new_papers", "n_new_evidence", "class_changed",
 ]
 EVIDENCE_COLS = [
@@ -45,7 +47,7 @@ LITERATURE_COLS = [
 HISTORY_COLS = [
     "date", "ecocyc_version", "classified_genes", "well_characterized",
     "partial", "uncharacterized", "yome_pct", "uncharacterized_pct",
-    "papers_tracked", "papers_reviewed", "genes_upgraded", "backlog",
+    "papers_tracked", "papers_reviewed", "differs_from_ecocyc", "backlog",
 ]
 
 # ---------------------------------------------------------------------------
@@ -54,21 +56,25 @@ HISTORY_COLS = [
 # makes evidence comparable between genes.
 # ---------------------------------------------------------------------------
 CATEGORIES = [
-    "direct",                  # biochemical/biophysical assay of the product
-    "genetic",                 # mutant phenotype, genetic interaction, complementation
-    "interaction_expression",  # physical interaction or expression pattern
-    "high_throughput",         # genome-scale screens (HTP, HDA, HMP, HGI, HEP)
-    "author_statement",        # traceable/non-traceable author or curator statement
-    "computational",           # sequence similarity, phylogeny, automated (IEA)
+    "direct",            # biochemical/biophysical assay of the product (IDA, EXP)
+    "genetic",           # mutant/overexpression phenotype, complementation (IMP, IGI)
+    "interaction",       # physical interaction with a specific partner (IPI)
+    "high_throughput",   # genome-scale screens and proteomics (HTP, HDA, HMP, HGI)
+    "author_statement",  # author or curator statement without data (TAS, NAS, IC)
+    "computational",     # sequence similarity, phylogeny, automated (ISS, IBA, IEA ...)
+    "expression",        # expression pattern (IEP, HEP): recorded, but NOT evidence of function
 ]
-EXPERIMENTAL = {"direct", "genetic", "interaction_expression", "high_throughput"}
+FUNCTION_CATEGORIES = CATEGORIES[:-1]        # everything except expression
+LOW_THROUGHPUT = {"direct", "genetic", "interaction"}
+EXPERIMENTAL = LOW_THROUGHPUT | {"high_throughput"}
 
 GO_CODE_CATEGORY = {
     "EXP": "direct", "IDA": "direct",
     "IMP": "genetic", "IGI": "genetic",
-    "IPI": "interaction_expression", "IEP": "interaction_expression",
+    "IPI": "interaction",
+    "IEP": "expression", "HEP": "expression",
     "HTP": "high_throughput", "HDA": "high_throughput", "HMP": "high_throughput",
-    "HGI": "high_throughput", "HEP": "high_throughput",
+    "HGI": "high_throughput",
     "TAS": "author_statement", "NAS": "author_statement", "IC": "author_statement",
     "ISS": "computational", "ISO": "computational", "ISA": "computational",
     "ISM": "computational", "IGC": "computational", "IBA": "computational",
@@ -88,8 +94,10 @@ def category_for(code):
             return "direct"
         if code.startswith("EV-EXP-IMP") or code.startswith("EV-EXP-IGI"):
             return "genetic"
-        if code.startswith("EV-EXP-IPI") or code.startswith("EV-EXP-IEP"):
-            return "interaction_expression"
+        if code.startswith("EV-EXP-IPI"):
+            return "interaction"
+        if code.startswith("EV-EXP-IEP") or code.startswith("EV-HTP-HEP"):
+            return "expression"
         if code.startswith("EV-HTP"):
             return "high_throughput"
         if code.startswith("EV-COMP"):
@@ -100,58 +108,90 @@ def category_for(code):
 
 
 # ---------------------------------------------------------------------------
-# Gene classes. 'ecocyc_class' is EcoCyc's curated CHARACTERIZATION value at
-# the imported release. 'class' is our current call: EcoCyc's class, upgraded
-# by evidence curated from newer literature (source == 'literature').
+# Gene classes. 'class' is this project's call, derived from ALL evidence rows of a
+# gene (EcoCyc's and ours) by the rules in classify(). 'ecocyc_class' (EcoCyc's
+# CHARACTERIZATION, scheme of Moore et al. 2024) and 'ghatak_2019' (y-ome list of
+# Ghatak et al. 2019) are kept next to it for comparison, never overwritten.
 # ---------------------------------------------------------------------------
 CLASSES = ["well_characterized", "partial", "uncharacterized"]
 YOME = {"partial", "uncharacterized"}
-
-
 CURATED = ("literature", "ecocyc_typed")  # sources written by this project's reviews
 
+# GO terms too unspecific to say what a gene product does.
+GENERIC_TERMS = {
+    "GO:0005515",  # protein binding
+    "GO:0005488",  # binding
+    "GO:0042802",  # identical protein binding
+    "GO:0042803",  # protein homodimerization activity
+    "GO:0046983",  # protein dimerization activity
+    "GO:0003674",  # molecular_function (root)
+}
+GENERIC_WORDS = {"protein binding", "binding", "identical protein binding",
+                 "protein homodimerization activity", "protein dimerization activity"}
 
-def current_class(ecocyc_class, rows):
-    """Class of a gene from EcoCyc's class and all its evidence rows.
 
-    Upgrade rules applied to evidence rows curated from new literature
-    (source 'literature'):
-      * uncharacterized -> partial   if any new experimental evidence
-                                      (direct/genetic/interaction_expression/
-                                      high_throughput) for function (F), process (P)
-                                      or unspecified aspect (-).
-      * any y-ome class -> well_characterized
-                                      if new 'direct' evidence for a molecular
-                                      function (aspect F).
-    Evidence from preprints (reference starting with 'PPR:') is recorded and shown
-    but does not change a class until the peer-reviewed version is curated.
-    Evidence typed from papers EcoCyc already cites (source 'ecocyc_typed') is used
-    to compare genes but never changes a class.
+def is_generic(term):
+    t = term.strip()
+    return t in GENERIC_TERMS or t.lower() in GENERIC_WORDS
 
-    Downgrade rule: a gene EcoCyc classes above uncharacterized for which a review
-    found no evidence anywhere (a 'literature' row with GO code ND) and which has no
-    evidence for function or process becomes uncharacterized."""
-    cls = ecocyc_class
-    if cls in ("partial", "well_characterized") and best_category(rows) == "none" and \
-            any(r["source"] == "literature" and r["evidence_code"] == "ND" for r in rows):
-        return "uncharacterized"
-    if cls not in YOME:
-        return cls
-    new_evidence = [e for e in rows if e["source"] == "literature" and not e["reference"].startswith("PPR:")]
-    for ev in new_evidence:
-        if ev["category"] == "direct" and ev["aspect"] == "F":
-            return "well_characterized"
-    for ev in new_evidence:
-        if ev["category"] in EXPERIMENTAL and ev["aspect"] in ("F", "P", "-"):
-            cls = "partial"
-    return cls
+
+def counts_for_function(r):
+    """Rows that can support a class: a function category, aspect F (function),
+    P (process) or - (unspecified), and not from a preprint."""
+    return r["category"] in FUNCTION_CATEGORIES and r["aspect"] in ("F", "P", "-") \
+        and not r["reference"].startswith("PPR:")
+
+
+def classify(rows):
+    """Return (class, reason, decisive rows) for one gene's evidence rows.
+
+      well_characterized  direct evidence for a specific molecular function:
+                          category 'direct', aspect F, and not a generic term
+                          such as 'protein binding'.
+      partial             any low-throughput experimental evidence for function or
+                          process (direct, genetic or physical interaction), or
+                          high-throughput evidence from at least 2 independent studies.
+      uncharacterized     everything else: a single screen, expression patterns,
+                          predictions, statements without data, or nothing.
+
+    Cellular location (aspect C), expression patterns and preprints never count.
+    """
+    use = [r for r in rows if counts_for_function(r)]
+    well = [r for r in use if r["category"] == "direct" and r["aspect"] == "F" and not is_generic(r["term"])]
+    if well:
+        return ("well_characterized",
+                "direct evidence for a specific molecular function", well)
+    low = [r for r in use if r["category"] in LOW_THROUGHPUT]
+    htp = [r for r in use if r["category"] == "high_throughput"]
+    htp_refs = {r["reference"] for r in htp}
+    if low:
+        cats = sorted({r["category"] for r in low}, key=CATEGORIES.index)
+        return ("partial", "experimental evidence for function or process (" + ", ".join(cats) +
+                "), but no direct evidence for a specific molecular function", low)
+    if len(htp_refs) >= 2:
+        return ("partial", f"high-throughput evidence from {len(htp_refs)} independent studies, "
+                "but no low-throughput experiment", htp)
+    present = []
+    if htp:
+        present.append("high-throughput evidence from only 1 study (2 needed)")
+    others = sorted({r["category"] for r in use} - EXPERIMENTAL, key=CATEGORIES.index)
+    present += [c.replace("_", " ") for c in others]
+    if any(r["category"] == "expression" for r in rows):
+        present.append("expression patterns (not evidence of function)")
+    if any(r["category"] in EXPERIMENTAL and r["aspect"] == "C" for r in rows):
+        present.append("experimental cellular location (not evidence of function)")
+    if any(r["reference"].startswith("PPR:") and r["category"] in EXPERIMENTAL for r in rows):
+        present.append("preprint evidence (counts once peer reviewed)")
+    reason = "no experimental evidence for function"
+    if present:
+        reason += "; on record: " + "; ".join(present)
+    return ("uncharacterized", reason, htp)
 
 
 def best_category(rows):
-    """Strongest category among rows that speak to function or process
-    (cellular-component-only evidence does not tell us what a gene does)."""
-    present = {r["category"] for r in rows if r["aspect"] in ("F", "P", "-") and r["category"]}
-    for c in CATEGORIES:
+    """Strongest function category among rows that can support a class."""
+    present = {r["category"] for r in rows if counts_for_function(r)}
+    for c in FUNCTION_CATEGORIES:
         if c in present:
             return c
     return "none"
@@ -177,9 +217,8 @@ def validate(genes, evidence, literature):
         where = f"evidence.tsv line {i}"
         if e["gene_id"] not in ids:
             problems.append(f"{where}: unknown gene_id {e['gene_id']}")
-        if category_for(e["evidence_code"]) != e["category"]:
-            problems.append(f"{where}: category '{e['category']}' does not match code '{e['evidence_code']}'"
-                            f" (expected '{category_for(e['evidence_code'])}')")
+        if not category_for(e["evidence_code"]) and e["evidence_code"] != "ND":
+            problems.append(f"{where}: unknown evidence code '{e['evidence_code']}'")
         if e["aspect"] not in ("F", "P", "C", "-"):
             problems.append(f"{where}: aspect must be F, P, C or -")
         if e["source"] == "ecocyc_typed" and e["evidence_code"] == "ND":
@@ -232,27 +271,40 @@ def write_state(state):
         fh.write("\n")
 
 
+RANK = {"uncharacterized": 0, "partial": 1, "well_characterized": 2}
+
+
+def is_search_record(r):
+    return r["source"] == "literature" and r["note"].lower().startswith("search:")
+
+
 def evidence_todo(genes, evidence):
-    """Genes whose evidence still needs work (UPDATE_INSTRUCTIONS.md part D):
-      'find'  EcoCyc classes the gene above uncharacterized but no evidence for
-              function or process is on record, and no search has been recorded (ND).
-      'type'  the only support above computational is papers cited in EcoCyc's
-              curator summary (source 'ecocyc_summary', no evidence code), and they
-              have not been typed yet (no 'ecocyc_typed' row)."""
+    """Genes whose classification still needs an agent's attention
+    (UPDATE_INSTRUCTIONS.md part D). Compares our class with EcoCyc's:
+      'type'   ours is lower and EcoCyc's curator summary cites papers that nobody
+               has typed yet (rows with source 'ecocyc_summary', no 'ecocyc_typed').
+      'find'   ours is still lower and no search has been recorded yet
+               (a 'literature' row whose note starts with 'search:').
+      'check'  ours is higher, decided by evidence an agent curated: those rows are
+               re-checked once (their note gets '[checked <date>]').
+    Returned in that order."""
     rows = {}
     for e in evidence:
         rows.setdefault(e["gene_id"], []).append(e)
     todo = []
     for g in genes:
-        if g["ecocyc_class"] not in ("partial", "well_characterized"):
+        if g["ecocyc_class"] not in RANK:
             continue
         r = rows.get(g["gene_id"], [])
-        coded = [x for x in r if x["source"] != "ecocyc_summary"]
-        if best_category(r) == "none":
-            if not any(x["source"] == "literature" and x["evidence_code"] == "ND" for x in r):
+        cls, _, decisive = classify(r)
+        if RANK[cls] < RANK[g["ecocyc_class"]]:
+            if any(x["source"] == "ecocyc_summary" for x in r) and \
+                    not any(x["source"] == "ecocyc_typed" for x in r):
+                todo.append((g, "type"))
+            elif not any(is_search_record(x) for x in r):
                 todo.append((g, "find"))
-        elif best_category(coded) in ("none", "computational", "author_statement") and \
-                any(x["source"] == "ecocyc_summary" for x in r) and \
-                not any(x["source"] == "ecocyc_typed" for x in r):
-            todo.append((g, "type"))
-    return sorted(todo, key=lambda t: t[1] != "find")  # "find" genes first
+        elif RANK[cls] > RANK[g["ecocyc_class"]]:
+            if any(x["source"] in CURATED and "[checked" not in x["note"] for x in decisive):
+                todo.append((g, "check"))
+    order = {"type": 0, "find": 1, "check": 2}
+    return sorted(todo, key=lambda t: order[t[1]])

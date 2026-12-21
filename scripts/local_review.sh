@@ -53,7 +53,7 @@ todo=$(python3 scripts/summarize.py --todo-count)
 today=$(date +%F)
 parts=()
 if [ "$(date +%u)" = 1 ] || [ "$backlog" -gt 20 ]; then parts+=("part B (review procedure, up to 150 papers)"); fi
-if [ "$todo" -gt 0 ]; then parts+=("part D (evidence completion, up to 50 genes)"); fi
+if [ "$todo" -gt 0 ]; then parts+=("part D (recheck of classifications, up to 100 genes)"); fi
 if [ "$(date +%u)" = 1 ]; then
   parts+=("part C (weekly report)"); msg="Weekly update $today"
 else
@@ -68,14 +68,14 @@ echo "$backlog papers waiting, $todo genes need evidence work; running Claude: $
 claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do not commit or push; this script does that." \
   --permission-mode acceptEdits \
   --allowedTools "Bash(python3:*),Bash(python:*),Bash(curl:*),Bash(git status:*),Bash(git diff:*),Read,Write,Edit,Glob,Grep,WebFetch" \
-  --max-turns 400
+  --max-turns 800
 python3 scripts/summarize.py
 git add data docs reports
 if git diff --cached --quiet; then echo "No changes."; exit 0; fi
 if [ "$(date +%u)" = 1 ]; then
   git commit --quiet -m "$msg: $(python3 scripts/summarize.py --week)"
 else
-  git commit --quiet -m "$msg: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes' evidence completed"
+  git commit --quiet -m "$msg: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes rechecked"
 fi
 git pull --rebase --quiet
 git push --quiet

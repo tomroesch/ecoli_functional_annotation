@@ -80,9 +80,10 @@ For every matched y-ome gene, answer three questions:
 | EXP | direct | reports direct experimental evidence that fits no more specific code |
 | IMP | genetic | shows a phenotype of a mutant, deletion or point mutation of this gene |
 | IGI | genetic | shows a genetic interaction or complementation |
-| IPI | interaction_expression | shows a physical interaction with another specific molecule |
-| IEP | interaction_expression | shows specific regulation of the gene's expression by a condition |
-| HTP, HDA, HMP, HGI, HEP | high_throughput | reports genome-scale screens, proteomics or transcriptomics that include the gene |
+| IPI | interaction | shows a physical interaction with another specific molecule |
+| IEP | expression | shows regulation of the gene's expression by a condition (recorded, but not evidence of function) |
+| HTP, HDA, HMP, HGI | high_throughput | reports genome-scale screens or proteomics that include the gene |
+| HEP | expression | reports genome-scale transcriptomics (recorded, but not evidence of function) |
 | ISS, ISO, IBA | computational | reports only predictions (structure models, homology, machine learning) |
 | TAS | author_statement | states a function without showing the data |
 
@@ -112,15 +113,15 @@ Then update the files.
 | note | what was shown, in your own words, at most 25 words |
 
 Rules:
-- Do not edit or delete rows whose `source` is `ecocyc` or `ecocyc_go`. They are the
-  EcoCyc baseline.
-- Never change a gene's class by hand. `summarize.py` derives the class from the
-  evidence using the rules in `scripts/common.py`:
-  - new experimental evidence for function or process upgrades *uncharacterized* to *partial*;
-  - new `direct` evidence for a molecular function (aspect `F`) upgrades to *well characterized*.
-  So choose the aspect and code carefully. Use `F` + `IDA` only when an activity or
-  binding was demonstrated for this gene's product with the purified protein, a cell
-  extract, or a cellular assay that isolates this gene's product. Whole-cell
+- Do not edit or delete rows whose `source` is `ecocyc`, `ecocyc_go` or
+  `ecocyc_summary`. They are the EcoCyc baseline.
+- Never change a gene's class by hand. `summarize.py` derives every class from all
+  the gene's evidence with the rules in `scripts/common.py` (summarized in part D).
+  So choose code, aspect and term carefully. `IDA` + aspect `F` with a specific term
+  makes a gene well characterized: use it only when a specific activity or binding
+  (a substrate, ligand, DNA site or named partner, not just "protein binding") was
+  demonstrated for this gene's product with the purified protein, a cell extract, or a
+  cellular assay that isolates this gene's product. Whole-cell
   biotransformations with an overexpressed enzyme, especially of non-natural
   substrates in metabolic-engineering papers, are `IMP` (overexpression phenotype),
   not `IDA`.
@@ -128,7 +129,7 @@ Rules:
   peer-reviewed version is curated.
 - Skip evidence that EcoCyc already has, i.e. papers with status `in_ecocyc`.
 - If a paper is about a well-characterized gene but shows a clearly new function,
-  record it too. It does not change the class, but it shows up on the website.
+  record it too. It shows up on the gene's web page.
 - Base every decision on what you have read (abstract, and full text when open
   access). If neither shows enough to decide, use `unclear`. Never guess.
 
@@ -177,8 +178,8 @@ that changed class) over all runs; the summary must use these, not only today's 
 ## Backlog
 <number of papers still marked new, by priority.>
 
-## Evidence completion
-<genes found, typed or marked ND this week (part D), and how many remain: python scripts/summarize.py --todo-count.>
+## Recheck of classifications
+<genes typed, searched and checked this week (part D), the class changes this caused, and how many remain: python scripts/summarize.py --todo-count.>
 
 ## Notes
 <problems with the scans (see the workflow log), ambiguous gene names to add to AMBIGUOUS in scan_literature.py, suggestions.>
@@ -187,53 +188,67 @@ that changed class) over all runs; the summary must use these, not only today's 
 Link papers as `https://doi.org/<doi>` or `https://pubmed.ncbi.nlm.nih.gov/<pmid>`.
 Then run `python scripts/summarize.py` once more, so the website includes the report.
 
-## Part D: Evidence completion (daily while genes are listed, up to 50 genes per run)
+## Part D: Recheck of classifications (daily while genes are listed, up to 100 genes per run)
 
-Every gene that is not uncharacterized must have evidence on record, and that evidence
-should carry an evidence code so genes can be compared. List the genes that still need
-work with
+Each gene's class is derived from **all** its evidence by the rules in
+`scripts/common.py` (`classify`): direct evidence for a specific molecular function →
+well characterized; low-throughput experimental evidence for function or process
+(direct, genetic, interaction), or high-throughput evidence from at least 2
+independent studies → partially characterized; everything else → uncharacterized.
+Expression patterns, cellular location and preprints never count. EcoCyc's class and
+the Ghatak et al. 2019 y-ome are kept for comparison. Where our class and EcoCyc's
+differ, an agent looks once at why. List the genes with
 
 ```
 python scripts/summarize.py --todo
 ```
 
-Each line gives the task (`find` or `type`), b-number, symbol, EcoCyc class and
-product. Do all `find` genes first, then `type` genes, at most 50 genes in total per
-run. EcoCyc's own text for a gene is in the local, untracked folder
-`databases/ecocyc/<version>/data/` (`genes.dat`, and `proteins.dat` or `rnas.dat` for
-the product: its `COMMENT` is the curator summary; `|CITS: [12345]|` gives PubMed ids).
-Fetch abstracts as in part B2 (NCBI E-utilities is fastest).
+Each line gives the task (`type`, `find` or `check`), b-number, symbol, EcoCyc class
+and product. Work through them in the listed order, at most 100 genes per run. EcoCyc's
+own text for a gene is in the local, untracked folder `databases/ecocyc/<version>/data/`
+(`genes.dat`, and `proteins.dat` or `rnas.dat` for the product: its `COMMENT` is the
+curator summary; `|CITS: [12345]|` gives PubMed ids). Fetch abstracts as in part B2
+(NCBI E-utilities is fastest). Every note you write is shown on the gene's web page as
+the AI's reasoning, so make it specific: what was shown, by which method, on which
+gene product.
 
-### D1. `find`: EcoCyc classes the gene above uncharacterized, but nothing is on record
+### D1. `type`: our class is lower than EcoCyc's; EcoCyc cites papers without evidence codes
 
-Look for evidence once, in this order: the EcoCyc curator summary and the papers it
-cites; the gene's UniProt entry (`https://rest.uniprot.org/uniprotkb/search?query=gene:<symbol>+AND+organism_id:83333&format=tsv&fields=accession,protein_name,cc_function,lit_pubmed_id`);
-a PubMed search for the symbol together with "coli". Then add rows to
-`data/evidence.tsv` with `source` = `literature`:
+These papers are the gene's rows with `source` = `ecocyc_summary`. Read the curator
+summary, then the abstracts of the cited papers (at most 5 per gene; choose those the
+summary relies on for the gene's function). For each paper that shows something about
+**this gene's product**, add a row with `source` = `ecocyc_typed`, code, aspect and term
+as in part B2, `reference` = `PMID:<pmid>` and a note in your own words. Work in another
+strain or species counts only as `ISS`, with the organism named in the note. Expression
+changes are `IEP` (recorded, but not evidence of function). If none of the papers has
+data on the gene itself, add one `ecocyc_typed` row with code `TAS` and the note
+"summary papers reviewed; no experimental data for this gene".
 
-- Experimental evidence found: use the codes and rules of part B2 (this can upgrade a class).
-- Only sequence-based support, e.g. an insertion-element transposase copy identical to a
-  characterized one, or a domain with a known activity: code `ISS` (or `ISA`), aspect
-  `F` or `P`, `reference` = the PMID or `UniProt:<accession>` of the characterized
-  homolog, `note` naming the homolog and the identity.
-- Nothing at all: one row with code `ND`, aspect `-`, term `-`, `reference` =
-  `GO_REF:0000015`, `note` = "searched EcoCyc, UniProt, PubMed on <date>; no evidence".
-  The gene then counts as uncharacterized (rule in `scripts/common.py`).
+### D2. `find`: our class is still lower than EcoCyc's and nothing explains it
 
-### D2. `type`: supported only by papers cited in EcoCyc's curator summary
+Search once: the EcoCyc curator summary and its papers, the UniProt entry
+(`https://rest.uniprot.org/uniprotkb/search?query=gene:<symbol>+AND+organism_id:83333&format=tsv&fields=accession,protein_name,cc_function,lit_pubmed_id`),
+and PubMed for the symbol together with "coli". Record the result in `data/evidence.tsv`
+with `source` = `literature` and a note that **starts with `search:`**:
+- experimental evidence: codes as in part B2;
+- sequence-based support only (e.g. an IS transposase identical to a characterized one):
+  `ISS`/`ISA`, reference = PMID or `UniProt:<accession>` of the characterized homolog;
+- nothing: code `ND`, aspect `-`, term `-`, reference `GO_REF:0000015`, note
+  "search: EcoCyc, UniProt, PubMed on <date>; no evidence".
 
-These papers (rows with `source` = `ecocyc_summary` for the gene) have no evidence code.
-Read the curator summary, then the abstracts of the cited papers (at most 5 per gene;
-choose those the summary relies on for the gene's function). For each paper that shows
-something about **this gene's product**, add a row with `source` = `ecocyc_typed`, the
-code, aspect and term as in part B2, `reference` = `PMID:<pmid>` and a short note in
-your own words. Work in other strains or species counts only with an `ISS` code and the
-organism named in the note. If none of the papers has data on the gene itself, add one
-`ecocyc_typed` row with code `TAS` and the note "summary papers reviewed; no
-experimental data for this gene". Typed rows never change a gene's class: EcoCyc's
-curators have already weighed these papers.
+### D3. `check`: our class is higher than EcoCyc's, decided by evidence an agent curated
 
-Run `python scripts/summarize.py` at the end, as in B3.
+Re-read the paper behind each decisive row (highlighted on the gene page; the rows of
+the gene with `source` `literature` or `ecocyc_typed` that meet the deciding rule). Ask:
+does it really show this, for this gene's product, by this kind of experiment? Is a
+generic term hiding behind a specific-looking note? Is it a metabolic-engineering
+conversion that should be `IMP`? Then either keep the row and append
+` [checked <date>]` to its note, or correct code, aspect or term (and append
+` [corrected <date>: <what changed>]` plus ` [checked <date>]`), or remove the row if the
+paper does not support it.
+
+Run `python scripts/summarize.py` at the end, as in B3. The weekly report (part C)
+gives the number of genes rechecked and the class changes this caused.
 
 ---
 
