@@ -2,6 +2,8 @@
 
 Usage:  python scripts/summarize.py             (recompute everything)
         python scripts/summarize.py --backlog   (only print how many papers wait for review)
+        python scripts/summarize.py --todo      (only list genes whose evidence needs work;
+                                                 --todo-count prints just the number)
 
 Run after any change to data/evidence.tsv or data/literature.tsv (by a script or
 by hand). It
@@ -28,12 +30,20 @@ def main():
     if "--backlog" in sys.argv:
         print(backlog())
         return
+    if "--todo" in sys.argv or "--todo-count" in sys.argv:
+        todo = C.evidence_todo(C.read_tsv(C.GENES_TSV), C.read_tsv(C.EVIDENCE_TSV))
+        if "--todo-count" in sys.argv:
+            print(len(todo))
+        else:
+            for g, task in todo:
+                print(f"{task}\t{g['gene_id']}\t{g['symbol']}\t{g['ecocyc_class']}\t{g['product']}")
+        return
     genes = C.read_tsv(C.GENES_TSV)
     evidence = C.read_tsv(C.EVIDENCE_TSV)
     literature = C.read_tsv(C.LITERATURE_TSV)
     state = C.read_state()
     for e in evidence:  # fill category for curated rows if left empty
-        if e["source"] == "literature" and not e["category"]:
+        if e["source"] in C.CURATED and not e["category"]:
             e["category"] = C.category_for(e["evidence_code"])
     problems = C.validate(genes, evidence, literature)
     if problems:
@@ -60,7 +70,7 @@ def main():
         g["n_new_evidence"] = len(new)
         g["n_new_papers"] = open_papers.get(g["gene_id"], 0)
         g["best_function_evidence"] = C.best_category(rows)
-        g["class"] = C.current_class(g["ecocyc_class"], new)
+        g["class"] = C.current_class(g["ecocyc_class"], rows)
         if g["class"] != g["ecocyc_class"]:
             g["class_changed"] = g.get("class_changed") or C.TODAY
             upgraded += 1
@@ -117,7 +127,7 @@ def write_site_data(genes, evidence, literature, history, state):
         "genes": [[g[c] for c in gene_cols] for g in genes],
         "papers": [{k: p[k] for k in C.LITERATURE_COLS if k not in ("first_seen",)} | {"first_seen": p["first_seen"]}
                    for p in papers],
-        "new_evidence": [e for e in evidence if e["source"] == "literature"],
+        "new_evidence": [e for e in evidence if e["source"] in C.CURATED],
         "reports": reports,
     }
     os.makedirs(C.DOCS, exist_ok=True)

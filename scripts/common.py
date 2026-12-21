@@ -108,8 +108,14 @@ CLASSES = ["well_characterized", "partial", "uncharacterized"]
 YOME = {"partial", "uncharacterized"}
 
 
-def current_class(ecocyc_class, new_evidence):
-    """Upgrade rules applied to evidence rows curated from new literature:
+CURATED = ("literature", "ecocyc_typed")  # sources written by this project's reviews
+
+
+def current_class(ecocyc_class, rows):
+    """Class of a gene from EcoCyc's class and all its evidence rows.
+
+    Upgrade rules applied to evidence rows curated from new literature
+    (source 'literature'):
       * uncharacterized -> partial   if any new experimental evidence
                                       (direct/genetic/interaction_expression/
                                       high_throughput) for function (F), process (P)
@@ -119,11 +125,19 @@ def current_class(ecocyc_class, new_evidence):
                                       function (aspect F).
     Evidence from preprints (reference starting with 'PPR:') is recorded and shown
     but does not change a class until the peer-reviewed version is curated.
-    Genes are never downgraded automatically."""
+    Evidence typed from papers EcoCyc already cites (source 'ecocyc_typed') is used
+    to compare genes but never changes a class.
+
+    Downgrade rule: a gene EcoCyc classes above uncharacterized for which a review
+    found no evidence anywhere (a 'literature' row with GO code ND) and which has no
+    evidence for function or process becomes uncharacterized."""
     cls = ecocyc_class
+    if cls in ("partial", "well_characterized") and best_category(rows) == "none" and \
+            any(r["source"] == "literature" and r["evidence_code"] == "ND" for r in rows):
+        return "uncharacterized"
     if cls not in YOME:
         return cls
-    new_evidence = [e for e in new_evidence if not e["reference"].startswith("PPR:")]
+    new_evidence = [e for e in rows if e["source"] == "literature" and not e["reference"].startswith("PPR:")]
     for ev in new_evidence:
         if ev["category"] == "direct" and ev["aspect"] == "F":
             return "well_characterized"
@@ -158,7 +172,7 @@ def validate(genes, evidence, literature):
     ids = {g["gene_id"] for g in genes}
     problems = []
     for i, e in enumerate(evidence, 2):
-        if e["source"] != "literature":
+        if e["source"] not in CURATED:
             continue
         where = f"evidence.tsv line {i}"
         if e["gene_id"] not in ids:
@@ -168,6 +182,8 @@ def validate(genes, evidence, literature):
                             f" (expected '{category_for(e['evidence_code'])}')")
         if e["aspect"] not in ("F", "P", "C", "-"):
             problems.append(f"{where}: aspect must be F, P, C or -")
+        if e["source"] == "ecocyc_typed" and e["evidence_code"] == "ND":
+            problems.append(f"{where}: ND belongs in a 'literature' row")
         if not e["reference"] or not e["note"]:
             problems.append(f"{where}: reference and note are required")
     for i, p in enumerate(literature, 2):
@@ -214,3 +230,29 @@ def write_state(state):
     with open(STATE_JSON, "w", encoding="utf-8") as fh:
         json.dump(state, fh, indent=2, sort_keys=True)
         fh.write("\n")
+
+
+def evidence_todo(genes, evidence):
+    """Genes whose evidence still needs work (UPDATE_INSTRUCTIONS.md part D):
+      'find'  EcoCyc classes the gene above uncharacterized but no evidence for
+              function or process is on record, and no search has been recorded (ND).
+      'type'  the only support above computational is papers cited in EcoCyc's
+              curator summary (source 'ecocyc_summary', no evidence code), and they
+              have not been typed yet (no 'ecocyc_typed' row)."""
+    rows = {}
+    for e in evidence:
+        rows.setdefault(e["gene_id"], []).append(e)
+    todo = []
+    for g in genes:
+        if g["ecocyc_class"] not in ("partial", "well_characterized"):
+            continue
+        r = rows.get(g["gene_id"], [])
+        coded = [x for x in r if x["source"] != "ecocyc_summary"]
+        if best_category(r) == "none":
+            if not any(x["source"] == "literature" and x["evidence_code"] == "ND" for x in r):
+                todo.append((g, "find"))
+        elif best_category(coded) in ("none", "computational", "author_statement") and \
+                any(x["source"] == "ecocyc_summary" for x in r) and \
+                not any(x["source"] == "ecocyc_typed" for x in r):
+            todo.append((g, "type"))
+    return sorted(todo, key=lambda t: t[1] != "find")  # "find" genes first

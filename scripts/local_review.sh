@@ -8,8 +8,9 @@
 #   scripts/local_review.sh uninstall   stop the daily runs
 #   scripts/local_review.sh             run once now
 #
-# Each run: git pull; on Mondays review waiting papers and write the weekly report;
-# on other days review only if more than 20 papers wait; then commit and push.
+# Each run: git pull; on Mondays review waiting papers, complete evidence for listed
+# genes and write the weekly report; on other days review papers if more than 20 wait
+# and complete evidence while genes are listed (summarize.py --todo); commit and push.
 # Log: ~/Library/Logs/ecoli-yome-review.log
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -48,18 +49,22 @@ cd "$REPO"
 echo "=== $(date '+%F %T') ==="
 git pull --rebase --quiet
 backlog=$(python3 scripts/summarize.py --backlog)
+todo=$(python3 scripts/summarize.py --todo-count)
 today=$(date +%F)
+parts=()
+if [ "$(date +%u)" = 1 ] || [ "$backlog" -gt 20 ]; then parts+=("part B (review procedure, up to 150 papers)"); fi
+if [ "$todo" -gt 0 ]; then parts+=("part D (evidence completion, up to 50 genes)"); fi
 if [ "$(date +%u)" = 1 ]; then
-  task="part B (review procedure, up to 150 papers), then part C (weekly report)"
-  msg="Weekly update $today"
-elif [ "$backlog" -gt 20 ]; then
-  task="part B (review procedure, up to 150 papers); do not write a report"
-  msg="Daily review $today"
+  parts+=("part C (weekly report)"); msg="Weekly update $today"
 else
-  echo "$backlog papers waiting; nothing to do today."
+  parts+=("do not write a report"); msg="Daily review $today"
+fi
+if [ ${#parts[@]} -le 1 ] && [ "$(date +%u)" != 1 ]; then
+  echo "$backlog papers waiting, $todo genes need evidence work; nothing to do today."
   exit 0
 fi
-echo "$backlog papers waiting; running Claude: $task"
+task=$(IFS=';'; echo "${parts[*]}" | sed 's/;/, then /g')
+echo "$backlog papers waiting, $todo genes need evidence work; running Claude: $task"
 claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do not commit or push; this script does that." \
   --permission-mode acceptEdits \
   --allowedTools "Bash(python3:*),Bash(python:*),Bash(curl:*),Bash(git status:*),Bash(git diff:*),Read,Write,Edit,Glob,Grep,WebFetch" \
@@ -67,7 +72,7 @@ claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part
 python3 scripts/summarize.py
 git add data docs reports
 if git diff --cached --quiet; then echo "No changes."; exit 0; fi
-git commit --quiet -m "$msg: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed"
+git commit --quiet -m "$msg: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes' evidence completed"
 git pull --rebase --quiet
 git push --quiet
 echo "Pushed."

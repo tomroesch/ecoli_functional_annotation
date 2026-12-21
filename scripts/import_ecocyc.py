@@ -4,7 +4,7 @@ Usage:  python scripts/import_ecocyc.py databases/ecocyc/30.0/data
 
 Reads genes.dat, proteins.dat, rnas.dat, pubs.dat, ecocyc.gaf and version.dat and
 writes data/genes.tsv, data/evidence.tsv and data/ecocyc_references.tsv. Evidence rows that were curated from
-new literature (source == 'literature') are kept, so importing a newer EcoCyc
+new literature or typed by this project (sources 'literature', 'ecocyc_typed') are kept, so importing a newer EcoCyc
 release never loses our own work. Run scripts/summarize.py afterwards.
 """
 import collections
@@ -64,7 +64,10 @@ def main(datadir):
     genes, evidence, product_to_gene = [], [], {}
     pmids_per_gene = collections.defaultdict(set)
 
-    def add_citations(gid, frame):
+    def add_citations(gid, frame, where="", aspect="-", summaries=True):
+        """Evidence-coded citations of a frame become evidence rows; papers cited in
+        its curator summary (COMMENT) become 'ecocyc_summary' rows (code TAS)."""
+        where = where or f"EcoCyc {ver} citation"
         for c in frame.get("CITATIONS", []):
             parts = c.strip('"').split(":")
             pmid, year = pubs.get(parts[0], (parts[0] if parts[0].isdigit() else "", ""))
@@ -74,15 +77,22 @@ def main(datadir):
             cat = C.category_for(code) if code else ""
             if cat:
                 evidence.append({"gene_id": gid, "source": "ecocyc", "evidence_code": code,
-                                 "category": cat, "aspect": "-", "term": "",
+                                 "category": cat, "aspect": aspect, "term": "",
                                  "reference": f"PMID:{pmid}" if pmid else parts[0],
-                                 "date": year, "note": f"EcoCyc {ver} citation"})
+                                 "date": year, "note": where})
+        if not summaries:
+            return
         for txt in frame.get("COMMENT", []):
             for block in re.findall(r"\|CITS:\s*([^|]*)\|", txt):
                 for pid in re.findall(r"\[([^\]]+)\]", block):
-                    pmid = pubs.get(pid, (pid if pid.isdigit() else "", ""))[0]
+                    pmid, year = pubs.get(pid, (pid if pid.isdigit() else "", ""))
                     if pmid:
                         pmids_per_gene[gid].add(pmid)
+                        evidence.append({"gene_id": gid, "source": "ecocyc_summary",
+                                         "evidence_code": "TAS", "category": "author_statement",
+                                         "aspect": "-", "term": "", "reference": f"PMID:{pmid}",
+                                         "date": year,
+                                         "note": f"cited in the EcoCyc {ver} curator summary"})
 
     for g in frames(os.path.join(datadir, "genes.dat")):
         gid = g.get("ACCESSION-1", [g["UNIQUE-ID"][0]])[0]
@@ -106,7 +116,35 @@ def main(datadir):
                 add_citations(gid, products[p])
         add_citations(gid, g)
 
-    # GO annotations (GAF 2.2). Column 2 is the gene product's EcoCyc id.
+    # Protein complexes, enzymatic reactions and regulatory interactions: their
+    # evidence belongs to every gene whose product is a subunit.
+    memo = {}
+
+    def genes_of(fid, depth=0):
+        if fid in product_to_gene:
+            return {product_to_gene[fid]}
+        if fid in memo or depth > 10:
+            return memo.get(fid, set())
+        out = set()
+        for comp in products.get(fid, {}).get("COMPONENTS", []):
+            out |= genes_of(comp.strip(), depth + 1)
+        memo[fid] = out
+        return out
+
+    for fid, f in products.items():
+        if fid not in product_to_gene:
+            for gid in genes_of(fid):
+                add_citations(gid, f, f"EcoCyc {ver} complex {fid}")
+    for fn, aspect, label in (("enzrxns.dat", "F", "enzymatic reaction"),
+                              ("regulation.dat", "-", "regulation")):
+        for f in frames(os.path.join(datadir, fn)):
+            for key in ("ENZYME", "REGULATOR"):
+                for fid in f.get(key, []):
+                    for gid in genes_of(fid.strip()):
+                        add_citations(gid, f, f"EcoCyc {ver} {label} {f['UNIQUE-ID'][0]}",
+                                      aspect, summaries=False)
+
+    # GO annotations (GAF 2.2). Column 2 is the gene product's (or complex's) EcoCyc id.
     with open(os.path.join(datadir, "ecocyc.gaf"), encoding="latin-1") as fh:
         for line in fh:
             if line.startswith("!"):
@@ -114,22 +152,21 @@ def main(datadir):
             col = line.rstrip("\n").split("\t")
             if len(col) < 15 or "NOT" in col[3]:
                 continue
-            gid = product_to_gene.get(col[1])
-            if not gid:
+            gids = genes_of(col[1])
+            if not gids:
                 bnum = [s for s in col[10].split("|") if re.fullmatch(r"b\d{4}", s)]
-                gid = bnum[0] if bnum else None
-            if not gid:
-                continue
-            for ref in col[5].split("|"):
-                if ref.startswith("PMID:"):
-                    pmids_per_gene[gid].add(ref[5:])
-            evidence.append({"gene_id": gid, "source": "ecocyc_go", "evidence_code": col[6],
-                             "category": C.category_for(col[6]), "aspect": col[8],
-                             "term": col[4], "reference": col[5], "date": col[13][:4],
-                             "note": f"EcoCyc {ver} GAF"})
+                gids = set(bnum[:1])
+            for gid in gids:
+                for ref in col[5].split("|"):
+                    if ref.startswith("PMID:"):
+                        pmids_per_gene[gid].add(ref[5:])
+                evidence.append({"gene_id": gid, "source": "ecocyc_go", "evidence_code": col[6],
+                                 "category": C.category_for(col[6]), "aspect": col[8],
+                                 "term": col[4], "reference": col[5], "date": col[13][:4],
+                                 "note": f"EcoCyc {ver} GAF"})
 
-    # Keep evidence curated from new literature.
-    kept = [r for r in C.read_tsv(C.EVIDENCE_TSV) if r["source"] == "literature"]
+    # Keep evidence curated by this project (new literature, typed EcoCyc citations).
+    kept = [r for r in C.read_tsv(C.EVIDENCE_TSV) if r["source"] in C.CURATED]
     evidence = [e for e in evidence if e["category"]]
     seen, unique = set(), []
     for e in evidence + kept:

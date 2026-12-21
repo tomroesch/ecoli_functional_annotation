@@ -25,8 +25,9 @@ All scripts use only the Python 3 standard library. Run them from the repository
 
 Each scan adds papers to `data/literature.tsv` with status `new` when they name a
 y-ome gene. `python scripts/summarize.py --backlog` prints how many wait for review.
-`scripts/local_review.sh` runs part B whenever more than 20 papers wait, and parts B
-and C every Monday (after the weekly scan). It pulls before and commits and pushes
+`scripts/local_review.sh` runs part B whenever more than 20 papers wait, part D
+whenever `summarize.py --todo` lists genes, and parts B, D and C every Monday (after
+the weekly scan). It pulls before and commits and pushes
 after, so the agent only edits files.
 
 **Before starting** a review: `git pull`. **After finishing**: run
@@ -174,12 +175,63 @@ date falls in the last 7 days, and the `data/evidence.tsv` rows that cite those 
 ## Backlog
 <number of papers still marked new, by priority.>
 
+## Evidence completion
+<genes found, typed or marked ND this week (part D), and how many remain: python scripts/summarize.py --todo-count.>
+
 ## Notes
 <problems with the scans (see the workflow log), ambiguous gene names to add to AMBIGUOUS in scan_literature.py, suggestions.>
 ```
 
 Link papers as `https://doi.org/<doi>` or `https://pubmed.ncbi.nlm.nih.gov/<pmid>`.
 Then run `python scripts/summarize.py` once more, so the website includes the report.
+
+## Part D: Evidence completion (daily while genes are listed, up to 50 genes per run)
+
+Every gene that is not uncharacterized must have evidence on record, and that evidence
+should carry an evidence code so genes can be compared. List the genes that still need
+work with
+
+```
+python scripts/summarize.py --todo
+```
+
+Each line gives the task (`find` or `type`), b-number, symbol, EcoCyc class and
+product. Do all `find` genes first, then `type` genes, at most 50 genes in total per
+run. EcoCyc's own text for a gene is in the local, untracked folder
+`databases/ecocyc/<version>/data/` (`genes.dat`, and `proteins.dat` or `rnas.dat` for
+the product: its `COMMENT` is the curator summary; `|CITS: [12345]|` gives PubMed ids).
+Fetch abstracts as in part B2 (NCBI E-utilities is fastest).
+
+### D1. `find`: EcoCyc classes the gene above uncharacterized, but nothing is on record
+
+Look for evidence once, in this order: the EcoCyc curator summary and the papers it
+cites; the gene's UniProt entry (`https://rest.uniprot.org/uniprotkb/search?query=gene:<symbol>+AND+organism_id:83333&format=tsv&fields=accession,protein_name,cc_function,lit_pubmed_id`);
+a PubMed search for the symbol together with "coli". Then add rows to
+`data/evidence.tsv` with `source` = `literature`:
+
+- Experimental evidence found: use the codes and rules of part B2 (this can upgrade a class).
+- Only sequence-based support, e.g. an insertion-element transposase copy identical to a
+  characterized one, or a domain with a known activity: code `ISS` (or `ISA`), aspect
+  `F` or `P`, `reference` = the PMID or `UniProt:<accession>` of the characterized
+  homolog, `note` naming the homolog and the identity.
+- Nothing at all: one row with code `ND`, aspect `-`, term `-`, `reference` =
+  `GO_REF:0000015`, `note` = "searched EcoCyc, UniProt, PubMed on <date>; no evidence".
+  The gene then counts as uncharacterized (rule in `scripts/common.py`).
+
+### D2. `type`: supported only by papers cited in EcoCyc's curator summary
+
+These papers (rows with `source` = `ecocyc_summary` for the gene) have no evidence code.
+Read the curator summary, then the abstracts of the cited papers (at most 5 per gene;
+choose those the summary relies on for the gene's function). For each paper that shows
+something about **this gene's product**, add a row with `source` = `ecocyc_typed`, the
+code, aspect and term as in part B2, `reference` = `PMID:<pmid>` and a short note in
+your own words. Work in other strains or species counts only with an `ISS` code and the
+organism named in the note. If none of the papers has data on the gene itself, add one
+`ecocyc_typed` row with code `TAS` and the note "summary papers reviewed; no
+experimental data for this gene". Typed rows never change a gene's class: EcoCyc's
+curators have already weighed these papers.
+
+Run `python scripts/summarize.py` at the end, as in B3.
 
 ---
 

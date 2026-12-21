@@ -32,8 +32,11 @@ categories: *direct* (assay of the gene product), *genetic* (mutant phenotype),
 *interaction/expression*, *high-throughput*, *author statement* and *computational*.
 For each gene the database counts records per category and keeps the strongest
 category that supports a function or process. New evidence can upgrade a gene's class
-by fixed rules (in `scripts/common.py`); genes are never downgraded automatically,
-and evidence from preprints is shown but does not change a class.
+by fixed rules (in `scripts/common.py`), and evidence from preprints is shown but does
+not change a class. Every gene above *uncharacterized* must have evidence on record:
+papers that EcoCyc cites only in its curator summaries are read by the agent and given
+an evidence code, and a gene for which no evidence can be found anywhere (GO code ND)
+counts as uncharacterized, with EcoCyc's class shown next to it.
 
 ## How it stays up to date (fully automated)
 
