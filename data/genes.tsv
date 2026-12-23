@@ -862,7 +862,7 @@ b4482	yigE	b3815;b3814	EG11462	ORFs	DUF2233 domain-containing protein YigE	uncha
 b3190	ibaG	yrbA	G7657	Unclassified-Genes	acid stress protein IbaG	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	2	0	2	0	6	1	1	6	0	0	
 b2491	hyfR		G7308	Genes	DNA-binding transcriptional activator HyfR	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	2	2	0	0	3	6	1	3	0	0	
 b4245	pyrB		EG10805	Genes	aspartate carbamoyltransferase catalytic subunit	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	13	0	13	1	34	14	0	53	0	0	
-b1130	phoP		EG10731	Genes	DNA-binding transcriptional dual regulator PhoP-phosphorylated	partial	well_characterized	annotated	experimental evidence for function or process (direct, genetic, interaction), but no direct evidence for a specific molecular function	direct	5	2	9	0	20	18	16	40	2	0	2026-12-21
+b1130	phoP		EG10731	Genes	DNA-binding transcriptional dual regulator PhoP-phosphorylated	partial	well_characterized	annotated	experimental evidence for function or process (direct, genetic, interaction), but no direct evidence for a specific molecular function	direct	5	2	9	0	20	18	16	40	3	0	2026-12-21
 b1396	paaI	ydbV	G6717	Genes	phenylacetyl-CoA thioesterase	well_characterized	partial	annotated	direct evidence for a specific molecular function	direct	3	0	0	0	6	5	0	7	0	0	2026-12-21
 b4794	baxL		G0-17040	Genes	putative translational regulatory protein BaxL	partial	partial	not listed	experimental evidence for function or process (genetic), but no direct evidence for a specific molecular function	genetic	0	2	0	0	1	0	0	1	0	0	
 b2075	mdtB	yegN	G7114	Genes	multidrug efflux pump RND permease subunit MdtB	partial	well_characterized	annotated	experimental evidence for function or process (genetic, interaction), but no direct evidence for a specific molecular function	genetic	3	9	2	0	14	12	0	16	1	0	2026-12-21
@@ -1567,7 +1567,7 @@ b1614	ydgA		G6865	Unclassified-Genes	DUF945 domain-containing protein YdgA	parti
 b2814	metZ	metZalpha	EG30062	Genes	tRNA-initiator Met(CAU)	uncharacterized	well_characterized	annotated	no experimental evidence for function; on record: author statement	author_statement	0	0	0	0	20	0	0	22	0	0	2026-12-21
 b1841	yobA		G7014	Unclassified-Genes	copper-binding protein	well_characterized	well_characterized	y-ome	direct evidence for a specific molecular function	direct	4	0	0	0	2	5	0	4	0	0	
 b3369	yhfL		G7722	ORFs	DUF4223 domain-containing lipoprotein YhfL	uncharacterized	uncharacterized	y-ome	no experimental evidence for function; on record: author statement	author_statement	0	0	0	0	1	2	0	3	0	0	
-b4701	sokX		G0-10695	Genes	small RNA SokX	uncharacterized	uncharacterized	y-ome	no experimental evidence for function; on record: author statement	author_statement	0	0	0	0	4	0	0	4	1	0	
+b4701	sokX		G0-10695	Genes	small RNA SokX	uncharacterized	uncharacterized	y-ome	no experimental evidence for function; on record: author statement	author_statement	0	0	0	0	4	0	0	4	2	0	
 b1064	grxB		EG12688	Genes	oxidized glutaredoxin 2	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	5	0	0	0	22	2	0	28	1	0	
 b1748	astC	ydjW;argM;cstC	G6944	Genes	succinylornithine transaminase	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	4	3	0	0	7	17	0	7	0	0	
 b4431	rprA	psrA5;IS083	G0-8863	Genes	small regulatory RNA RprA	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	4	14	1	0	36	1	8	52	1	0	
@@ -1911,7 +1911,7 @@ b3315	rplV	eryB	EG10882	Genes	50S ribosomal subunit protein L22	well_characteriz
 b0738	tolR		EG11011	Genes	energy transducing Tol complex motor protein TolR	well_characterized	partial	annotated	direct evidence for a specific molecular function	direct	9	6	1	0	49	8	0	64	2	2	2026-12-15
 b3999	yjaG		EG11916	Unclassified-Genes	DUF416 domain-containing protein YjaG	uncharacterized	uncharacterized	y-ome	no experimental evidence for function; on record: author statement; experimental cellular location (not evidence of function)	author_statement	1	0	0	0	1	0	0	2	0	0	
 b1634	dtpA	ydgR;tppB	G6877	Genes	dipeptide/tripeptide:H+ symporter DtpA	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	11	5	0	0	8	29	0	20	0	0	
-b3517	gadA	gadS	EG50009	Genes	glutamate decarboxylase A	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	2	1	1	2	5	13	0	15	1	0	
+b3517	gadA	gadS	EG50009	Genes	glutamate decarboxylase A	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	2	1	1	2	5	13	0	15	2	0	
 b1989	asnV		EG30022	Genes	tRNA-Asn(GUU)	uncharacterized	well_characterized	annotated	no experimental evidence for function; on record: author statement	author_statement	0	0	0	0	3	0	0	3	0	0	2026-12-21
 b4736	yliM		G0-16731	ORFs	protein YliM	uncharacterized	uncharacterized	y-ome	no experimental evidence for function; on record: author statement	author_statement	0	0	0	0	1	0	0	1	0	0	
 b2412	zipA		G7258	Genes	cell division protein ZipA	partial	well_characterized	annotated	experimental evidence for function or process (direct, genetic, interaction), but no direct evidence for a specific molecular function	direct	4	2	5	0	35	11	0	39	1	0	2026-12-21
@@ -3495,7 +3495,7 @@ b0013	yaaI		G8202	Conserved-Hypothetical-ORFs	DUF2541 domain-containing protein 
 b0152	fhuD		EG10305	Genes	Fe(3+) hydroxamate ABC transporter periplasmic binding protein	partial	well_characterized	annotated	experimental evidence for function or process (direct, genetic, interaction), but no direct evidence for a specific molecular function	direct	3	1	1	0	21	4	0	26	0	0	2026-12-21
 b4569	yhcE	b3217;b4549	G7671	Interrupted-Genes	putative uncharacterized protein YhcE	not_classified	not_classified	excluded	not classified by EcoCyc (e.g. pseudogene)	author_statement	0	0	0	0	2	0	0	4	0	0	
 b2375	yfdX		G7238	Unclassified-Genes	protein YfdX	uncharacterized	uncharacterized	y-ome	no experimental evidence for function; on record: author statement	author_statement	0	0	0	0	3	0	0	4	0	0	
-b1492	gadC	acsA;xasA	G6786	Genes		partial	well_characterized	annotated	experimental evidence for function or process (genetic), but no direct evidence for a specific molecular function	genetic	3	4	0	0	6	10	0	18	0	0	2026-12-21
+b1492	gadC	acsA;xasA	G6786	Genes		partial	well_characterized	annotated	experimental evidence for function or process (genetic), but no direct evidence for a specific molecular function	genetic	3	4	0	0	6	10	0	18	1	0	2026-12-21
 b3605	lldD	lct;lctD	EG11963	Genes	L-lactate dehydrogenase	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	9	1	0	0	6	14	2	8	0	0	
 b3552	yiaD		EG12271	ORFs	PF13488 family lipoprotein YiaD	uncharacterized	partial	y-ome	no experimental evidence for function; on record: author statement; computational	author_statement	0	0	0	0	3	6	0	4	0	0	2026-12-21
 b4561	insM		G0-10567	Pseudo-Genes		not_classified	not_classified	annotated	not classified by EcoCyc (e.g. pseudogene)	none	0	0	0	0	0	0	0	0	0	0	
@@ -4142,7 +4142,7 @@ b2799	fucO		EG10351	Genes	L-1,2-propanediol oxidoreductase	well_characterized	we
 b1779	gapA	gad;gap1	EG10367	Genes	glyceraldehyde-3-phosphate dehydrogenase A	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	7	1	4	2	27	10	0	33	1	0	
 b4323	uxuB		EG20248	Genes		well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	5	2	0	0	4	10	0	8	1	0	
 b4302	sgcA	yjhL	EG12554	Genes	putative PTS enzyme IIA component SgcA	uncharacterized	partial	y-ome	no experimental evidence for function; on record: author statement; computational	author_statement	0	0	0	0	7	6	0	4	0	0	2026-12-21
-b1493	gadB		EG11490	Genes	glutamate decarboxylase B	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	3	2	1	2	8	15	0	19	1	0	
+b1493	gadB		EG11490	Genes	glutamate decarboxylase B	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	3	2	1	2	8	15	0	19	2	0	
 b1271	yciK		EG11759	ORFs	putative oxidoreductase	uncharacterized	partial	y-ome	no experimental evidence for function	none	0	0	0	0	0	0	0	0	0	0	2026-12-21
 b4813	narS		G0-17088	Unclassified-Genes	putative small regulatory RNA NarS	partial	partial	not listed	experimental evidence for function or process (interaction), but no direct evidence for a specific molecular function	interaction	0	0	2	0	2	1	0	2	0	0	
 b0907	serC	pdxC;pdxF	EG10946	Genes	phosphoserine/phosphohydroxythreonine aminotransferase	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	7	4	2	0	14	12	0	26	0	0	
@@ -4316,7 +4316,7 @@ b3758	rrlC		EG30079	Genes	23S ribosomal RNA	uncharacterized	well_characterized	a
 b1538	dcp		EG10212	Genes	peptidyl-dipeptidase Dcp	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	6	1	0	0	6	14	0	11	0	0	
 G0-10529	insEF2		G0-10529	Genes	IS3 element transposase	uncharacterized	partial	not listed	no experimental evidence for function	none	0	0	0	0	0	0	0	0	0	0	2026-12-21
 b4199	yjfY		G7861	Conserved-Hypothetical-ORFs	DUF1471 domain-containing protein YjfY	uncharacterized	uncharacterized	y-ome	no experimental evidence for function; on record: computational	computational	0	0	0	0	0	2	0	0	1	0	
-b3512	gadE	yhiE;yhiT	EG11544	Genes	DNA-binding transcriptional activator GadE	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	6	1	1	0	28	2	12	40	0	0	
+b3512	gadE	yhiE;yhiT	EG11544	Genes	DNA-binding transcriptional activator GadE	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	6	1	1	0	28	2	12	40	1	0	
 b3935	priA	srgA	EG10763	Genes	replication restart protein PriA	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	17	7	3	0	60	23	0	71	0	0	
 b1932	yedL		G7040	Genes	putative acetyltransferase YedL	uncharacterized	partial	y-ome	no experimental evidence for function; on record: author statement; computational	author_statement	0	0	0	0	1	2	0	1	0	0	2026-12-21
 b4167	nnr	yjeF	EG11758	Genes	NAD(P)HX epimerase / NAD(P)HX dehydratase	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	5	0	3	0	5	15	0	9	0	0	
