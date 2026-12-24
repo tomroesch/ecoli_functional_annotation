@@ -132142,3 +132142,263 @@ b4298	ecocyc_typed	IDA	direct	F	2-dehydro-3-deoxy-D-pentonate aldolase activity	
 b4298	ecocyc_typed	HEP	expression	P	regulated by ArcA	PMID:15699038	2005	microarrays of oxygen and ArcA effects; curator reports ArcA activates yjhH anaerobically
 b0960	ecocyc_typed	HDA	high_throughput	C	GO:0005886	PMID:15919996	2005	global PhoA/GFP fusion topology: YccS inner membrane protein, nine TM segments, cytoplasmic C terminus
 b0960	ecocyc_typed	ISS	computational	F	aromatic acid exporter family	PMID:26546518	2016	TCDB places YccS in Aromatic Acid Exporter family; classification only
+b1562	ecocyc_typed	IMP	genetic	P	cell killing	PMID:3019679	1986	induced overexpression of RelF (HokD) collapses membrane potential, arrests respiration and kills cells; relF in relB operon does not stabilize replicons
+b1562	ecocyc_typed	IEP	expression	P	post-transcriptional regulation	PMID:2693900	1989	relF (hokD) is transcribed in E. coli and subject to post-transcriptional control; overexpression of its small protein is lethal
+b1562	ecocyc_typed	ISS	computational	P	hok-like toxin locus inactivated by rearrangement	PMID:10361310	1999	sequence comparison of chromosomal hok homologues: hokD locus judged inactivated by major genetic rearrangement; no plasmid stabilization
+b1562	ecocyc_typed	IMP	genetic	P	cell killing	PMID:2036024	1991	plasmid-borne lac-inducible relF (hokD) used as suicide gene; induction kills cells, efficiency limited by mutation of relF
+b1562	ecocyc_typed	IMP	genetic	P	cell killing	PMID:7793926	1995	duplicated inducible relF (hokD) suicide cassettes kill E. coli efficiently in vitro, in rat gut, soil and seawater
+b4306	ecocyc_typed	TAS	author_statement	F	protein binding (Pgi)	PMID:33917325	2021	meta-analysis of published proteomic PPI data lists a YjhP-Pgi interaction; no new experimental data on YjhP
+b4296	ecocyc_typed	ISS	computational	F	gluconate:H+ symporter (GntP) family	PMID:9119199	1997	sequence analysis places ORF yjhF in GntP permease family; per curator cloned yjhF did not confer gluconate transport
+b4296	ecocyc_typed	HMP	high_throughput	P	growth on glucose minimal medium	PMID:16820464	2006	per curator: transposon insertion screen found yjhF insertion mutants grow less in M9 glucose than in rich medium
+b4296	ecocyc_typed	ISS	computational	F	GntP family transporter	PMID:26546518	2016	TCDB classification of YjhF in gluconate:H+ symporter family; classification only
+b0638	ecocyc_typed	ISS	computational	F	alpha-ribazole phosphatase activity	PMID:7929373	1994	Salmonella typhimurium CobC dephosphorylates alpha-ribazole 5'-phosphate in vitro; cobC mutant blocked in cobalamin nucleotide loop assembly
+b0638	ecocyc_typed	ISS	computational	F	adenosylcobalamin-5'-phosphate phosphatase activity	PMID:17209023	2007	Salmonella enterica: cobC mutants cannot dephosphorylate AdoCbl-5'-P, the last step of coenzyme B12 synthesis
+b0923	ecocyc_typed	IMP	genetic	P	GO:0007059	PMID:8602138	1996	mukE null mutant is temperature-sensitive and produces anucleate cells, like mukB null mutant
+b0923	ecocyc_typed	IGI	genetic	P	GO:0007059	PMID:10660686	2000	topA10 and topA66 suppress temperature sensitivity and anucleate cell formation of mukE null mutant, dependent on gyrase supercoiling
+b0923	ecocyc_typed	IMP	genetic	P	cell viability (antitoxin of KicB/MukF)	PMID:7513784	1994	kicA (mukE) disruption lethal unless kicB (mukF) also deleted; KicA/KicB act as post-segregational killing pair on plasmid
+b0923	ecocyc_typed	IPI	interaction	F	MukF binding	PMID:10545099	1999	co-immunoprecipitation and sedimentation: MukE joins MukB only via MukF; purified MukE forms complex with purified MukF
+b0923	ecocyc_typed	IPI	interaction	F	MukF binding	PMID:21855551	2011	crystal structure of MukE-MukF complex reveals MukE dimerization surface; mutating it leaves complex intact but fails to complement mukE::kan
+b0205	ecocyc_typed	IMP	genetic	P	GO:0006412	PMID:9862991	1999	sequential deletion of 5S rRNA genes including rrnH copy sharply lowers fitness; plasmid 5S rRNA gene restores growth
+b0205	ecocyc_typed	IMP	genetic	P	GO:0006412	PMID:11391469	2001	strain lacking six of eight 5S rRNA genes (rrnB, D, H, G, E) grows slowly; plasmid-encoded 5S rRNA compensates
+b0205	ecocyc_typed	IDA	direct	P	GO:0006412	PMID:6798570	1982	nuclease-modified 5S rRNA reconstituted into 50S subunits still supports poly(U)-directed translation (pooled rrf product)
+b0205	ecocyc_typed	IDA	direct	F	ribosomal protein L2 and DnaK binding	PMID:11094158	2000	Northwestern blot and gel shift: 5S rRNA binds ribosomal protein L2 and HSP70 (pooled rrf product)
+b0205	ecocyc_typed	IDA	direct	P	GO:0000027	PMID:9813114	1998	5S rRNA assembles with 50S proteins onto in vitro transcripts of 23S rRNA domains (pooled rrf product)
+b1533	ecocyc_typed	IMP	genetic	P	L-cysteine export	PMID:10844694	2000	overexpressed orf299 (eamA/ydeD) causes excretion of cysteine and O-acetyl-L-serine and loss of growth on sulfate; T7-expressed product is integral membrane
+b1533	ecocyc_typed	IMP	genetic	P	O-acetylserine export	PMID:12562784	2003	plasmid ydeD (eamA) restores O-acetylserine and cysteine export in yfiK and ydeD-yfiK mutants; overexpression relieves O-acetylserine toxicity and azaserine
+b1533	ecocyc_typed	IMP	genetic	P	GO:0042542	PMID:20351115	2010	ydeD (eamA) mutant is less tolerant to hydrogen peroxide; ydeD transcription strongly induced by H2O2
+b1533	ecocyc_typed	IGI	genetic	P	cellular response to oxidative stress (cysteine/cystine shuttle)	PMID:25837721	2015	ydeD fliY double disruption raises cellular lipid peroxides; YdeD-exported cysteine reduces periplasmic H2O2 with FliY-YecSC cystine import
+b1533	ecocyc_typed	IMP	genetic	P	response to bromoacetate	PMID:20921376	2010	per curator: eamA identified in overexpression selection conferring survival on lethal bromoacetate; abstract names only transporter genes generally
+b0537	ecocyc_typed	ISS	computational	F	site-specific recombinase (integrase) activity	PMID:2553674	1989	DLP12 intD resembles phage P22 int and overlaps argU; per curator intD is transcribed and insertion mutant grows like wild type
+b1025	ecocyc_typed	IMP	genetic	P	regulation of bacterial-type flagellum-dependent cell motility	PMID:18713317	2008	ycdT (dgcT) overexpression raised cellular c-di-GMP over 20-fold and repressed swimming in a c-di-GMP-dependent manner
+b1025	ecocyc_typed	IEP	expression	P	post-transcriptional repression by CsrA	PMID:18713317	2008	ycdT mRNA rose over 10-fold in csrA mutant; CsrA binds ycdT mRNA leader in gel shift assays
+b1025	ecocyc_typed	TAS	author_statement	F	diguanylate cyclase activity	PMID:26148715	2016	nomenclature paper renames YcdT as DgcT on the basis of its GGDEF domain and prior data; no new data
+b2880	ecocyc_typed	HDA	high_throughput	F	putative complex with XdhD (native gel co-migration)	PMID:22094925	2011	MIRAGE metalloproteomics; per curator YgfM repeatedly found in the same native-gel spot as iron-containing XdhD
+b4758	ecocyc_typed	HDA	high_throughput	F	base pairing with Spot 42 sRNA	PMID:27588604	2016	RIL-seq on Hfq found PspH-Spot 42 chimeras; per curator PspH overexpression lowered Spot 42 about 5-fold
+b4758	ecocyc_typed	ISS	computational	P	Hfq-dependent sRNA (predicted)	PMID:34093460	2021	machine-learning prediction of sRNAs from RIL-seq data identified PspH and one potential target
+b3051	ecocyc_typed	IMP	genetic	P	regulation of bacterial-type flagellum-dependent swimming motility	PMID:31062059	2019	yqiK deletion mutant swims more and resists ampicillin; plasmid yqiK reverses swimming; not redundant with QmcA
+b3051	ecocyc_typed	IMP	genetic	P	regulation of phage shock response signalling	PMID:25118250	2014	loss of YqiK alters PspA membrane distribution; YqiK with cardiolipin supports PspBC transduction of membrane stress signal to PspA-PspF
+b3051	ecocyc_typed	IDA	direct	C	membrane microdomain (polar/lateral foci)	PMID:20713508	2010	per curator: YqiK fluorescent fusions localise to discrete membrane foci, like flotillin homologues in bacterial lipid-raft-like domains
+b3051	ecocyc_typed	ISS	computational	F	SPFH (flotillin-like) superfamily	PMID:19138386	2009	comparative genomics of prokaryotic SPFH proteins classifies YqiK in a flotillin-like subfamily
+b2982	ecocyc_typed	ISS	computational	P	transcription activation by IS5 in trans	PMID:1311089	1992	IS5 insertions near bgl promoter enhance transcription; requires ins5A product from an intact IS5 copy in trans; insH9 copy not tested
+b2982	ecocyc_typed	ISS	computational	F	transposase (IS5)	PMID:6269958	1981	IS5 sequence: one ORF spanning element encodes 338-aa protein; target site consensus CTAG-like; copy not insH9
+b2982	ecocyc_typed	ISS	computational	F	IS5 ins5A protein synthesis	PMID:2846516	1988	IS5 5A protein (InsH) synthesised in vitro and in maxicells from cloned IS5; element-level, insH9 copy not identified
+b2811	ecocyc_typed	IDA	direct	F	GO:0097163	PMID:15901727	2005	mass spectrometry and C61 mutagenesis: purified CsdE accepts persulfide sulfur from CsdA at Cys61 and doubles CsdA desulfurase activity
+b2811	ecocyc_typed	IPI	interaction	F	CsdA binding	PMID:15901727	2005	yeast two-hybrid shows CsdE interacts with cysteine desulfurase CsdA
+b2811	ecocyc_typed	IPI	interaction	F	TcdA binding	PMID:25897750	2015	NMR shows transient interaction of CsdE with TcdA (CsdL) involving CsdE catalytic residues
+b2811	ecocyc_typed	IPI	interaction	F	CsdA binding	PMID:23913692	2013	crystal structure of CsdA-CsdE complex; flexible CsdE Cys61 loop positioned to accept persulfide from CsdA
+b2811	ecocyc_typed	IMP	genetic	P	tRNA cyclic t6A modification	PMID:23242255	2013	per curator: csdE mutant retains only 2% of tRNA ct6A and decodes less efficiently than wild type
+b4072	ecocyc_typed	ISS	computational	F	4 iron, 4 sulfur cluster binding (CooF family)	PMID:8057835	1994	nrf operon sequence: NrfC has 16 cysteines in four clusters typical of CooF-family non-haem Fe-S proteins
+b4072	ecocyc_typed	TAS	author_statement	P	electron transfer from menaquinol to NrfA (proposed)	PMID:12165429	2002	review: in gamma-proteobacteria NrfBCD proposed to replace NrfH in quinol-to-NrfA electron transfer; no data on NrfC
+b1642	ecocyc_typed	IMP	genetic	P	positive regulation of transcription of hlyE (clyA)	PMID:10027972	1999	SlyA required for strong clyA transcription from its native promoter; a -10 point deletion abolishes SlyA dependence
+b1642	ecocyc_typed	ISS	computational	F	sequence-specific DNA binding at hlyE promoter	PMID:14996792	2004	Salmonella SlyA binding site mapped in E. coli hlyE promoter overlapping H-NS site; antagonises H-NS repression
+b1642	ecocyc_typed	HMP	high_throughput	P	response to CCCP	PMID:40352728	2025	genome-scale CRISPRi screen under antibiotics; per curator slyA knockdown improved fitness with CCCP
+b1642	ecocyc_typed	ISS	computational	F	MarR/SlyA family winged-helix DNA-binding protein	PMID:12649270	2003	crystal structure of Enterococcus faecalis SlyA-like regulator; family relationships to E. coli MarR
+b1642	ecocyc_typed	ISS	computational	P	ppGpp-independent transcriptional activation	PMID:32849447	2020	SlyA-activated reporters, dimerisation and DNA binding not changed by ppGpp; abstract does not state which species' SlyA was assayed
+b2539	ecocyc_typed	IMP	genetic	P	GO:0019380	PMID:9603882	1998	cloned hcaA1A2CD (hcaA2 = hcaF) with hcaB convert 3-phenylpropionate and cinnamate to 2,3-dihydroxy derivatives; subunit assigned by sequence
+b4421	ecocyc_typed	ISS	computational	P	type I toxin (Ldr family) cell killing	PMID:12123448	2002	nearly identical LdrD peptide kills cells on overexpression; ldrB inferred toxic by sequence identity; ldrABC deletion has no phenotype
+b4030	ecocyc_typed	HMP	high_throughput	P	phenotype microarray profile	PMID:12897016	2003	Phenotype MicroArray survey of about 2000 growth conditions included a psiE deletion mutant
+b4030	ecocyc_typed	IEP	expression	P	GO:0016036	PMID:6304324	1983	psiE-lacZ induced by phosphate, carbon or nitrogen limitation; partly PhoB/PhoR-dependent and repressed by cAMP-CRP
+b4030	ecocyc_typed	IEP	expression	P	regulation by PhoB and cAMP-CRP	PMID:10986267	2000	DNase I footprints: PhoB binds two pho boxes and cAMP-CRP overlaps one in psiE promoter; dual opposite control
+b4030	ecocyc_typed	HDA	high_throughput	C	GO:0005886	PMID:15044727	2004	C-terminal reporter fusions give PsiE topology model: three transmembrane helices, cytoplasmic C terminus
+b3798	ecocyc_typed	IEP	expression	P	Hfq-modulated processing of argX-hisR-leuT-proM transcript	PMID:14622403	2003	Hfq co-immunoprecipitation microarrays: Hfq binds the leuT-containing operon and competes with RNase E processing
+b0856	ecocyc_typed	IGI	genetic	P	GO:0015847	PMID:8416922	1993	potFGHI operon sequenced; per curator all four genes expressed from plasmid needed to restore putrescine uptake in pot-deficient strain
+b0856	ecocyc_typed	IMP	genetic	P	GO:0015847	PMID:23719730	2014	plasmid potFGHI in polyamine-uptake-deficient strain gives ATP- and membrane-potential-dependent putrescine uptake, feedback-inhibited by polyamines; operon-level
+b4848	ecocyc_typed	IMP	genetic	P	translation-stress-responsive regulation of topAI expression	PMID:40439554	2025	uORF toiL controls topAI RBS hairpin; ribosome-targeting antibiotics stall ribosomes in toiL and relieve topAI repression
+b0588	ecocyc_typed	ISS	computational	F	ATP binding (ABC transporter ATPase)	PMID:1838574	1991	FepC sequence has conserved ATP-binding domains and suggests a peripheral membrane location
+b0588	ecocyc_typed	IMP	genetic	P	GO:0015685	PMID:3011753	1986	Tn5 insertion and complementation identify fepC as required for ferric enterobactin uptake; FepC 30.5 kDa membrane constituent
+b0588	ecocyc_typed	IMP	genetic	P	GO:0015685	PMID:1787794	1991	transposon and complementation analysis of fepD-fepG-fepC operon; per curator fepC insertions abolish ferric enterobactin uptake
+b1497	ecocyc_typed	ISS	computational	F	anaerobic sulfatase-maturating enzyme family (radical SAM)	PMID:16766528	2006	definition of anSME radical SAM family; YdeM a member by sequence
+b1497	ecocyc_typed	TAS	author_statement	P	not required for Cys-type sulfatase maturation	PMID:17303125	2007	ydeM and aslB ydeM knockouts still mature heterologous Cys-type sulfatase aerobically; negative result, not evidence of function
+b1497	ecocyc_typed	IEP	expression	P	repression by AraC with arabinose	PMID:24272778	2014	ChIP-chip and expression profiling: AraC binds and represses ydeNM in an arabinose-dependent manner
+b1666	ecocyc_typed	IDA	direct	F	recognition of all four valine codons	PMID:319094	1977	in vitro MS2 RNA translation: tRNA-Val with GAC anticodon (valW product class) decodes all four GUN valine codons
+b1666	ecocyc_typed	IDA	direct	F	valyl-tRNA synthetase binding	PMID:6389182	1984	title only: 13C NMR of uracil-labelled tRNA-Val dynamics and its interaction with valyl-tRNA synthetase; isoacceptor not stated
+b3851	ecocyc_typed	IDA	direct	P	GO:0000028	PMID:18784650	2008	time-resolved hydroxyl radical footprinting of 16S rRNA during 30S assembly with total 30S proteins (pooled rrs product)
+b3851	ecocyc_typed	IDA	direct	P	GO:0000028	PMID:21030658	2010	time-resolved electron microscopy maps 14 assembly intermediates of 30S subunits built on 16S rRNA (pooled rrs product)
+b3851	ecocyc_typed	IDA	direct	C	GO:0022627	PMID:16272117	2005	3.5 A crystal structures of E. coli 70S ribosome resolve 16S rRNA in the small subunit and head swivel (pooled rrs product)
+b3851	ecocyc_typed	IDA	direct	P	GO:0006413	PMID:22562136	2012	kinetics of 30S preinitiation complex assembly with IF1-3, fMet-tRNA and mRNA on purified 30S subunits (pooled rrs product)
+G0-10543	ecocyc_typed	IDA	direct	F	GO:0043565	PMID:8824609	1996	frameshift product InsAB' of IS2 detected after T7 expression and binds specific sequences in both IS2 terminal repeats
+b3943	ecocyc_typed	ISS	computational	F	drug/metabolite exporter (DME) family	PMID:11432728	2001	phylogenetic definition of the DMT superfamily places YijE in the DME family of putative metabolite exporters
+b3943	ecocyc_typed	IMP	genetic	P	response to cystine	PMID:25346166	2015	yijE overexpression relieves growth inhibition by excess cystine; yijE knockout is more cystine-sensitive
+b3943	ecocyc_typed	IEP	expression	P	response to cystine	PMID:25346166	2015	transcriptome and reporter assay: yijE expression induced by excess cystine
+b3298	ecocyc_typed	IMP	genetic	P	ribosomal subunit association and translocation	PMID:15876367	2005	rpsM-deficient strain: S13-lacking ribosomes defective in subunit association, initiation and translocation in vitro; bridge mutants reduce fidelity
+b3298	ecocyc_typed	IMP	genetic	F	tRNA binding (P site)	PMID:15308780	2004	genomic deletion of S13 C-terminal tail slows growth; purified mutant 30S subunits bind tRNA with lower affinity
+b3298	ecocyc_typed	IDA	direct	F	tRNA binding (P site)	PMID:8524654	1995	photo-crosslinking from tRNA position 47 labels S13 from the P site and weakly from the A site
+b3298	ecocyc_typed	IDA	direct	F	16S rRNA binding as S13-S19 complex	PMID:324809	1977	title only: RNA binding properties of native ribosomal protein-protein complexes isolated from E. coli ribosomes
+b1775	ecocyc_typed	IMP	genetic	P	maintenance of antibiotic tolerance during starvation	PMID:34787438	2021	ydjK deletion strain loses long-term starvation-induced antibiotic tolerance; one of ten transporter genes required
+b1775	ecocyc_typed	ISS	computational	F	sugar porter family (MFS)	PMID:9529885	1998	MFS phylogeny places YdjK in sugar porter family; classification only
+b1421	ecocyc_typed	IMP	genetic	P	GO:0050918	PMID:370826	1979	trg mutants lack taxis to ribose and galactose; Trg methylation responds to these sugars via their binding proteins
+b1421	ecocyc_typed	IMP	genetic	P	GO:0050918	PMID:8491182	1993	17 Trg point mutants in a periplasmic segment alter ribose versus galactose responses differentially
+b1421	ecocyc_typed	IMP	genetic	P	GO:0043052	PMID:1991711	1991	Trg amplified in receptorless strain acts as warm receptor: tumbling at 23 C, smooth swimming at 32 C
+b1421	ecocyc_typed	IMP	genetic	P	GO:0050919	PMID:2403544	1990	plasmid Trg in a strain lacking all four MCPs confers phenol repellent response and intracellular pH sensing
+G0-10624	ecocyc_typed	EXP	direct	P	GO:0006313	PMID:12374815	2002	IS150 InsAB shown to be the transposase; IS150 makes circular and linear intermediates; InsA loss accumulates linear forms
+G0-10624	ecocyc_typed	IMP	genetic	P	GO:0006313	PMID:1653413	1991	-1 frameshifting makes 49 kD InsAB; stem-loop mutation cuts frameshifting 80% and IS150 cointegrate formation about 100-fold
+G0-10624	ecocyc_typed	EXP	direct	P	DNA transposition	PMID:2832704	1988	IS150 discovered as a new mobile element inserting into IS1 in galOP-306::IS1 revertants; element-level observation
+b0365	ecocyc_typed	IMP	genetic	P	GO:0015734	PMID:10781534	2000	in-frame tauA deletion abolishes growth with taurine and reduces it with decanesulfonate as sulfur source; complementation confirmed
+b0365	ecocyc_typed	IMP	genetic	P	taurine utilisation as sulfur source	PMID:8808933	1996	lacZ insertions in tauABCD abolish taurine use as sulfur source; TauA has periplasmic signal peptide
+b0365	ecocyc_typed	IEP	expression	P	GO:0009970	PMID:8808933	1996	tauA-lacZ fusions expressed under sulfate starvation but not with sulfate
+b2805	ecocyc_typed	IGI	genetic	P	positive regulation of fuc operon transcription	PMID:3325779	1987	complementation analysis: fucR product activates fucPIK, fucA and fucO operons in trans
+b2805	ecocyc_typed	IMP	genetic	P	regulation of L-fucose catabolism	PMID:3005235	1986	mutation tightly linked to and probably in the fucR activator gene causes constitutive fucose permease, isomerase and kinase
+b2805	ecocyc_typed	HDA	high_throughput	F	sequence-specific DNA binding	PMID:40335485	2025	genome-wide ChIP-seq of 139 TFs maps in vivo FucR binding regions; modelled with BoltzNet
+b1372	ecocyc_typed	ISS	computational	F	prophage tail fiber protein	PMID:16397293	2006	K-12 annotation snapshot assigns stfR as Rac prophage side tail fiber by sequence
+b1372	ecocyc_typed	HDA	high_throughput	F	protein self-association	PMID:14973045	2004	genome-wide lambda repressor fusion selection recovered a StfR interacting sequence tag (homotypic interaction)
+b1372	ecocyc_typed	HEP	expression	P	response to zinc	PMID:15659689	2005	chemostat microarrays: stfR expression decreased after ZnSO4 addition
+b2907	ecocyc_typed	IMP	genetic	P	GO:0006744	PMID:4572721	1973	ubiH mutants lack ubiquinone and accumulate 2-octaprenyl-6-methoxyphenol, placing UbiH at the C4-hydroxylation step
+b2907	ecocyc_typed	IMP	genetic	P	response to visible light	PMID:1339425	1992	visB (ubiH) mutant killed by visible light due to accumulated precursor; earlier ubi blocks suppress; flavin monooxygenase homology
+b2907	ecocyc_typed	IPI	interaction	F	Ubi complex (metabolon) member	PMID:30686758	2019	seven Ubi proteins including UbiH purified as a 1 MDa soluble Ubi complex from cytoplasmic extracts that synthesises ubiquinone
+b1940	ecocyc_typed	ISS	computational	F	FliI binding; negative regulation of ATPase activity	PMID:10998179	2000	Salmonella: purified FliH dimer forms (FliH)2FliI complex and lowers FliI ATPase about 10-fold
+b1940	ecocyc_typed	ISS	computational	F	FliN binding	PMID:17002279	2006	Salmonella: FliH binds C-ring protein FliN (KD 110 nM) and is required to localise FliI to the C ring
+b1940	ecocyc_typed	ISS	computational	F	FlhA and FlhB cytoplasmic domain binding	PMID:12135374	2002	Salmonella: affinity chromatography and FRET show FliH binds FlhA(C) and FlhB(C) of the export apparatus
+b1940	ecocyc_typed	ISS	computational	P	bacterial-type flagellum protein export	PMID:10712687	2000	Salmonella: excess FliH inhibits motility and hook export, relieved by co-overproduced FliI; affinity blotting interactions
+b2404	ecocyc_typed	IGI	genetic	P	GO:0006412	PMID:8654380	1996	plasmid lysV raises tRNA-Lys and suppresses pth(Ts); lysV-to-supN conversion aggravates pth growth defect, rescued by plasmid lysV
+b2404	ecocyc_typed	IGI	genetic	P	GO:0006412	PMID:16540595	2006	plasmid lysV (not other tRNA genes) keeps pth(Ts) cells viable at 41 C by maintaining charged tRNA-Lys
+G0-10546	ecocyc_typed	IDA	direct	F	GO:0043565	PMID:8824609	1996	frameshift product InsAB' of IS2 detected after T7 expression and binds specific sequences in both IS2 terminal repeats
+b2645	ecocyc_typed	IGI	genetic	P	negative regulation of toxin YpjF	PMID:14594833	2003	coexpression of upstream yfjZ restored growth inhibited by ectopic ypjF; antitoxin lowered toxin protein level without detectable binding
+b2645	ecocyc_typed	IEP	expression	P	regulation by MqsR/MqsA	PMID:38206055	2024	single-cell transcriptomics: yfjXY ypjJ yfjZF operon induced by MqsR activation under stress; MqsA binds operon promoter
+b1754	ecocyc_typed	ISS	computational	F	ABC transporter substrate-binding protein	PMID:18634750	2008	bioinformatic inventory of E. coli ABC transporters lists YnjBCD with YnjB as predicted binding protein
+b1754	ecocyc_typed	ISS	computational	C	signal peptide (predicted periplasmic)	PMID:19054114	2009	review of computational envelope-proteome predictions; per curator YnjB has a predicted signal peptide
+b2156	ecocyc_typed	IMP	genetic	P	GO:1903401	PMID:1315732	1992	thialysine-resistant lysP::TnphoA mutant lacks lysine-specific transport; plasmid lysP restores it
+b2156	ecocyc_typed	IMP	genetic	P	negative regulation of cadBA transcription	PMID:8195083	1994	lysP insertion gives lysine-independent cadA-lacZ expression; plasmid lysP makes cadA-lacZ uninducible
+b2156	ecocyc_typed	IGI	genetic	P	negative regulation of CadC activity	PMID:18086202	2008	CadC transmembrane and point mutants become lysine-independent and resistant to LysP overproduction repression
+b2156	ecocyc_typed	IPI	interaction	F	CadC binding	PMID:24056175	2014	in vivo LysP-CadC association modulated by lysine and pH; LysP Asp275/Asp278 and CadC Arg265/Arg268 mediate contact
+b2156	ecocyc_typed	IDA	direct	C	GO:0005886	PMID:7551055	1995	30 lacZ/blaM fusions give LysP topology: 12 transmembrane segments, N and C termini cytoplasmic
+b1645	ecocyc_typed	ISS	computational	F	aromatic acid exporter family	PMID:26546518	2016	TCDB lists YdhK (O157:H7) as uncharacterised ArAE family member; classification only
+b1645	ecocyc_typed	HMP	high_throughput	P	candidate transport substrates (untargeted metabolomics)	PMID:38535289	2024	knockout versus overexpression metabolomics of 26 transporters; per curator candidate substrates found for YdhK
+b3855	ecocyc_typed	IDA	direct	F	binding of specific 50S ribosomal proteins	PMID:4553097	1972	title only: specific protein binding sites mapped on purified rRNA of the large subunit (pooled rrn products)
+b3855	ecocyc_typed	IDA	direct	P	GO:0000027	PMID:3298242	1987	in vitro 50S reconstitution from rRNAs and proteins completes the assembly map (pooled rrn products)
+b3855	ecocyc_typed	IDA	direct	P	GO:0000027	PMID:27912064	2016	cryo-EM of 13 in vivo 50S assembly intermediates containing rRNA blocks (pooled rrn products)
+b3855	ecocyc_typed	IDA	direct	C	GO:0022625	PMID:16272117	2005	3.5 A crystal structures of E. coli 70S ribosome resolve 5S rRNA in the large subunit (pooled rrf product)
+b4836	ecocyc_typed	IMP	genetic	P	cellular response to nitrogen starvation	PMID:36062564	2022	glnZ deletion delays outgrowth from nitrogen starvation; immunoblots and fusions confirm GlnZ represses glnP and sucA
+b4836	ecocyc_typed	IEP	expression	P	regulation by NtrC and RNase III	PMID:36062564	2022	GlnZ processed from glnA 3' UTR under ammonium limitation; levels set by NtrC transcription and RNase III cleavage
+b4836	ecocyc_typed	HDA	high_throughput	F	mRNA base pairing (RIL-seq targets)	PMID:38142457	2024	Hfq RIL-seq across nitrogen starvation; per curator GlnZ-RNA interactions in all four conditions with new targets
+b4836	ecocyc_typed	HEP	expression	P	small RNA detection	PMID:15718303	2005	cloning screen of 30-65 nt RNAs detects 3' UTR-derived small RNAs; per curator includes GlnZ region
+b2770	ecocyc_typed	IMP	genetic	P	MazF-mediated cell death	PMID:19282968	2009	YgcR still made after MazF induction; ygcR deletion lets most cells survive DNA damage, like mazEF deletion
+b2770	ecocyc_typed	ISS	computational	P	electron transfer subsystem (genome context)	PMID:21775308	2011	genome-context method groups ygcR with fixAB, ydiQR, ygcQ as putative electron transfer subsystem
+b3876	ecocyc_typed	IMP	genetic	P	sulfoquinovose catabolic process	PMID:24463506	2014	per curator: yihO deletion strain cannot grow on sulfoquinovose as sole carbon source; part of sulfoglycolysis cluster
+b3876	ecocyc_typed	ISS	computational	F	GPH cation symporter family	PMID:8830272	1996	GPH transporter family definition; YihO placed in family by sequence
+b0407	ecocyc_typed	IPI	interaction	F	SecF binding	PMID:12068816	2002	co-purification of SecDF-YajC-YidC complex at chromosomal levels; YajC interacts only with SecF while YidC binds SecD and SecF
+b0407	ecocyc_typed	IDA	direct	P	GO:0043952	PMID:9184221	1997	purified SecDF-YajC complex associates with SecYEG and supports SecYE translocation by aiding SecA insertion cycles; complex-level
+b0407	ecocyc_typed	IDA	direct	C	GO:0005886	PMID:21235483	2011	purified YajC has mixed alpha/beta fold; cysteine accessibility shows cytoplasmic C terminus; C-terminal domain forms a trimer
+b0407	ecocyc_typed	TAS	author_statement	P	not required for protein export	PMID:7507921	1994	yajC mutations recombined onto chromosome show yajC is neither essential nor a sec gene; negative result, not evidence of function
+b3327	ecocyc_typed	IMP	genetic	P	GO:0015628	PMID:11118204	2000	in hns mutants, plasmid-cloned gsp secreton genes (including gspF) promote secretion of endogenous chitinase ChiA; operon-level
+b3327	ecocyc_typed	IMP	genetic	P	type II secretion pseudopilus assembly	PMID:12754241	2003	high-level expression of the endogenous gsp secreton genes produces bundled surface pili of pseudopilin GspG; operon-level
+b1505	ecocyc_typed	IMP	genetic	P	negative regulation of biofilm formation	PMID:25316676	2015	GeneMANIA network predictions with assays; per curator ydeT mutant forms more biofilm
+b1505	ecocyc_typed	IMP	genetic	P	growth in minimal medium (fimbrial operon deletion)	PMID:33863704	2021	deletion of each of 12 chaperone-usher operons, including ydeQRST, improved growth in M9 medium; operon-level
+b0748	ecocyc_typed	TAS	author_statement	-	-	PMID:11252717	2001	summary papers reviewed; no experimental data for this gene
+b1725	ecocyc_typed	ISS	computational	F	fructosamine 3-kinase family	PMID:17681011	2007	YniA is an FN3K homologue; purified YniA showed no activity on ribulosamines, erythrulosamines or other tested substrates
+b2306	ecocyc_typed	ISS	computational	F	ATP binding (ABC domain)	PMID:9593292	1998	genome inventory of E. coli ABC proteins classifies HisP as ATP-binding subunit of a binding-protein-dependent uptake system
+b2306	ecocyc_typed	ISS	computational	F	interaction with periplasmic binding proteins HisJ and LAO	PMID:6273842	1981	Salmonella typhimurium: HisJ and LAO (ArgT) binding proteins interact with the common membrane P protein (HisP)
+b2306	ecocyc_typed	HEP	expression	P	regulation by NtrC	PMID:11121068	2000	DNA microarrays of glnL(Up) versus ntrC null; per curator histidine transporter operon in NtrC regulon under nitrogen limitation
+b1226	ecocyc_typed	IDA	direct	F	nitrate reductase molybdenum cofactor insertion chaperone activity	PMID:9632249	1998	purified NarJ-6His activates the inactive NarGH complex from narJ strain in vitro; no Moco in NarGH without NarJ (EPR, ICPES)
+b1226	ecocyc_typed	IDA	direct	F	NarG N-terminal peptide binding	PMID:20236317	2010	ITC, NMR and BIAcore: purified NarJ binds helical NarG(1-15) peptide by hydrophobic contacts with a conformational change
+b1226	ecocyc_typed	IPI	interaction	F	NarG binding	PMID:16286471	2006	NarJ binds two distinct sites on apo-NarG, one blocking membrane anchoring and one for molybdenum cofactor insertion
+b1226	ecocyc_typed	IGI	genetic	P	nitrate reductase A assembly	PMID:1545706	1992	in a nar-null background, NarGH is active only when delta (NarJ) polypeptide is co-produced
+b1226	ecocyc_typed	IMP	genetic	P	nitrate reductase A assembly	PMID:17442677	2007	EPR of assembly intermediates: without NarJ, NarGH lacks Moco and FS0 cluster and NarI heme b matures incompletely
+b1071	ecocyc_typed	IMP	genetic	P	protection of FliA from Lon-dependent proteolysis	PMID:17537210	2007	E. coli FliA is degraded mainly by Lon; FlgM protects FliA, and FliA proteolysis rises as FlgM is secreted or mutated
+b1071	ecocyc_typed	IPI	interaction	F	FliA (sigma 28) binding	PMID:17329813	2007	crystals of E. coli sigma 28 in complex with the C-terminal sigma 28-binding region of FlgM diffract to 2.7 A
+b1071	ecocyc_typed	ISS	computational	F	sigma factor antagonist activity	PMID:9095196	1997	NMR of FlgM-sigma 28 complex (source organism not stated, likely Salmonella): C-terminal half of FlgM folds on binding
+b1428	ecocyc_typed	ISS	computational	C	predicted outer membrane beta-barrel	PMID:12192075	2002	beta-barrel finder program; per curator YdcK weakly similar to Chlamydophila PMP6
+b1428	ecocyc_typed	HGI	high_throughput	P	genetic interactions with DNA recombination genes	PMID:26774489	2016	systematic synthetic genetic interaction screens of genome integrity genes; per curator ydcK aggravating with recombination genes
+b3761	ecocyc_typed	IDA	direct	F	tryptophan tRNA aminoacylation (substrate of TrpRS)	PMID:1721699	1991	transcripts of the sole tRNA-Trp with G73 or anticodon changes lose tryptophan charging; A1-U72 weak determinant
+b0408	ecocyc_typed	IMP	genetic	P	GO:0043952	PMID:8313900	1994	secD null mutant is cold-sensitive, barely viable and export-defective; SecDF overexpression stimulates translocation and export of signal-sequence mutants
+b0408	ecocyc_typed	IMP	genetic	P	proton motive force-stimulated protein translocation	PMID:8112309	1994	inverted vesicles depleted of SecD/F translocate preMBP 5-fold slower and fail to maintain a proton gradient
+b0408	ecocyc_typed	IMP	genetic	P	GO:0043952	PMID:16077136	2005	deleting the large first periplasmic loop of SecD keeps SecD-SecF interaction but impairs protein translocation
+b0408	ecocyc_typed	IPI	interaction	F	BAM complex binding	PMID:33146611	2020	holo-translocon contacts the BAM complex through periplasmic domains of SecDF and YidC, supporting OMP maturation
+b0408	ecocyc_typed	ISS	computational	F	proton channel activity (SecDF)	PMID:21562494	2011	Thermus thermophilus SecDF crystal structure and electrophysiology: proton conduction drives ATP-independent translocation step
+b3928	ecocyc_typed	IMP	genetic	P	GO:0043093	PMID:18394147	2008	zapB deletion delays division with ectopic Z rings; synthetic sick with ftsZ84; ZapB-GFP at midcell, two-hybrid with FtsZ; coiled-coil dimer
+b3928	ecocyc_typed	IPI	interaction	F	ZapA binding	PMID:20487275	2010	bacterial two-hybrid and in vitro assays show direct ZapA-ZapB interaction; ZapA recruits ZapB to inner face of Z ring
+b3928	ecocyc_typed	IPI	interaction	F	ZapA binding	PMID:22056926	2012	sedimentation assays: ZapB binds ZapA strongly via its N terminus and reduces ZapA-FtsZ interaction in vitro
+b3928	ecocyc_typed	IPI	interaction	F	MatP binding	PMID:22580828	2012	specific MatP-ZapB interaction anchors the Ter macrodomain at midcell
+b3928	ecocyc_typed	IMP	genetic	P	division site positioning	PMID:25101671	2014	in Min/SlmA-deficient cells, removing ZapB reduces accuracy of Z-ring positioning over the nucleoid centre
+b2142	ecocyc_typed	IMP	genetic	P	response to 3-hydroxypropionate (export)	PMID:33149261	2020	E. coli W: yohJK deletion lowers 3-HP tolerance, complementation restores it; yohJK overexpression lowers intracellular 3-HP; operon-level
+b2142	ecocyc_typed	HDA	high_throughput	C	GO:0005886	PMID:15919996	2005	global C-terminal PhoA/GFP fusion topology; per curator YohK C terminus periplasmic, six transmembrane segments
+b3757	ecocyc_typed	TAS	author_statement	-	-	PMID:11252717	2001	summary papers reviewed; no experimental data for this gene
+b2814	ecocyc_typed	IDA	direct	F	methionyl-tRNA formyltransferase binding (substrate)	PMID:9843487	1998	2.8 A crystal structure of E. coli MTF bound to formyl-Met-tRNAfMet; enzyme splits the C1-A72 mismatch (pooled initiator tRNA)
+b2814	ecocyc_typed	IMP	genetic	P	GO:0006413	PMID:8460138	1993	engineered tRNAs show initiator function needs formylation (C1-A72 mismatch) and P-site binding (three G-C pairs); defines initiator tRNA features
+b2814	ecocyc_typed	IDA	direct	C	initiator tRNA tertiary structure	PMID:6157105	1980	crystal structure of E. coli tRNAfMet shows distinct anticodon loop folding versus yeast tRNAPhe (pooled initiator tRNA)
+b2008	ecocyc_typed	HDA	high_throughput	C	GO:0005886	PMID:15919996	2005	global C-terminal PhoA/GFP fusion topology: YeeA inner membrane, six transmembrane segments, cytoplasmic C terminus
+b2008	ecocyc_typed	ISS	computational	F	aromatic acid exporter family (FusC)	PMID:26546518	2016	TCDB renames YeeA as FusC in the aromatic acid exporter family; classification only
+b3900	ecocyc_typed	ISS	computational	F	PTS enzyme IIA (fructose/mannitol type)	PMID:8019415	1994	genome sequence analysis: ORFf147 (FrvA) resembles fructose- and mannitol-specific PTS IIA; pairs with IIBC FrvB
+b3240	ecocyc_typed	IMP	genetic	P	response to p-hydroxybenzoic acid (efflux)	PMID:15489430	2004	yhcP (aaeB) mutant hypersensitive to pHBA; yhcQ plus yhcP necessary and sufficient to suppress yhcS mutant hypersensitivity
+b3240	ecocyc_typed	IEP	expression	P	response to aromatic carboxylic acids	PMID:15489430	2004	aaeXAB (yhcRQP) induced by pHBA and other aromatic carboxylic acids via LysR regulator AaeR (YhcS)
+b3240	ecocyc_typed	ISS	computational	F	putative efflux transporter (PET) family	PMID:10939244	2000	transporter family analysis places AaeB (YhcP) in the PET family often paired with membrane fusion proteins
+b3271	ecocyc_typed	ISS	computational	F	ATP binding (ABC domain)	PMID:9593292	1998	genome inventory of E. coli ABC proteins: YhdZ has conserved ABC motifs, predicted ATPase of a polar amino acid transporter
+b3271	ecocyc_typed	HEP	expression	P	regulation by NtrC	PMID:11121068	2000	DNA microarrays of glnL(Up) versus ntrC null; per curator yhdWXYZ in NtrC regulon
+b3271	ecocyc_typed	HMP	high_throughput	P	response to glycine	PMID:40527878	2025	genome-wide Tn5 promoter-activation screen; per curator activation of yhdWXYZ transporter increased glycine resistance
+b1339	ecocyc_typed	TAS	author_statement	P	proposed regulator of abgABT	PMID:9829935	1998	p-aminobenzoyl-glutamate utilisation mutations map in abgR-abgA region; authors propose LysR-type AbgR regulates abg operon
+b1339	ecocyc_typed	HMP	high_throughput	P	long-term survival in soil	PMID:39905026	2025	soil survival screen of 294 transcription regulator deletion strains; per curator abgR deletion cut long-term viability below 1%
+b1312	ecocyc_typed	ISS	computational	F	ABC transporter membrane component	PMID:18634750	2008	bioinformatic inventory of ABC transporters assigns YcjP as membrane subunit of YcjNOPV
+b1312	ecocyc_typed	ISS	computational	F	glucoside uptake (predicted)	PMID:26546518	2016	TCDB lists YcjNOPV as putative glucoside uptake ABC system; classification only
+b3174	ecocyc_typed	IMP	genetic	P	GO:0006412	PMID:15951035	2005	secG-leuU disruptant inviable without plasmid secG-leuU while secG is dispensable: leuU is essential and co-transcribed with secG
+b3174	ecocyc_typed	IMP	genetic	F	translation of leucine CUU and CUC codons	PMID:16236318	2005	overexpressed tRNA-Leu(GAG) changes Leu-tRNA charging under Leu limitation; CUU codon shown read also by tRNA-Leu(UAG)
+b4444	ecocyc_typed	IMP	genetic	P	negative regulation of outer membrane protein genes	PMID:16359331	2006	high-level OmrA (RygA) expression lowers cirA, fecA, fepA and ompT; omrA transcription activated by EnvZ-OmpR
+b4444	ecocyc_typed	IDA	direct	F	mRNA base pairing (ompT, cirA, ompR)	PMID:18953042	2008	OmrA 5' end pairs directly with ompT and cirA translation initiation regions; 5' mutation abolishes control; ompR is a direct target
+b4444	ecocyc_typed	IDA	direct	F	mRNA base pairing (csgD 5' UTR)	PMID:20407422	2010	OmrA binds csgD 5' UTR far upstream of RBS, inhibits CsgD translation in vitro; overexpression blocks curli
+b4444	ecocyc_typed	IDA	direct	F	mRNA base pairing (dgcM)	PMID:30833291	2019	OmrA inhibits dgcM translation in vitro after Hfq unfolds an inhibitory mRNA structure; structure mapping supports pairing
+b4444	ecocyc_typed	IMP	genetic	P	negative regulation of flagellum-dependent motility	PMID:22925049	2012	OmrA negatively regulates motility and flhDC expression by pairing with the flhDC 5' UTR
+b4270	ecocyc_typed	IEP	expression	P	stringent control of transcription	PMID:2448476	1987	leuX transcription under stringent and growth-rate control, repressed by ppGpp in vitro; mature tRNA level stays constant
+b1542	ecocyc_typed	HMP	high_throughput	P	persister formation (tosufloxacin)	PMID:33117736	2020	Keio library screen with 18 h tosufloxacin: ydfI deletion mutant fails to form tolerant persisters
+b2789	ecocyc_typed	ISS	computational	F	hexaric acid transporter (predicted)	PMID:9772162	1998	genome analysis of D-glucarate/galactarate pathway assigns gudP as one of two hexaric acid transporters, in gudPD unit
+b2789	ecocyc_typed	IEP	expression	P	induction by galactarate, D-glucarate and D-glycerate	PMID:10762278	2000	gudP-lacZ induced by galactarate, glucarate or glycerate; expression depends on regulator SdaR (CdaR)
+b0984	ecocyc_typed	ISS	computational	P	capsule polysaccharide biosynthetic process	PMID:16030220	2005	enteropathogenic E. coli O127:H6: ymcD-containing G4C operon required for O-antigen capsule; operon silent in K-12 owing to IS1 at promoter
+b3325	ecocyc_typed	IMP	genetic	P	GO:0015628	PMID:11118204	2000	in hns mutants, plasmid-cloned gsp secreton genes (including gspD) promote secretion of endogenous chitinase ChiA; operon-level
+b3325	ecocyc_typed	IMP	genetic	P	type II secretion pseudopilus assembly	PMID:12754241	2003	high-level expression of the endogenous gsp secreton genes produces bundled surface pili of pseudopilin GspG; operon-level
+b3139	ecocyc_typed	ISS	computational	F	PTS enzyme IIC (mannose family)	PMID:8932697	1996	aga gene cluster sequence analysis: agaC encodes a IIC homologue of the mannose PTS permease
+b3139	ecocyc_typed	IGI	genetic	P	galactosamine transport (PTS)	PMID:10931310	2000	plasmid agaF (IIA from E. coli C) makes K-12 Gam+, implying functional chromosomal AgaBCD galactosamine PTS
+b3139	ecocyc_typed	IEP	expression	P	repression by AgaR	PMID:14731281	2004	aga promoters induced by GalNAc or GalN and repressed by AgaR, which binds upstream sites in DNase I footprints
+b3136	ecocyc_typed	IMP	genetic	P	galactosamine catabolic process	PMID:22711537	2012	genetic analysis in E. coli shows AgaS, not AgaI, is the main galactosamine-6-phosphate deaminase; Shewanella AgaS assayed in vitro
+b3136	ecocyc_typed	IMP	genetic	P	N-acetylgalactosamine catabolic process	PMID:23634833	2013	E. coli O157:H7 and C: agaS knockout blocks growth on GalNAc and GalN
+b3136	ecocyc_typed	IEP	expression	P	repression by AgaR	PMID:14731281	2004	agaS promoter induced by GalNAc or GalN, repressed by AgaR binding in DNase I footprints
+b3136	ecocyc_typed	ISS	computational	F	sugar isomerase (SIS) family	PMID:10931310	2000	aga cluster in E. coli B, C, EC3132: agaS predicted to encode an isomerase in the GalNAc/GalN pathway
+b3188	ecocyc_typed	IMP	genetic	P	positive regulation of mal gene expression	PMID:1534062	1992	nlp (sfsB) overexpression activates mal expression in cya crp*1 strain; nlp::luxAB disruption viable and transcribed
+b3188	ecocyc_typed	ISS	computational	F	Ner-like DNA-binding protein	PMID:2670911	1989	nlp cloned and sequenced: product 62-63% identical to phage Mu and D108 Ner repressors with presumed DNA-binding region
+b3188	ecocyc_typed	HDA	high_throughput	F	sequence-specific DNA binding	PMID:40335485	2025	genome-wide ChIP-seq of 139 TFs maps in vivo SfsB binding regions; modelled with BoltzNet
+b0752	ecocyc_typed	IDA	direct	F	GO:0005385	PMID:19039702	2008	113Cd solid-state NMR of ZitB in native membranes and uptake in ZitB proteoliposomes: transports Zn, Cd, Ni and Cu
+b0752	ecocyc_typed	IMP	genetic	P	GO:0071577	PMID:11443104	2001	plasmid zitB makes zntA mutant more zinc-resistant and lowers 65Zn accumulation; zitB induced by zinc
+b0752	ecocyc_typed	IMP	genetic	P	zinc ion homeostasis	PMID:22459916	2012	genetically encoded zinc sensor: free zinc rises faster after zinc shock in zitB deletion; zitB mRNA constant
+b0752	ecocyc_typed	ISS	computational	F	cation diffusion facilitator family	PMID:9075641	1997	CDF family definition; ZitB (YbgR) member by sequence with six transmembrane segments
+b0746	ecocyc_typed	IDA	direct	F	recognition of all four valine codons	PMID:319094	1977	in vitro MS2 RNA translation: tRNA-Val with cmo5UAC anticodon (valZ product class) decodes all four GUN valine codons
+b0746	ecocyc_typed	IDA	direct	F	valyl-tRNA synthetase binding	PMID:6389182	1984	title only: 13C NMR of uracil-labelled tRNA-Val dynamics and interaction with valyl-tRNA synthetase; isoacceptor not stated
+b3391	ecocyc_typed	IMP	genetic	P	DNA catabolic process (DNA as nutrient)	PMID:16707682	2006	eight com gene homologues including hofQ required to use extracellular DNA as sole carbon source and for stationary-phase fitness
+b3391	ecocyc_typed	IMP	genetic	P	DNA catabolic process (DNA as nutrient)	PMID:11591672	2001	per curator: hofQ mutant cannot grow on DNA as sole carbon source and loses stationary-phase competition
+b3391	ecocyc_typed	TAS	author_statement	P	not required for spontaneous plasmid transformation	PMID:19011021	2009	hofQ inactivation does not affect plasmid transformation on agar plates; negative result
+b0815	ecocyc_typed	IMP	genetic	P	osmoregulated periplasmic glucan phosphoethanolamine substitution	PMID:24228245	2013	OPGs from opgB opgC opgE triple mutant lack phosphoethanolamine present in opgB opgC double mutant
+b1083	ecocyc_typed	ISS	computational	C	flagellar hook-filament junction	PMID:3546266	1987	Salmonella typhimurium: immunogold places HAP3 (FlgL) at hook-filament junction, 10-40 copies per flagellum
+b3696	ecocyc_typed	HEP	expression	P	response to multiple stresses	PMID:36144394	2022	meta-analysis of MG1655 transcriptomes: yidX upregulated under heat, cold, oxidative, nitrosative and antibiotic stress
+b1305	ecocyc_typed	IMP	genetic	P	positive regulation of psp operon transcription	PMID:1717346	1991	PspB with PspC activates sigma 54-dependent psp expression, likely by antagonising PspA; PspB enhances but is not essential
+b1305	ecocyc_typed	IPI	interaction	F	PspA binding	PMID:12562786	2003	in vivo cross-linking shows PspA interacts with PspB and PspC; affinity chromatography: PspB binds PspA only with PspC
+b1305	ecocyc_typed	IMP	genetic	P	protein transport across membrane	PMID:8598199	1996	prePhoE translocation retarded in pspB mutant as in pspA mutant; plasmid PspA complements
+b1305	ecocyc_typed	IGI	genetic	P	antitoxin activity against PspC	PMID:14594833	2003	per curator: ectopic pspC inhibits growth and co-expression of pspB restores it; antitoxins lowered toxin levels
+b1305	ecocyc_typed	IMP	genetic	P	response to organic solvent	PMID:9493373	1998	multicopy psp operon improves survival of sudden n-hexane exposure; operon-level
+b3047	ecocyc_typed	ISS	computational	F	fimbrial chaperone / outer membrane beta-barrel (predicted)	PMID:12192075	2002	beta-barrel finder retrieved YqiH; per curator similarity to fimbrial chaperones
+b3047	ecocyc_typed	IMP	genetic	P	growth in minimal medium (fimbrial operon deletion)	PMID:33863704	2021	deletion of each of 12 chaperone-usher operons, including ygiL-yqiGHI, improved growth in M9 medium; operon-level
+b2550	ecocyc_typed	ISS	computational	F	NagC/ROK family transcription factor	PMID:35880217	2022	sequence analysis of 58 poorly characterised E. coli TFs places YphH in NagC family; per curator yphH transcription responds to nitric oxide
+b1047	ecocyc_typed	IMP	genetic	P	osmoregulated periplasmic glucan succinylation	PMID:10368134	1999	Tn5 mdoC (opgC) mutant in mdoB background makes OPGs lacking succinyl residues; mdoC encodes a membrane protein
+b1047	ecocyc_typed	ISS	computational	F	acyltransferase-3 family (OPG succinyltransferase)	PMID:26790533	2016	Dickeya dadantii OpgC required for OPG succinylation; identified by similarity to E. coli OpgC (10 TM segments, acyltransferase domain)
+b1930	ecocyc_typed	ISS	computational	F	RNA binding (predicted from IF3-like fold)	PMID:11854485	2002	NMR structural proteomics: YedF has two-layer alpha-beta sandwich resembling translation initiation factor 3; function inferred from fold
+b1930	ecocyc_typed	TAS	author_statement	P	not required for molybdenum cofactor biosynthesis	PMID:23281480	2013	TusA pleiotropy study; per curator YedF, despite TusA similarity, does not act in Moco assembly; negative result
+b2237	ecocyc_typed	IEP	expression	P	response to weak acid (internal pH)	PMID:2954947	1987	ina Mu d lacZ fusions induced about 10-fold by 20 mM benzoate, which lowers internal pH
+b2237	ecocyc_typed	IEP	expression	P	response to weak acid (internal pH)	PMID:1537798	1992	inaA1::lac expression correlates with intracellular pH drop by benzoate, salicylate, dinitrophenol; inversely related to temperature
+b2237	ecocyc_typed	IEP	expression	P	regulation by MarA and SoxS	PMID:7928997	1994	inaA1::lacZ elevated 10-20-fold by marR mutations, marA overexpression, salicylate, and soxRS constitutive mutants or paraquat
+b2886	ecocyc_typed	TAS	author_statement	P	not required for formate-dependent urate degradation	PMID:30885932	2019	formate-dependent uric acid degradation pathway study; per curator ygfS has no role; negative result
+b2589	ecocyc_typed	IDA	direct	F	binding of specific 50S ribosomal proteins	PMID:4553097	1972	title only: specific protein binding sites mapped on purified 23S rRNA (pool of all seven rrl copies)
+b2589	ecocyc_typed	IDA	direct	P	GO:0000027	PMID:9813114	1998	T7 transcripts of each 23S rRNA domain reconstituted with 50S proteins reveal two assembly centres (pooled rrl product)
+b2589	ecocyc_typed	IDA	direct	F	tRNA binding (A, P and E sites)	PMID:8524654	1995	photo-crosslinks from tRNA position 47 mapped to specific 23S rRNA regions at A, P and E sites (pooled rrl product)
+b2589	ecocyc_typed	IDA	direct	F	5S rRNA binding	PMID:4568456	1972	title only: partial localisation of the 5S rRNA binding site on 23S rRNA (pooled rrl product)
+b1574	ecocyc_typed	IMP	genetic	P	negative regulation of cell division	PMID:2477663	1989	division inhibition by DicF requires transcription of a short untranslated stretch, acts in trans, independent of other dic genes
+b1574	ecocyc_typed	IMP	genetic	P	negative regulation of ftsZ translation	PMID:1372677	1992	53-nt DicF RNA blocks division by inhibiting ftsZ mRNA translation; complementary to ftsZ ribosome-binding region
+b1574	ecocyc_typed	IGI	genetic	F	mRNA base pairing (ftsZ, xylR, pykA)	PMID:27822514	2016	genetic analyses with DicF variants show direct base pairing with ftsZ, xylR and pykA mRNAs repressing translation
+b1574	ecocyc_typed	IMP	genetic	P	negative regulation of manX translation	PMID:29294046	2018	DicF represses manX translation by recruiting Hfq to a site near the RBS, like SgrS
+b1574	ecocyc_typed	IDA	direct	F	Hfq binding	PMID:21510661	2011	double filter retention assays: DicF binds purified Hfq on its proximal face with uniform high affinity among nine sRNAs
+b3852	ecocyc_typed	IDA	direct	F	isoleucyl-tRNA synthetase binding	PMID:8199246	1993	15N-1H NMR of tRNA-Ile1 (GAU, ileT/ileU/ileV class) with IleRS maps contacts in anticodon stem, acceptor-T junction and D stem
+b2652	ecocyc_typed	TAS	author_statement	-	-	PMID:11252717	2001	summary papers reviewed; no experimental data for this gene (cited NMR work concerns tRNA-Ile1, not tRNA-Ile2)
+b3278	ecocyc_typed	IEP	expression	P	stringent control of rrnD P1 promoter	PMID:21798983	2011	rrnD P1, the only GTP-initiating rrn P1 promoter, is reduced much less by amino acid starvation via ppGpp/DksA
+b3278	ecocyc_typed	IDA	direct	C	GO:0022627	PMID:4551094	1972	title only: 5' and 3' ends of 16S rRNA in RNase T1-treated 30S subunits characterised (pooled rrs product)
+b2194	ecocyc_typed	IMP	genetic	P	GO:0017004	PMID:9914305	1999	ccmH deletion abolishes c-type cytochrome maturation; N-terminal periplasmic CXXC domain required, both cysteines needed aerobically
+b2194	ecocyc_typed	IMP	genetic	P	GO:0017004	PMID:7635817	1995	ccmA-H deletion mutant cannot mature indigenous or foreign c-type cytochromes under anaerobic respiration; cluster-level
+b2194	ecocyc_typed	IPI	interaction	F	CcmF binding	PMID:19629033	2009	purified CcmFH complex with trapped haem; CcmF is a cytochrome b acting as quinol:haem oxidoreductase in vitro
+b2194	ecocyc_typed	IGI	genetic	P	GO:0017004	PMID:24397552	2014	CcmF, CcmG and CcmH alone form holocytochromes c without CcmABCDE, showing CcmFH is the synthetase
+b3540	ecocyc_typed	ISS	computational	F	ATP binding (ABC transporter ATPase)	PMID:7536291	1994	dpp operon sequenced; DppF has conserved ATP-binding motifs and Opp/Spo0K homologues
+b2692	ecocyc_typed	TAS	author_statement	-	-	PMID:11252717	2001	summary papers reviewed; no experimental data for this gene
+b1331	ecocyc_typed	ISS	computational	P	transcription activation by IS5 in trans	PMID:1311089	1992	IS5 insertions near bgl promoter enhance transcription; requires ins5A product from an intact IS5 copy in trans; insH4 copy not tested
+b1331	ecocyc_typed	ISS	computational	F	transposase (IS5)	PMID:6269958	1981	IS5 sequence: one ORF spanning element encodes 338-aa protein; target site consensus CTAG-like; copy not insH4
+b1331	ecocyc_typed	ISS	computational	F	IS5 ins5A protein synthesis	PMID:2846516	1988	IS5 5A protein (InsH) synthesised in vitro and in maxicells from cloned IS5; element-level, insH4 copy not identified
