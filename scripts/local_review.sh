@@ -83,8 +83,11 @@ if [ ${#parts[@]} -le 1 ] && [ "$(date +%u)" != 1 ]; then
 fi
 task=$(IFS=';'; echo "${parts[*]}" | sed 's/;/, then /g')
 echo "$backlog papers waiting, $todo genes need evidence work; running Claude: $task"
-claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do not commit or push; this script does that." \
+# Unattended run: the session ends when Claude's turn ends, so no background helper
+# agents (their results would be lost); Claude must finish the whole task itself.
+claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do all the work yourself in this session: do not start subagents or background tasks, and do not end your turn until every listed paper and gene in scope is done and summarize.py has run. Do not commit or push; this script does that." \
   --permission-mode acceptEdits \
+  --disallowedTools "Task,Agent" \
   --allowedTools "Bash(python3:*),Bash(python:*),Bash(curl:*),Bash(git status:*),Bash(git diff:*),Read,Write,Edit,Glob,Grep,WebFetch" \
   --max-turns 800
 python3 scripts/summarize.py
