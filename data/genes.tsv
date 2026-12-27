@@ -203,7 +203,7 @@ b1842	holE		EG11505	Genes	DNA polymerase III subunit &theta;	well_characterized	
 b1200	dhaK	ycgT;dhaK1	G6627	Genes	dihydroxyacetone kinase subunit K	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	9	4	8	1	10	12	1	19	0	0	
 b1832	msrC	yebR	G7005	Unclassified-Genes	free methionine-(R)-sulfoxide reductase	well_characterized	partial	annotated	direct evidence for a specific molecular function	direct	8	0	0	0	4	5	0	10	1	1	2026-12-21
 b1927	amyA	yedC	EG11387	Genes		well_characterized	partial	annotated	direct evidence for a specific molecular function	direct	4	1	0	0	1	6	0	1	1	2	2026-12-14
-b1890	motA	flaJ	EG10601	Genes	motility protein A	well_characterized	partial	annotated	direct evidence for a specific molecular function	direct	4	5	4	0	81	8	2	124	7	6	2026-12-15
+b1890	motA	flaJ	EG10601	Genes	motility protein A	well_characterized	partial	annotated	direct evidence for a specific molecular function	direct	4	5	4	0	81	8	2	124	8	6	2026-12-15
 b1415	aldA	ald	EG10035	Genes	aldehyde dehydrogenase A	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	21	2	0	0	19	12	1	29	0	0	
 b1286	rnb		EG11620	Genes	RNase II	well_characterized	well_characterized	annotated	direct evidence for a specific molecular function	direct	4	2	2	0	77	15	3	81	1	0	
 b1456	rhsE		EG10010	Pseudo-Genes	RhsE protein in rhs element	not_classified	not_classified	excluded	not classified by EcoCyc (e.g. pseudogene)	author_statement	0	0	0	0	8	0	0	8	0	0	
@@ -3106,7 +3106,7 @@ b0569	nfrB		EG11739	Genes	cyclic di-3',5'-guanylate-activated glycosyltransferas
 b1951	rcsA	cpsR	EG10820	Genes	DNA-binding transcriptional activator RcsA	partial	partial	annotated	experimental evidence for function or process (direct, genetic), but no direct evidence for a specific molecular function	direct	7	2	1	1	42	4	7	43	4	3	
 b1495	yddB		EG11743	Genes	putative TonB-dependent receptor YddB	partial	partial	y-ome	experimental evidence for function or process (direct), but no direct evidence for a specific molecular function	direct	2	0	0	0	5	4	0	8	1	1	
 b2874	yqeA		G7493	Genes	putative amino acid kinase YqeA	uncharacterized	partial	y-ome	no experimental evidence for function; on record: computational	computational	0	0	0	0	0	5	0	1	0	0	2026-12-21
-b1457	ydcD		EG11760	ORFs	uncharacterized protein YdcD	uncharacterized	uncharacterized	y-ome	no experimental evidence for function	none	0	0	0	0	0	0	0	1	0	0	
+b1457	ydcD		EG11760	ORFs	uncharacterized protein YdcD	uncharacterized	uncharacterized	y-ome	no experimental evidence for function	none	0	0	0	0	0	0	0	1	1	0	
 b4101	phnG		EG10716	Genes	carbon-phosphorus lyase core complex subunit PhnG	partial	partial	annotated	experimental evidence for function or process (direct, genetic, interaction), but no direct evidence for a specific molecular function	direct	4	2	7	0	13	4	0	16	0	0	
 b0853	ybjN		G6447	Genes	protein YbjN	partial	uncharacterized	y-ome	experimental evidence for function or process (genetic, interaction), but no direct evidence for a specific molecular function	genetic	0	6	1	0	4	0	0	5	0	0	2026-12-21
 b1330	ynaI		G6666	Genes	small conductance mechanosensitive channel YnaI	partial	well_characterized	annotated	experimental evidence for function or process (genetic, interaction), but no direct evidence for a specific molecular function	genetic	1	3	1	0	9	9	0	11	0	0	2026-12-21
