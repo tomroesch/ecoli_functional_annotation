@@ -4,16 +4,17 @@
 # own git credentials: no API key and no GitHub app needed.
 #
 #   scripts/local_review.sh install     schedule it (macOS launchd) at 09:07, 13:07 and
-#                                       18:07; it does the work once a day, so a later slot
-#                                       catches up if an earlier one failed (e.g. no network
-#                                       right after wake). A slot missed while the Mac
-#                                       sleeps starts on wake.
+#                                       18:07. Each slot works only if there is something
+#                                       to do. A slot missed while the Mac sleeps starts
+#                                       on wake.
 #   scripts/local_review.sh uninstall   stop the daily runs
-#   scripts/local_review.sh now         run once now (even if it already ran today)
+#   scripts/local_review.sh             run once now
 #
-# Each run: git pull; on Mondays review waiting papers, complete evidence for listed
-# genes and write the weekly report; on other days review papers if more than 20 wait
-# and complete evidence while genes are listed (summarize.py --todo); commit and push.
+# Each run: save work an interrupted run left behind; git pull; review papers if more
+# than 20 wait; recheck up to 40 listed genes (summarize.py --todo); write the weekly
+# report if none was written in the last 6 days or it is Monday; commit and push.
+# If the run is interrupted (no network, Mac asleep), the next slot saves the partial
+# work and continues.
 # Log: ~/Library/Logs/ecoli-yome-review.log
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -43,7 +44,7 @@ install)
 EOF
   launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
   launchctl bootstrap "gui/$(id -u)" "$PLIST"
-  echo "Installed: runs at 09:07, 13:07 and 18:07 (work done once a day). Log: $LOG"
+  echo "Installed: runs at 09:07, 13:07 and 18:07. Log: $LOG"
   exit 0 ;;
 uninstall)
   launchctl bootout "gui/$(id -u)" "$PLIST" 2>/dev/null || true
@@ -53,10 +54,6 @@ uninstall)
 esac
 
 cd "$REPO"
-DONE="$REPO/.git/local_review_done"   # date of the last successful run (not tracked by git)
-if [ "${1:-}" != "now" ] && [ "$(cat "$DONE" 2>/dev/null)" = "$(date +%F)" ]; then
-  exit 0   # already done today
-fi
 echo "=== $(date '+%F %T') ==="
 # Right after wake the network may not be up yet: wait up to 10 minutes for GitHub.
 for i in $(seq 1 20); do
@@ -64,41 +61,64 @@ for i in $(seq 1 20); do
   [ "$i" = 20 ] && { echo "GitHub not reachable for 10 minutes; will try again at the next slot."; exit 1; }
   sleep 30
 done
-git pull --rebase --quiet
+
+# Save what an interrupted run left behind (e.g. the Mac slept mid-run): commit it if
+# it passes validation, otherwise put it aside in the git stash so it cannot block runs.
+save_work() {   # $1 = commit message
+  git diff --quiet -- data docs reports && return 0
+  if python3 scripts/summarize.py >/dev/null; then
+    git add data docs reports
+    git commit --quiet -m "$1"
+    echo "Committed: $1"
+  else
+    git stash push --quiet -m "review leftovers failing validation $(date '+%F %H:%M')" -- data docs reports
+    echo "Leftover changes failed validation; moved to the git stash (git stash list)."
+  fi
+}
+save_work "Partial review recovered $(date +%F)"
+git pull --rebase --autostash --quiet
+
 backlog=$(python3 scripts/summarize.py --backlog)
 todo=$(python3 scripts/summarize.py --todo-count)
 today=$(date +%F)
+# The weekly report is due on Mondays, or on the first run after a missed Monday:
+# whenever no report has been written in the last 6 days.
+last_report=$(ls reports/20*.md 2>/dev/null | sed 's#.*/##; s#\.md##' | sort | tail -1)
+report_due=no
+if [ -z "$last_report" ] || [ "$(python3 -c "import datetime as d;print((d.date.today()-d.date.fromisoformat('$last_report'[:10])).days)")" -ge 7 ] \
+   || { [ "$(date +%u)" = 1 ] && [ "$last_report" != "$today" ]; }; then report_due=yes; fi
 parts=()
-if [ "$(date +%u)" = 1 ] || [ "$backlog" -gt 20 ]; then parts+=("part B (review procedure, up to 150 papers)"); fi
-if [ "$todo" -gt 0 ]; then parts+=("part D (recheck of classifications, up to 100 genes)"); fi
-if [ "$(date +%u)" = 1 ]; then
+if [ "$report_due" = yes ] || [ "$backlog" -gt 20 ]; then parts+=("part B (review procedure, up to 150 papers)"); fi
+if [ "$todo" -gt 0 ]; then parts+=("part D (recheck of classifications, up to 40 genes)"); fi
+if [ ${#parts[@]} -eq 0 ] && [ "$report_due" = no ]; then
+  echo "$backlog papers waiting, $todo genes to recheck; nothing to do."
+  exit 0
+fi
+if [ "$report_due" = yes ]; then
   parts+=("part C (weekly report)"); msg="Weekly update $today"
 else
   parts+=("do not write a report"); msg="Daily review $today"
 fi
-if [ ${#parts[@]} -le 1 ] && [ "$(date +%u)" != 1 ]; then
-  echo "$backlog papers waiting, $todo genes need evidence work; nothing to do today."
-  date +%F > "$DONE"
-  exit 0
-fi
 task=$(IFS=';'; echo "${parts[*]}" | sed 's/;/, then /g')
-echo "$backlog papers waiting, $todo genes need evidence work; running Claude: $task"
+echo "$backlog papers waiting, $todo genes to recheck; running Claude: $task"
 # Unattended run: the session ends when Claude's turn ends, so no background helper
 # agents (their results would be lost); Claude must finish the whole task itself.
-claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do all the work yourself in this session: do not start subagents or background tasks, and do not end your turn until every listed paper and gene in scope is done and summarize.py has run. Do not commit or push; this script does that." \
+# caffeinate keeps the Mac awake while Claude works (on battery with the lid closed
+# it may still sleep; then the next slot saves the partial work and continues).
+set +e
+caffeinate -is claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do all the work yourself in this session: do not start subagents or background tasks, and do not end your turn until every listed paper and gene in scope is done and summarize.py has run. Do not commit or push; this script does that." \
   --permission-mode acceptEdits \
   --disallowedTools "Task,Agent" \
   --allowedTools "Bash(python3:*),Bash(python:*),Bash(curl:*),Bash(git status:*),Bash(git diff:*),Read,Write,Edit,Glob,Grep,WebFetch" \
   --max-turns 800
-python3 scripts/summarize.py
-git add data docs reports
-if git diff --cached --quiet; then echo "No changes."; date +%F > "$DONE"; exit 0; fi
-if [ "$(date +%u)" = 1 ]; then
-  git commit --quiet -m "$msg: $(python3 scripts/summarize.py --week)"
+rc=$?
+set -e
+[ $rc -ne 0 ] && echo "Claude stopped early (exit $rc); saving what was done."
+if [ "$report_due" = yes ] && [ -f "reports/$today.md" ]; then
+  save_work "$msg: $(python3 scripts/summarize.py --week)"
 else
-  git commit --quiet -m "$msg: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes rechecked"
+  save_work "Daily review $today: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes rechecked"
 fi
-git pull --rebase --quiet
+git pull --rebase --autostash --quiet
 git push --quiet
-date +%F > "$DONE"
-echo "Pushed."
+echo "Pushed. $(python3 scripts/summarize.py --todo-count) genes left to recheck."
