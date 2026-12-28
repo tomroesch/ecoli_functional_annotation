@@ -75,8 +75,30 @@ save_work() {   # $1 = commit message
     echo "Leftover changes failed validation; moved to the git stash (git stash list)."
   fi
 }
+# Pull from GitHub. The GitHub scans and this job both rewrite the files that
+# summarize.py generates, so conflicts there are resolved by regenerating them; a
+# conflict anywhere else stops the sync (and is reported in the log).
+GENERATED='^(data/genes\.tsv|data/history\.tsv|docs/data\.json|docs/evidence\.json)$'
+sync() {
+  git pull --rebase --autostash --quiet && return 0
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ] || return 0
+    conflicted=$(git diff --name-only --diff-filter=U)
+    other=$(echo "$conflicted" | grep -v -E "$GENERATED" || true)
+    if [ -z "$conflicted" ] || [ -n "$other" ]; then
+      echo "Pull stopped on a conflict that needs a person: ${other:-unknown}. Aborting this sync."
+      git rebase --abort; return 1
+    fi
+    git checkout --theirs -- $conflicted
+    python3 scripts/summarize.py >/dev/null
+    git add data docs
+    GIT_EDITOR=true git rebase --continue >/dev/null 2>&1 || true
+  done
+  echo "Pull did not finish after resolving conflicts; aborting this sync."
+  git rebase --abort; return 1
+}
 save_work "Partial review recovered $(date +%F)"
-git pull --rebase --autostash --quiet
+sync
 
 backlog=$(python3 scripts/summarize.py --backlog)
 todo=$(python3 scripts/summarize.py --todo-count)
@@ -119,6 +141,6 @@ if [ "$report_due" = yes ] && [ -f "reports/$today.md" ]; then
 else
   save_work "Daily review $today: $(($backlog - $(python3 scripts/summarize.py --backlog))) papers reviewed, $(($todo - $(python3 scripts/summarize.py --todo-count))) genes rechecked"
 fi
-git pull --rebase --autostash --quiet
+sync
 git push --quiet
 echo "Pushed. $(python3 scripts/summarize.py --todo-count) genes left to recheck."
