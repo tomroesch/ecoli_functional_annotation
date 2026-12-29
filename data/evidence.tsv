@@ -75976,8 +75976,9 @@ b0396	ecocyc_go	IBA	computational	C	GO:0005886	GO_REF:0000033	2023	EcoCyc 30.0 G
 b0396	ecocyc_go	IBA	computational	C	GO:0005886	PMID:21873635	2023	EcoCyc 30.0 GAF
 b0396	ecocyc_go	IEA	computational	C	GO:0005886	GO_REF:0000044	2021	EcoCyc 30.0 GAF
 b0396	ecocyc_go	IDA	direct	C	GO:0005886	PMID:15919996	2014	EcoCyc 30.0 GAF
-b0396	ecocyc_typed	IMP	genetic	P	arabinose transport (no effect)	PMID:1744033	2026	araJ disruption did not affect arabinose transport, growth on arabinose, or araBAD induction
+b0396	ecocyc_typed	TAS	author_statement	-	arabinose transport (no effect)	PMID:1744033	2026	negative result: araJ disruption did not affect arabinose transport, growth on arabinose, or araBAD induction [recoded by rule R2.8, 2026-12-29]
 b0396	ecocyc_typed	HDA	high_throughput	C	plasma membrane	PMID:15919996	2026	proteome-wide C-terminal fusion topology analysis of inner membrane proteins
+b0396	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 3 papers not cited by EcoCyc; no evidence for araJ
 b4401	ecocyc_go	IBA	computational	C	GO:0032993	GO_REF:0000033	2025	EcoCyc 30.0 GAF
 b4401	ecocyc_go	IPI	interaction	C	GO:0032993	PMID:24146625	2017	EcoCyc 30.0 GAF
 b4401	ecocyc_go	IPI	interaction	F	GO:0001217	PMID:24146625	2017	EcoCyc 30.0 GAF
@@ -80174,7 +80175,7 @@ b0341	ecocyc_go	IEA	computational	C	GO:0005886	GO_REF:0000044	2021	EcoCyc 30.0 G
 b0341	ecocyc_go	IDA	direct	C	GO:0005886	PMID:15919996	2014	EcoCyc 30.0 GAF
 b0341	ecocyc_go	IBA	computational	P	GO:0009440	GO_REF:0000033	2025	EcoCyc 30.0 GAF
 b0341	ecocyc_go	IEP	expression	P	GO:0009440	PMID:3049588	2010	EcoCyc 30.0 GAF
-b0341	ecocyc_typed	IMP	genetic	P	cyanate metabolism (no phenotype)	PMID:8444806	2026	cynX::kan mutants unchanged in cyanate sensitivity, cyanase, carbonic anhydrase and cyanate degradation
+b0341	ecocyc_typed	TAS	author_statement	-	cyanate metabolism (no phenotype)	PMID:8444806	2026	negative result: cynX::kan mutants unchanged in cyanate sensitivity, cyanase, carbonic anhydrase and cyanate degradation [recoded by rule R2.8, 2026-12-29]
 b0341	ecocyc_typed	IEP	expression	P	response to cyanate	PMID:3049588	2026	cynX in cyanate-inducible cyn operon transcripts by Northern and S1 mapping
 b0341	ecocyc_typed	IMP	genetic	P	response to bromoacetate	PMID:20921376	2026	cynX overexpression among genes conferring bromoacetate survival
 b0341	ecocyc_typed	ISS	computational	F	major facilitator superfamily transporter	PMID:9529885	2026	CynX placed in MFS by sequence similarity
@@ -92931,7 +92932,7 @@ b1937	ecocyc_go	IEA	computational	C	GO:0009425	GO_REF:0000044	2021	EcoCyc 30.0 G
 b1937	ecocyc_go	ISO	computational	C	GO:0009425	PMID:1551848	2019	EcoCyc 30.0 GAF
 b1937	ecocyc_typed	ISS	computational	C	bacterial-type flagellum basal body	PMID:1551848	2026	FliE found in isolated hook-basal body complexes (labelled S. typhimurium complexes); E. coli protein 82% identical
 b1937	literature	IMP	genetic	P	bacterial-type flagellum-dependent swimming motility	PMID:26074421	2026	insertion of genetic circuit into fliE in MG1655 abolished motility
-b1937	literature	IMP	genetic	P	motility (no defect on deletion)	PMID:25252454	2026	MG1655 fliE deletion mutant showed no change in motility, with or without Stx2 phage lysogen
+b1937	literature	TAS	author_statement	-	motility (no defect on deletion)	PMID:25252454	2026	negative result: MG1655 fliE deletion mutant showed no change in motility, with or without Stx2 phage lysogen [recoded by rule R2.8, 2026-12-29]
 b1937	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 5 paper(s) not cited by EcoCyc; evidence recorded
 b3629	ecocyc_go	HDA	high_throughput	C	GO:0005886	PMID:32127419	2021	EcoCyc 30.0 GAF
 b3629	ecocyc_go	IEA	computational	P	GO:0009244	GO_REF:0000041	2021	EcoCyc 30.0 GAF
@@ -96351,9 +96352,11 @@ b3951	ecocyc_go	IEA	computational	C	GO:0005737	GO_REF:0000117	2025	EcoCyc 30.0 G
 b3951	ecocyc_go	IEA	computational	F	GO:0003824	GO_REF:0000002	2021	EcoCyc 30.0 GAF
 b3951	ecocyc_go	IBA	computational	C	GO:0005829	GO_REF:0000033	2017	EcoCyc 30.0 GAF
 b3951	ecocyc_go	IBA	computational	C	GO:0005829	PMID:21873635	2017	EcoCyc 30.0 GAF
-b3951	ecocyc_typed	IMP	genetic	P	fermentation / D-lactate production	PMID:14673546	2026	pflD knockout did not raise D-lactate under microaerobic glucose growth, unlike pflA/pflB
+b3951	ecocyc_typed	TAS	author_statement	-	fermentation / D-lactate production	PMID:14673546	2026	negative result: pflD knockout did not raise D-lactate under microaerobic glucose growth, unlike pflA/pflB [recoded by rule R2.8, 2026-12-29]
 b3951	ecocyc_typed	IEP	expression	P	response to oxygen tension oscillation	PMID:16187334	2026	qRT-PCR: pflD transcription rose under oscillating dissolved oxygen
 b3951	ecocyc_typed	ISS	computational	F	pyruvate formate-lyase	PMID:7773398	2026	sequence homology to pyruvate formate-lyase
+b3951	literature	IDA	direct	F	1,5-anhydromannitol-6-phosphate C-O lyase (ring-opening) activity	PMID:39283600	2024	purified glycyl-radical enzyme PflD cleaves 1,5-anhydromannitol-6-phosphate to 1-deoxy-fructose-6-phosphate; crystal structure with substrate [checked 2026-12-29]
+b3951	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 2 papers not cited by EcoCyc; evidence recorded
 b3952	ecocyc_go	IEA	computational	F	GO:0043364	GO_REF:0000116	2026	EcoCyc 30.0 GAF
 b3952	ecocyc_go	IEA	computational	F	GO:0051536	GO_REF:0000002	2025	EcoCyc 30.0 GAF
 b3952	ecocyc_go	IEA	computational	F	GO:0003824	GO_REF:0000002	2025	EcoCyc 30.0 GAF
@@ -97333,7 +97336,7 @@ b0107	ecocyc_go	IBA	computational	C	GO:0005886	GO_REF:0000033	2017	EcoCyc 30.0 G
 b0107	ecocyc_go	IBA	computational	C	GO:0005886	PMID:21873635	2017	EcoCyc 30.0 GAF
 b0107	ecocyc_go	IBA	computational	F	GO:0016887	GO_REF:0000033	2017	EcoCyc 30.0 GAF
 b0107	ecocyc_go	IBA	computational	F	GO:0016887	PMID:21873635	2017	EcoCyc 30.0 GAF
-b0107	ecocyc_typed	IMP	genetic	P	no detectable role in viability, M13, F transfer, secretion	PMID:7959070	2026	hopB insertion mutant shows no obvious phenotype
+b0107	ecocyc_typed	TAS	author_statement	-	no detectable role in viability, M13, F transfer, secretion	PMID:7959070	2026	negative result: hopB insertion mutant shows no obvious phenotype [recoded by rule R2.8, 2026-12-29]
 b0107	ecocyc_typed	IMP	genetic	P	type IV pilus assembly (not sufficient)	PMID:10633126	2026	overexpression of ppdD-hofB-hofC in K-12 produces no type IV pili
 b0107	ecocyc_typed	IEP	expression	P	low expression	PMID:10633126	2026	RT-PCR and fusions show very low expression of piliation genes
 b0108	ecocyc_go	IEA	computational	C	GO:0016020	GO_REF:0000044	2021	EcoCyc 30.0 GAF
@@ -103377,7 +103380,7 @@ b0513	ecocyc_go	IBA	computational	C	GO:0005886	GO_REF:0000033	2024	EcoCyc 30.0 G
 b0513	ecocyc_go	ISM	computational	C	GO:0005886	PMID:15919996	2019	EcoCyc 30.0 GAF
 b0513	ecocyc_go	IEA	computational	C	GO:0005886	GO_REF:0000044	2021	EcoCyc 30.0 GAF
 b0513	ecocyc_typed	HDA	high_throughput	C	plasma membrane, C-terminus cytoplasmic	PMID:15919996	2026	proteome-wide PhoA/GFP C-terminal tagging topology analysis
-b0513	literature	IMP	genetic	P	no role in sensitivity to purine base analogs	PMID:24169576	2026	inactivating ybbY in E. coli left sensitivity to HAP and AHAP unchanged, unlike yjcD
+b0513	literature	TAS	author_statement	-	no role in sensitivity to purine base analogs	PMID:24169576	2026	negative result: inactivating ybbY in E. coli left sensitivity to HAP and AHAP unchanged, unlike yjcD [recoded by rule R2.8, 2026-12-29]
 b0513	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 1 paper(s) not cited by EcoCyc; evidence recorded
 b0515	ecocyc_go	EXP	direct	C	GO:0005737	PMID:20038185	2022	EcoCyc 30.0 GAF
 b0515	ecocyc_go	EXP	direct	C	GO:0005737	PMID:19935661	2022	EcoCyc 30.0 GAF
@@ -119046,7 +119049,7 @@ b4412	ecocyc_go	RCA	computational	C	GO:0005886	PMID:27510400	2016	EcoCyc 30.0 GA
 b4412	ecocyc_go	IEA	computational	C	GO:0005886	GO_REF:0000044	2021	EcoCyc 30.0 GAF
 b4412	ecocyc_go	IDA	direct	C	GO:0005886	PMID:1943700	2013	EcoCyc 30.0 GAF
 b4412	ecocyc_typed	IMP	genetic	P	cell killing / membrane potential collapse	PMID:2693900	2026	overexpression of gef (hokC) toxic, collapsing membrane potential and killing cells
-b4412	ecocyc_typed	IMP	genetic	P	plasmid maintenance by post-segregational killing (absent)	PMID:10361310	2026	IS-free hokC locus from ECOR strain does not mediate plasmid stabilisation; mRNA poorly translated in vitro
+b4412	ecocyc_typed	TAS	author_statement	-	plasmid maintenance by post-segregational killing (absent)	PMID:10361310	2026	negative result: IS-free hokC locus from ECOR strain does not mediate plasmid stabilisation; mRNA poorly translated in vitro [recoded by rule R2.8, 2026-12-29]
 b4412	ecocyc_typed	IDA	direct	P	antisense RNA-mediated regulation; 3' mRNA processing	PMID:10361310	2026	Northern analysis shows hokC mRNA 3' processing and unstable antisense RNA
 b4412	literature	IMP	genetic	P	cell killing on expression	PMID:34114031	2026	systematic expression of E. coli Hok/Gef peptides shows hokC expression causes rapid cell death
 b4412	literature	IMP	genetic	F	transmembrane region tolerant to loss-of-function mutations	PMID:34638709	2026	saturation mutagenesis of the HokC transmembrane region in E. coli; 92% of single mutants keep toxicity, non-tolerated ones compensated
@@ -119071,7 +119074,8 @@ b4421	ecocyc_go	ISS	computational	P	GO:0012501	PMID:12123448	2008	EcoCyc 30.0 GA
 b4423	ecocyc_go	ISS	computational	C	GO:0005886	GO_REF:0000024	2017	EcoCyc 30.0 GAF
 b4423	ecocyc_go	IEA	computational	C	GO:0005886	GO_REF:0000044	2021	EcoCyc 30.0 GAF
 b4423	ecocyc_go	ISS	computational	P	GO:0012501	PMID:12123448	2008	EcoCyc 30.0 GAF
-b4423	ecocyc_typed	IMP	genetic	P	no phenotype under laboratory conditions	PMID:12123448	2026	deletion of ldrABC cluster had no effect under laboratory conditions (per summary)
+b4423	ecocyc_typed	TAS	author_statement	-	no phenotype under laboratory conditions	PMID:12123448	2026	negative result: deletion of ldrABC cluster had no effect under laboratory conditions (per summary) [recoded by rule R2.8, 2026-12-29]
+b4423	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; no papers beyond those EcoCyc cites; no evidence
 b4428	ecocyc_go	ISS	computational	C	GO:0005886	GO_REF:0000024	2017	EcoCyc 30.0 GAF
 b4428	ecocyc_go	IDA	direct	C	GO:0005886	PMID:30108166	2018	EcoCyc 30.0 GAF
 b4428	ecocyc_go	RCA	computational	C	GO:0005886	PMID:27510400	2016	EcoCyc 30.0 GAF
@@ -131524,7 +131528,8 @@ b4065	ecocyc_go	IEA	computational	F	GO:0015297	GO_REF:0000002	2025	EcoCyc 30.0 G
 b4065	ecocyc_go	IEA	computational	C	GO:0005886	GO_REF:0000044	2021	EcoCyc 30.0 GAF
 b4065	ecocyc_go	IDA	direct	C	GO:0005886	PMID:15919996	2014	EcoCyc 30.0 GAF
 b4065	ecocyc_go	IDA	direct	C	GO:0005886	PMID:17309111	2014	EcoCyc 30.0 GAF
-b4065	ecocyc_typed	IMP	genetic	P	not required for respiration-driven Na+ efflux	PMID:11700351	2026	yjcE insertion mutant showed no change in Na+ efflux; double mutant with ycgO behaved like ycgO single
+b4065	ecocyc_typed	TAS	author_statement	-	not required for respiration-driven Na+ efflux	PMID:11700351	2026	negative result: yjcE insertion mutant showed no change in Na+ efflux; double mutant with ycgO behaved like ycgO single [recoded by rule R2.8, 2026-12-29]
+b4065	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; no papers beyond those EcoCyc cites; no evidence
 b4067	ecocyc_go	IEA	computational	F	GO:0022857	GO_REF:0000002	2025	EcoCyc 30.0 GAF
 b4067	ecocyc_go	IEA	computational	C	GO:0016020	GO_REF:0000002	2025	EcoCyc 30.0 GAF
 b4067	ecocyc_go	IEA	computational	P	GO:0046942	GO_REF:0000117	2024	EcoCyc 30.0 GAF
@@ -132537,7 +132542,7 @@ b3088	literature	IEP	expression	P	GO:0010468	PMID:40498076	2025	The alx 5 leader
 b1451	literature	IDA	direct	F	GO:0015288	PMID:40446051	2025	High-resolution PqqU-PQQ structure and binding data show PqqU is the high-affinity PQQ importer and closes around the cofactor [checked 2026-12-29]
 b3933	literature	IDA	direct	F	denuded glycan binding	PMID:40425829	2025	Single-molecule tracking shows cooperative binding of the FtsN SPOR domain to denuded glycan, sequestering FtsWIQLB [checked 2026-12-29]
 b3933	literature	IPI	interaction	F	GO:0005515	PMID:40425829	2025	FtsN self-interacts through its SPOR domain and promotes multimerisation of the FtsWIQLB synthase complex [checked 2026-12-29]
-b1035	literature	IDA	direct	P	GO:0006457	PMID:40384351	2025	E. coli YcdY failed to stimulate YcdX phosphatase with or without Zn2+, so its chaperone client is probably another protein
+b1035	literature	TAS	author_statement	-	GO:0006457	PMID:40384351	2025	negative result: E. coli YcdY failed to stimulate YcdX phosphatase with or without Zn2+, so its chaperone client is probably another protein [recoded by rule R2.8, 2026-12-29]
 b2616	literature	IDA	direct	F	GO:0003697	PPR:PPR1021594	2025	Single-molecule optical tweezers show preferential RecN binding to ssDNA and weak dsDNA binding that resembles loop formation [checked 2026-12-29]
 b1879	literature	IDA	direct	P	GO:0044781	PMID:40486491	2025	Fluorescence and single-molecule imaging show FlhA clusters at pre-existing basal bodies and actively remodels them
 b1043	literature	IDA	direct	F	GO:0005515	PMID:40348191	2025	Purified CsgC binds monomeric pre-nuclear CsgA and CsgA fibres, prolonging the lag phase and slowing elongation
@@ -133358,7 +133363,7 @@ b2075	ecocyc_typed	IPI	interaction	F	MdtC binding	PMID:20038594	2010	His-tagged 
 b2075	ecocyc_typed	IMP	genetic	P	GO:0042908	PMID:20038594	2010	drug efflux needs both pump genes; only B2C heterotrimer is active
 b2075	ecocyc_typed	IMP	genetic	P	regulation of swimming motility	PMID:39529380	2024	mdtB deletion mutant showed increased swimming motility
 b2075	literature	IMP	genetic	P	survival in extreme acid	PMID:21541325	2026	mdtB mutant reduced survival at pH 2; not needed for growth at pH 5
-b2075	literature	IGI	genetic	F	cannot function with AcrA	PMID:12949086	2026	complementation tests show MdtB, unlike YhiV, does not function with AcrA
+b2075	literature	TAS	author_statement	-	cannot function with AcrA	PMID:12949086	2026	negative result: complementation tests show MdtB, unlike YhiV, does not function with AcrA [recoded by rule R2.8, 2026-12-29]
 b2075	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 5 paper(s) not cited by EcoCyc; evidence recorded
 b1143	ecocyc_typed	HEP	expression	P	response to multiple stresses	PMID:36144394	2022	transcriptome meta-analysis: ymfI downregulated under heat, cold, oxidative stress and antibiotic treatment
 b1143	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29 found no papers beyond those EcoCyc cites; no evidence (automatic check)
@@ -133415,7 +133420,7 @@ b2791	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in 
 b2205	ecocyc_typed	IMP	genetic	P	electron transfer from ubiquinol to periplasmic nitrate reductase	PMID:11967083	2002	napGH mutant in strains lacking menaquinone lost ubiquinol-dependent Nap nitrate reduction and growth on glycerol-nitrate
 b2205	ecocyc_typed	IMP	genetic	P	electron transfer from ubiquinol to periplasmic nitrate reductase	PMID:14674886	2004	napG deletion almost abolished Nap nitrate reduction in menaquinone-deficient strain; twin-arginine motif needed per curator
 b2205	literature	IMP	genetic	P	periplasmic nitrate reduction (non-essential)	PMID:10548535	2026	napG mutants retained nitrate reduction under anaerobic growth on several substrates
-b2205	literature	IPI	interaction	F	no interaction with NapF	PMID:17074894	2026	bacterial two-hybrid shows NapF does not interact with NapG
+b2205	literature	TAS	author_statement	-	no interaction with NapF	PMID:17074894	2026	negative result: bacterial two-hybrid shows NapF does not interact with NapG [recoded by rule R2.8, 2026-12-29]
 b2205	literature	IDA	direct	P	Tat-dependent export and proofreading of FeS protein	PMID:18615097	2026	NapG FeS-centre variants interact with Tat translocon and are degraded; stable in tat deletion
 b2205	literature	IMP	genetic	P	TatD-dependent degradation of misfolded NapG	PMID:19343049	2026	NapG variants lacking FeS centres degraded in wild type but stable in tatD deletion
 b2205	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 5 paper(s) not cited by EcoCyc; evidence recorded
@@ -133965,7 +133970,8 @@ b3897	ecocyc_typed	ISS	computational	F	DNA-binding transcription regulator (HTH 
 b3897	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29 found no papers beyond those EcoCyc cites; no evidence (automatic check)
 b3721	ecocyc_typed	ISS	computational	F	GO:0008706	PMID:3034860	1987	bgl operon sequence: bglB assigned phospho-beta-glucosidase by sequence and deletion/subcloning of the operon; enzyme not assayed
 b3721	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 5 paper(s) not cited by EcoCyc; no evidence
-b4334	ecocyc_typed	IMP	genetic	P	proline-rich antimicrobial peptide uptake	PMID:26169420	2015	yjiL::Tn10 in sbmA mutant confers resistance to short PrAMPs; clean yjiL deletion has no effect, phenotype attributed to polar effect on mdtM
+b4334	ecocyc_typed	TAS	author_statement	-	proline-rich antimicrobial peptide uptake	PMID:26169420	2015	negative result: yjiL::Tn10 in sbmA mutant confers resistance to short PrAMPs; clean yjiL deletion has no effect, phenotype attributed to polar effect on mdtM [recoded by rule R2.8, 2026-12-29]
+b4334	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 3 papers not cited by EcoCyc; they name YjiL/MdtM as one PrAMP transporter without separating the two genes; no evidence for yjiL
 b1556	ecocyc_typed	TAS	author_statement	-	-	PMID:27510400	2017	summary papers reviewed; no experimental data for this gene (bitopic membrane topology is a Membranome database prediction)
 b1556	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29 found no papers beyond those EcoCyc cites; no evidence (automatic check)
 b0427	ecocyc_typed	ISS	computational	F	GO:0022857	PMID:23950222	2013	3.15 A crystal structure of E. coli YajR, outward-facing MFS fold plus C-terminal ferredoxin-like domain; no substrate or transport assay [checked 2026-12-29]
@@ -134174,8 +134180,9 @@ b0662	ecocyc_typed	IMP	genetic	P	ubiquinone biosynthetic process	PMID:4323297	19
 b0662	ecocyc_typed	IPI	interaction	F	GO:0005515	PMID:30686758	2019	UbiF is one of seven Ubi proteins purified as a soluble 1-MDa metabolon that carries out the last steps of ubiquinone synthesis
 b0662	literature	IMP	genetic	P	ubiquinone biosynthesis	PMID:10612730	2026	ubiF mutation abolishes ubiquinone synthesis; unlike ubiH/acd it leaves AdhE acetaldehyde dehydrogenase activity intact
 b0662	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 5 paper(s) not cited by EcoCyc; evidence recorded
-b2043	ecocyc_typed	IMP	genetic	P	colanic acid biosynthetic process	PMID:8759852	1996	an insertion in wcaM (orf20) of the colanic acid cluster leaves colanic acid production and the mucoid phenotype unchanged
+b2043	ecocyc_typed	TAS	author_statement	-	colanic acid biosynthetic process	PMID:8759852	1996	negative result: an insertion in wcaM (orf20) of the colanic acid cluster leaves colanic acid production and the mucoid phenotype unchanged [recoded by rule R2.8, 2026-12-29]
 b2043	ecocyc_typed	ISS	computational	P	biofilm formation	PMID:15838049	2005	a wcaM mutant of Salmonella enterica Typhimurium loses biofilm formation on HEp-2 cells and chicken epithelium, restored by complementation; shown in Salmonella
+b2043	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 2 papers not cited by EcoCyc; wcaM only deleted within a gene block in an engineered strain, or used as a serotype marker; no evidence
 b3969	ecocyc_typed	IMP	genetic	P	translation	PMID:2863381	1985	a single-nucleotide change in gltT gives a tRNA that inserts glutamate at ochre codons in vivo, weakly as predicted
 b3969	literature	IMP	genetic	F	glutamate-inserting ochre suppressor tRNA	PMID:8631694	2026	spontaneous argE3 revertants of E. coli carried suppressor mutations in the gltT tRNA2(Glu) gene
 b3969	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 5 paper(s) not cited by EcoCyc; evidence recorded
@@ -134251,7 +134258,7 @@ G0-10537	ecocyc_typed	IMP	genetic	P	transposition, DNA-mediated	PMID:8083181	199
 G0-10537	ecocyc_typed	IMP	genetic	P	negative regulation of transcription	PMID:9126837	1997	InsAB' and its delta form act on the -10 region of the IS1 left-end promoter pinsL in vivo, unlike InsA, which needs the -35 region
 G0-10537	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29 found no papers beyond those EcoCyc cites; no evidence (automatic check)
 b3513	ecocyc_typed	HDA	high_throughput	F	GO:0042802	PMID:16079137	2005	blue-native PAGE of E. coli envelope complexes isolates MdtE as a homotrimer in inner membrane vesicles
-b3513	ecocyc_typed	IGI	genetic	P	xenobiotic transport	PMID:12949086	2003	MdtE (YhiU) cannot replace the membrane fusion protein AcrA in supporting AcrB-dependent efflux, unlike AcrE
+b3513	ecocyc_typed	TAS	author_statement	-	xenobiotic transport	PMID:12949086	2003	negative result: MdtE (YhiU) cannot replace the membrane fusion protein AcrA in supporting AcrB-dependent efflux, unlike AcrE [recoded by rule R2.8, 2026-12-29]
 b3513	literature	IMP	genetic	P	biofilm formation	PMID:21719992	2026	mdtE deletion mutant of BW25113 showed strongly reduced biofilm formation
 b3513	literature	IGI	genetic	P	response to antibiotic / multidrug efflux	PMID:21088020	2026	DsrA overexpression lowered multidrug susceptibility of acrB strain in an MdtEF-dependent manner
 b3513	literature	IEP	expression	P	response to indole	PMID:15686558	2026	indole induced mdtE expression via GadX, giving rhodamine 6G resistance through mdtEF
@@ -134391,7 +134398,7 @@ b2074	ecocyc_typed	IMP	genetic	P	GO:0042908	PMID:11566977	2001	plasmid-borne yeg
 b2074	ecocyc_typed	IMP	genetic	P	GO:0042908	PMID:12107133	2002	in a delta-acrAB host, MdtABC confers novobiocin and bile salt resistance and MdtAC confers bile salt resistance alone, placing MdtA as the membrane fusion protein
 b2074	ecocyc_typed	IEP	expression	P	regulation of transcription by BaeR	PMID:12107134	2002	BaeR binds the yegM (mdtA) promoter in gel retardation assays and its overproduction activates the operon; resistance required yegN or yegO, not tested for yegM
 b2074	literature	IEP	expression	P	induction by indole via BaeSR and CpxAR	PMID:15686558	2026	indole induced mdtA; BaeR and CpxR bound the mdtA promoter region directly
-b2074	literature	IGI	genetic	P	multidrug efflux (no function with AcrB)	PMID:12949086	2026	MdtA, unlike AcrE, failed to complement an AcrA deficiency with AcrB
+b2074	literature	TAS	author_statement	-	multidrug efflux (no function with AcrB)	PMID:12949086	2026	negative result: MdtA, unlike AcrE, failed to complement an AcrA deficiency with AcrB [recoded by rule R2.8, 2026-12-29]
 b2074	literature	IDA	direct	F	cisplatin binding	PMID:18157731	2026	mass spectrometry identified MdtA among E. coli proteins with specific platinum coordination sites after cisplatin treatment
 b2074	literature	ND		-	-	GO_REF:0000015	2026	search: PubMed (symbol AND coli in title/abstract) on 2026-12-29; read 5 paper(s) not cited by EcoCyc; evidence recorded
 b4454	ecocyc_typed	IMP	genetic	P	GO:0017148	PMID:12123448	2002	the unstable 60-nt antisense RNA from LDR-D acts in trans to repress translation of the toxic LdrD peptide, whose overexpression kills cells

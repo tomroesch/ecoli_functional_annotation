@@ -15,6 +15,69 @@ All scripts use only the Python 3 standard library. Run them from the repository
 
 ---
 
+## Rules (version 1, fixed on 2026-12-29)
+
+These rules decide every class and every evidence row. They were settled with the
+maintainer after the full recheck of 2026-12-29 and are applied unchanged to all new
+literature. **An agent never changes them**: not this section, not `classify` in
+`scripts/common.py`, and not a gene's class by hand. Only the maintainer can change a
+rule; a change gets a new version number and date here and in `RULES_VERSION` in
+`scripts/common.py`, is explained in that week's report, and the over-time series on the
+website restarts, because numbers under different rules are not comparable.
+
+### R1. Classes (computed by `summarize.py`, never set by hand)
+
+| Class | Rule |
+|---|---|
+| Well characterized | a row of category *direct* (IDA, EXP) with aspect `F` and a specific term: a named activity, substrate, ligand, DNA or RNA site, or partner. Generic terms ("protein binding", "binding", "identical protein binding", "dimerization") do not count. |
+| Partially characterized | any row of category *direct*, *genetic* (IMP, IGI) or *interaction* (IPI) with aspect `F`, `P` or `-`; or *high-throughput* rows (HTP, HDA, HMP, HGI) from at least 2 different references |
+| Uncharacterized | everything else |
+
+Never counted, but always recorded: expression (IEP, HEP), cellular location (aspect
+`C`), statements (TAS, NAS, IC), predictions (ISS, IBA, IEA …), and anything from a
+preprint (`PPR:` reference) until the peer-reviewed version is curated.
+
+### R2. Coding a paper (parts B and D)
+
+1. **Only this gene's product.** The finding must concern the product of this E. coli
+   gene. A protein of the same name in another organism, an unrelated word that looks
+   like the symbol (Mali for *malI*, "Tauc plot" for *tauC*), or a gene that is only
+   listed is not evidence. Use exact letter case.
+2. **Other E. coli strains** (EHEC, UPEC, B, W …) count normally when the gene is the
+   same gene. Work done only in **another species** is `ISS`, with the organism named in
+   the note.
+3. **`IDA` + `F`** only when the paper demonstrates that specific activity or binding
+   for this product: purified protein, cell extract, or a cellular assay that isolates
+   this product. A structure with no ligand, activity or partner is `IDA` with aspect
+   `-` (it makes a gene partial, not well characterized).
+4. **Whole-cell conversions** by an overexpressed enzyme (typical of metabolic
+   engineering) are `IMP`, not `IDA`.
+5. **Operon-level experiments** (the whole operon deleted or overexpressed) are `IMP`
+   for each gene, and the note says that the operon, not the single gene, was tested.
+6. **Genome-scale screens:** a scored hit is `HMP` (mutant or overexpression screen),
+   `HDA` (proteome-scale assay) or `HTP` (other). Appearing in a differential-expression
+   table is `IEP` at most.
+7. **tRNA and rRNA genes:** work on an isoacceptor class that does not say which gene
+   copy was studied is `TAS`, and the note says so.
+8. **Negative results** (a mutant without phenotype, no activity found) are `TAS`,
+   aspect `-`, with a note starting "negative result:"; they do not count.
+9. **Statements and reviews** without data are `TAS`. If no paper has data on the gene,
+   say so in the note.
+10. **Notes** say what was shown, by which method, on which product, in your own words,
+    at most 25 words. They are shown on the website as the AI's reasoning.
+11. If the abstract (and the open full text, when there is one) does not show enough to
+    decide, record nothing for that paper and mark it `unclear`. Never guess.
+
+### R3. Searching for evidence on one gene (part D2)
+
+PubMed for the gene symbol and "coli" in title or abstract
+(`"<symbol>"[tiab] AND coli[tiab]`), papers not already cited by EcoCyc or on record,
+newest first, at most 5 read per gene; also the EcoCyc curator summary and the UniProt
+entry. Every search is recorded as a `literature` row whose note starts with `search:`,
+also when nothing was found (code `ND`, reference `GO_REF:0000015`).
+
+---
+
 ## Part A: Scans (GitHub Actions; no need to run them during a review)
 
 | When | Command | What it finds |
@@ -112,7 +175,7 @@ Then update the files.
 | date | publication year |
 | note | what was shown, in your own words, at most 25 words |
 
-Rules:
+Apply the coding rules R2 above. In addition:
 - Do not edit or delete rows whose `source` is `ecocyc`, `ecocyc_go` or
   `ecocyc_summary`. They are the EcoCyc baseline.
 - Never change a gene's class by hand. `summarize.py` derives every class from all
@@ -190,12 +253,7 @@ Then run `python scripts/summarize.py` once more, so the website includes the re
 
 ## Part D: Recheck of classifications (daily while genes are listed, up to 100 genes per run)
 
-Each gene's class is derived from **all** its evidence by the rules in
-`scripts/common.py` (`classify`): direct evidence for a specific molecular function →
-well characterized; low-throughput experimental evidence for function or process
-(direct, genetic, interaction), or high-throughput evidence from at least 2
-independent studies → partially characterized; everything else → uncharacterized.
-Expression patterns, cellular location and preprints never count. EcoCyc's class and
+Each gene's class is derived from **all** its evidence by the rules R1 above. EcoCyc's class and
 the Ghatak et al. 2019 y-ome are kept for comparison. Where our class and EcoCyc's
 differ, an agent looks once at why. List the genes with
 
@@ -219,7 +277,7 @@ summary, then the abstracts of the cited papers (at most 5 per gene; choose thos
 summary relies on for the gene's function). For each paper that shows something about
 **this gene's product**, add a row with `source` = `ecocyc_typed`, code, aspect and term
 as in part B2, `reference` = `PMID:<pmid>` and a note in your own words. Work in another
-strain or species counts only as `ISS`, with the organism named in the note. Expression
+species counts only as `ISS`, with the organism named in the note (rule R2.2). Expression
 changes are `IEP` (recorded, but not evidence of function). If none of the papers has
 data on the gene itself, add one `ecocyc_typed` row with code `TAS` and the note
 "summary papers reviewed; no experimental data for this gene".
@@ -228,7 +286,7 @@ data on the gene itself, add one `ecocyc_typed` row with code `TAS` and the note
 
 Search once: the EcoCyc curator summary and its papers, the UniProt entry
 (`https://rest.uniprot.org/uniprotkb/search?query=gene:<symbol>+AND+organism_id:83333&format=tsv&fields=accession,protein_name,cc_function,lit_pubmed_id`),
-and PubMed for the symbol together with "coli". Record the result in `data/evidence.tsv`
+and PubMed as in rule R3. Record the result in `data/evidence.tsv`
 with `source` = `literature` and a note that **starts with `search:`**:
 - experimental evidence: codes as in part B2;
 - sequence-based support only (e.g. an IS transposase identical to a characterized one):

@@ -142,6 +142,12 @@ def counts_for_function(r):
         and not r["reference"].startswith("PPR:")
 
 
+# Classification rules: version 1, fixed on 2026-12-29 (UPDATE_INSTRUCTIONS.md, section Rules).
+# Agents must not change classify() or the rules it uses; see that section.
+RULES_VERSION = "1"
+RULES_DATE = "2026-12-29"
+
+
 def classify(rows):
     """Return (class, reason, decisive rows) for one gene's evidence rows.
 

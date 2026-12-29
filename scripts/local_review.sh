@@ -128,7 +128,7 @@ echo "$backlog papers waiting, $todo genes to recheck; running Claude: $task"
 # caffeinate keeps the Mac awake while Claude works (on battery with the lid closed
 # it may still sleep; then the next slot saves the partial work and continues).
 set +e
-caffeinate -is claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do all the work yourself in this session: do not start subagents or background tasks, and do not end your turn until every listed paper and gene in scope is done and summarize.py has run. Do not commit or push; this script does that." \
+caffeinate -is claude -p "Carry out UPDATE_INSTRUCTIONS.md in this repository: $task. Skip part A (the scans run on GitHub). Do all the work yourself in this session: do not start subagents or background tasks, and do not end your turn until every listed paper and gene in scope is done and summarize.py has run. Apply the Rules section of UPDATE_INSTRUCTIONS.md exactly and never edit UPDATE_INSTRUCTIONS.md, README.md or anything in scripts/. Do not commit or push; this script does that." \
   --permission-mode acceptEdits \
   --disallowedTools "Task,Agent" \
   --allowedTools "Bash(python3:*),Bash(python:*),Bash(curl:*),Bash(git status:*),Bash(git diff:*),Read,Write,Edit,Glob,Grep,WebFetch" \

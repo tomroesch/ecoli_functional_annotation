@@ -143,6 +143,7 @@ def write_site_data(genes, evidence, literature, history, state, ev_by_gene, dec
     todo = {g["gene_id"]: task for g, task in C.evidence_todo(genes, evidence)}
     data = {
         "generated": C.TODAY,
+        "rules_version": C.RULES_VERSION, "rules_date": C.RULES_DATE,
         "todo": todo,
         "ecocyc_version": state.get("ecocyc_version", ""),
         "last_scans": {k: v for k, v in state.items() if k.startswith("last_")},

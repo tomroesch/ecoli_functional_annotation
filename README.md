@@ -42,6 +42,11 @@ This project derives each gene's class from **all** its evidence with one set of
 | Partially characterized | any low-throughput experimental evidence for function or process (direct, genetic or interaction), or high-throughput evidence from at least 2 independent studies |
 | Uncharacterized | everything else: a single screen, expression patterns, predictions, statements without data, or nothing |
 
+These rules, and the rules for coding each paper, are **version 1, fixed on 2026-12-29**
+(section *Rules* of [`UPDATE_INSTRUCTIONS.md`](UPDATE_INSTRUCTIONS.md)). The agent applies
+them to all new literature and cannot change them; a change by the maintainer gets a new
+version number and restarts the over-time chart.
+
 The *y-ome* is the partial plus uncharacterized genes. These classes can differ from
 **EcoCyc's** own classes ([Moore et al. 2024](https://doi.org/10.1093/nar/gkae857)) and
 from the y-ome of **[Ghatak et al. 2019](https://doi.org/10.1093/nar/gkz030)**; both are
